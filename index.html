@@ -1,1538 +1,261 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ckb" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#071a4a" />
-  <title>خوێندنی بەرنامەی عطاء • Study &amp; Learn</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Noto Naskh Arabic"', 'Inter', 'system-ui', 'sans-serif'],
-            display: ['Inter', '"Noto Naskh Arabic"', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            royal: {
-              950: '#040e29',
-              900: '#071a4a',
-              800: '#0b2a75',
-              700: '#123ea3',
-            },
-            gold: {
-              300: '#fde68a',
-              400: '#fbbf24',
-              500: '#f59e0b',
-              600: '#d97706',
-            },
-          },
-        },
-      },
-    };
-  </script>
+  <title>سەکۆی فێرکاری و پێداچوونەوە — سایبەرسیکوریتی، کۆد و AI</title>
   <style>
-    html {
-      scroll-behavior: smooth;
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --review-bg: rgba(34, 197, 94, 0.08);
+      --review-border: rgba(34, 197, 94, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #4ade80;
+      --border: rgba(148, 163, 184, 0.2);
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Noto Naskh Arabic', 'Inter', system-ui, sans-serif;
-      background-color: #f4f7fb;
-      color: #0f172a;
-      overflow-x: hidden;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      padding-bottom: 60px;
     }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
+    header {
+      background: linear-gradient(135deg, #0f172a, #172554);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 16px;
+      text-align: center;
     }
-    .badge-float {
-      animation: floatSlow 4.5s ease-in-out infinite;
+    header h1 { font-size: 1.5rem; margin-bottom: 6px; color: var(--accent); }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .container { max-width: 960px; margin: 20px auto; padding: 0 14px; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
     }
+    .tab-btn {
+      flex: 1 1 140px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--accent);
+      color: #06121e;
+      border-color: var(--accent);
+    }
+    .search-box {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+    .lesson-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+    .lesson-card h2 { font-size: 1.2rem; margin-bottom: 10px; color: #e0f2fe; }
+    .lesson-card h3 { font-size: 1rem; margin: 14px 0 6px; color: var(--accent); }
+    .lesson-card ul { padding-right: 20px; margin-bottom: 10px; }
+    .lesson-card li { margin-bottom: 6px; }
+    pre {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      margin: 8px 0 12px;
+    }
+    .review-box {
+      background: var(--review-bg);
+      border: 1px solid var(--review-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+    .review-box h3 {
+      margin-top: 0;
+      color: var(--accent-2);
+    }
+    .hidden { display: none !important; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#f4f7fb] text-slate-900 selection:bg-amber-200 selection:text-royal-950">
-
-  <!-- Reusable Study & Learn Badge Template (Cloned into Header, Splash & App Icon Canvas) -->
-  <template id="studyLearnBadgeTemplate">
-    <svg viewBox="0 0 512 512" class="w-full h-full select-none" role="img" aria-label="Study & Learn Emblem: Math 1 - 12 and IT 1 - 5">
-      <defs>
-        <!-- Deep royal blue radial background -->
-        <radialGradient id="royalBgGrad" cx="50%" cy="42%" r="58%">
-          <stop offset="0%" stop-color="#1d5fe0" />
-          <stop offset="52%" stop-color="#0b2c78" />
-          <stop offset="100%" stop-color="#051336" />
-        </radialGradient>
-
-        <!-- Metallic gold rim & trim gradient -->
-        <linearGradient id="goldRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#fff0a6" />
-          <stop offset="28%" stop-color="#f7be27" />
-          <stop offset="65%" stop-color="#c88208" />
-          <stop offset="100%" stop-color="#ffe680" />
-        </linearGradient>
-
-        <!-- Inner gold bevel -->
-        <linearGradient id="innerGoldGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#b87306" />
-          <stop offset="50%" stop-color="#ffd95a" />
-          <stop offset="100%" stop-color="#9e5e02" />
-        </linearGradient>
-
-        <!-- Book page gradients -->
-        <linearGradient id="leftPageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="78%" stop-color="#f3f6fc" />
-          <stop offset="100%" stop-color="#dce4f2" />
-        </linearGradient>
-        <linearGradient id="rightPageGrad" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="78%" stop-color="#f3f6fc" />
-          <stop offset="100%" stop-color="#dce4f2" />
-        </linearGradient>
-
-        <!-- Graduation cap gradient -->
-        <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#293548" />
-          <stop offset="55%" stop-color="#0f172a" />
-          <stop offset="100%" stop-color="#020617" />
-        </linearGradient>
-
-        <!-- Banner dark navy gradient -->
-        <linearGradient id="bannerNavyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#0b245c" />
-          <stop offset="100%" stop-color="#040d24" />
-        </linearGradient>
-
-        <!-- Soft cyan glow for math/IT icons -->
-        <filter id="cyanGlow" x="-25%" y="-25%" width="150%" height="150%">
-          <feGaussianBlur stdDeviation="3.5" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-
-        <!-- Drop shadow for banner & book -->
-        <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
-          <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#020817" flood-opacity="0.55" />
-        </filter>
-
-        <clipPath id="badgeCircleClip">
-          <circle cx="256" cy="256" r="232" />
-        </clipPath>
-      </defs>
-
-      <!-- Outer Gold Ring -->
-      <circle cx="256" cy="256" r="248" fill="url(#goldRimGrad)" stroke="#7c4a03" stroke-width="3" />
-      <circle cx="256" cy="256" r="236" fill="url(#innerGoldGrad)" />
-
-      <!-- Main Badge Interior -->
-      <g clip-path="url(#badgeCircleClip)">
-        <circle cx="256" cy="256" r="232" fill="url(#royalBgGrad)" />
-
-        <!-- Subtle radial aura behind cap and book -->
-        <circle cx="256" cy="215" r="145" fill="#38bdf8" opacity="0.12" />
-
-        <!-- Left Side Math Icons (Calculator, Triangle/Protractor, +, -, x, ÷) -->
-        <g stroke="#38bdf8" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#cyanGlow)" opacity="0.92">
-          <!-- Calculator -->
-          <g transform="translate(86, 108)">
-            <rect x="0" y="0" width="44" height="58" rx="6" stroke-width="3.2" fill="#08235e" fill-opacity="0.55" />
-            <rect x="7" y="8" width="30" height="12" rx="2" stroke-width="2.5" />
-            <circle cx="12" cy="29" r="2.2" fill="#38bdf8" stroke="none" />
-            <circle cx="22" cy="29" r="2.2" fill="#38bdf8" stroke="none" />
-            <circle cx="32" cy="29" r="2.2" fill="#38bdf8" stroke="none" />
-            <circle cx="12" cy="39" r="2.2" fill="#38bdf8" stroke="none" />
-            <circle cx="22" cy="39" r="2.2" fill="#38bdf8" stroke="none" />
-            <circle cx="32" cy="39" r="2.2" fill="#38bdf8" stroke="none" />
-            <circle cx="12" cy="49" r="2.2" fill="#38bdf8" stroke="none" />
-            <rect x="20" y="46.5" width="14" height="5" rx="2" fill="#38bdf8" stroke="none" />
-          </g>
-
-          <!-- Set Square / Triangle Ruler -->
-          <g transform="translate(64, 184)">
-            <polygon points="4,56 54,56 4,6" stroke-width="3.4" fill="#08235e" fill-opacity="0.45" />
-            <polygon points="15,45 31,45 15,29" stroke-width="2.5" />
-          </g>
-
-          <!-- Plus sign above triangle -->
-          <g transform="translate(152, 168)" stroke-width="3.6">
-            <line x1="0" y1="-9" x2="0" y2="9" />
-            <line x1="-9" y1="0" x2="9" y2="0" />
-          </g>
-
-          <!-- Plus sign lower left -->
-          <g transform="translate(56, 266)" stroke-width="3.8">
-            <line x1="0" y1="-10" x2="0" y2="10" />
-            <line x1="-10" y1="0" x2="10" y2="0" />
-          </g>
-
-          <!-- Multiply (x) -->
-          <g transform="translate(96, 294)" stroke-width="3.6">
-            <line x1="-7" y1="-7" x2="7" y2="7" />
-            <line x1="7" y1="-7" x2="-7" y2="7" />
-          </g>
-
-          <!-- Minus (-) -->
-          <g transform="translate(148, 250)" stroke-width="3.6">
-            <line x1="-8" y1="0" x2="8" y2="0" />
-          </g>
-
-          <!-- Divide (÷) -->
-          <g transform="translate(68, 326)" stroke-width="3.6">
-            <line x1="-9" y1="0" x2="9" y2="0" />
-            <circle cx="0" cy="-7.5" r="2.2" fill="#38bdf8" stroke="none" />
-            <circle cx="0" cy="7.5" r="2.2" fill="#38bdf8" stroke="none" />
-          </g>
-        </g>
-
-        <!-- Right Side IT Icons (Globe, Code Laptop </> , Gear) -->
-        <g stroke="#38bdf8" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#cyanGlow)" opacity="0.92">
-          <!-- Globe -->
-          <g transform="translate(402, 128)" stroke-width="3">
-            <circle cx="0" cy="0" r="24" fill="#08235e" fill-opacity="0.5" />
-            <ellipse cx="0" cy="0" rx="11" ry="24" />
-            <line x1="-24" y1="0" x2="24" y2="0" />
-            <path d="M-19 -12 Q0 -7 19 -12" />
-            <path d="M-19 12 Q0 7 19 12" />
-          </g>
-
-          <!-- Laptop with </> -->
-          <g transform="translate(382, 184)">
-            <rect x="6" y="0" width="54" height="36" rx="4" stroke-width="3.2" fill="#08235e" fill-opacity="0.55" />
-            <path d="M0 40 H66 L60 46 H6 Z" stroke-width="2.8" fill="#38bdf8" fill-opacity="0.35" />
-            <!-- Code brackets </> -->
-            <polyline points="25,13 18,18 25,23" stroke-width="2.8" />
-            <polyline points="41,13 48,18 41,23" stroke-width="2.8" />
-            <line x1="35" y1="11" x2="31" y2="25" stroke-width="2.6" />
-          </g>
-
-          <!-- Gear -->
-          <g transform="translate(424, 294)" stroke-width="3">
-            <circle cx="0" cy="0" r="14" fill="#08235e" fill-opacity="0.45" />
-            <circle cx="0" cy="0" r="6" />
-            <line x1="0" y1="-21" x2="0" y2="-15" stroke-width="4.2" />
-            <line x1="0" y1="15" x2="0" y2="21" stroke-width="4.2" />
-            <line x1="-21" y1="0" x2="-15" y2="0" stroke-width="4.2" />
-            <line x1="15" y1="0" x2="21" y2="0" stroke-width="4.2" />
-            <line x1="-15" y1="-15" x2="-10.5" y2="-10.5" stroke-width="4.2" />
-            <line x1="10.5" y1="10.5" x2="15" y2="15" stroke-width="4.2" />
-            <line x1="15" y1="-15" x2="10.5" y2="-10.5" stroke-width="4.2" />
-            <line x1="-10.5" y1="10.5" x2="-15" y2="15" stroke-width="4.2" />
-          </g>
-        </g>
-
-        <!-- Open Book in Center -->
-        <g filter="url(#softShadow)">
-          <!-- Book back cover trim -->
-          <path d="M92 224 Q174 214 256 236 Q338 214 420 224 L414 316 Q334 302 256 326 Q178 302 98 316 Z" fill="#1e3a8a" stroke="#f59e0b" stroke-width="3" />
-
-          <!-- Left Page ("Math 1 - 12") -->
-          <path d="M100 218 Q178 208 254 232 L254 318 Q178 296 100 308 Z" fill="url(#leftPageGrad)" stroke="#94a3b8" stroke-width="1.5" />
-
-          <!-- Right Page ("IT 1 - 5") -->
-          <path d="M412 218 Q334 208 258 232 L258 318 Q334 296 412 308 Z" fill="url(#rightPageGrad)" stroke="#94a3b8" stroke-width="1.5" />
-
-          <!-- Center Spine Crease -->
-          <path d="M254 232 Q256 230 258 232 L258 324 L254 324 Z" fill="#64748b" opacity="0.55" />
-
-          <!-- Left Page Text: Math 1 - 12 -->
-          <g transform="translate(176, 260) rotate(-4)" text-anchor="middle" fill="#091e52" font-family="Inter, sans-serif" font-weight="800">
-            <text x="0" y="-4" font-size="36" letter-spacing="-0.5">Math</text>
-            <text x="0" y="33" font-size="33" letter-spacing="-0.5">1 – 12</text>
-          </g>
-
-          <!-- Right Page Text: IT 1 - 5 -->
-          <g transform="translate(336, 260) rotate(4)" text-anchor="middle" fill="#091e52" font-family="Inter, sans-serif" font-weight="800">
-            <text x="0" y="-4" font-size="38">IT</text>
-            <text x="0" y="33" font-size="33" letter-spacing="-0.5">1 – 5</text>
-          </g>
-        </g>
-
-        <!-- Graduation Cap & Gold Tassel at Top -->
-        <g filter="url(#softShadow)">
-          <!-- Cap base crown -->
-          <path d="M192 146 L192 178 Q256 206 320 178 L320 146 Z" fill="url(#capGrad)" stroke="#020617" stroke-width="2.5" />
-          <!-- Mortarboard diamond top -->
-          <polygon points="256,82 372,134 256,184 140,134" fill="url(#capGrad)" stroke="url(#goldRimGrad)" stroke-width="4.5" stroke-linejoin="round" />
-          <!-- Top button -->
-          <circle cx="256" cy="134" r="6.5" fill="url(#goldRimGrad)" stroke="#7c4a03" stroke-width="1.5" />
-          <!-- Gold tassel cord & tassel -->
-          <path d="M256 134 Q324 146 346 196" fill="none" stroke="url(#goldRimGrad)" stroke-width="4.5" stroke-linecap="round" />
-          <path d="M340 194 L352 194 L358 228 L334 228 Z" fill="url(#goldRimGrad)" stroke="#925604" stroke-width="2" stroke-linejoin="round" />
-          <line x1="340" y1="204" x2="338" y2="227" stroke="#925604" stroke-width="1.6" />
-          <line x1="346" y1="204" x2="346" y2="227" stroke="#925604" stroke-width="1.6" />
-          <line x1="352" y1="204" x2="354" y2="227" stroke="#925604" stroke-width="1.6" />
-        </g>
-
-        <!-- Sweeping Gold Ribbon Accent above Banner -->
-        <path d="M72 346 Q256 306 446 336 Q350 326 72 356 Z" fill="url(#goldRimGrad)" opacity="0.95" />
-
-        <!-- Bottom Dark Blue Banner with Gold Border -->
-        <g filter="url(#softShadow)">
-          <path
-            d="M46 344 Q256 322 466 344 L454 446 Q256 474 58 446 Z"
-            fill="url(#bannerNavyGrad)"
-            stroke="url(#goldRimGrad)"
-            stroke-width="6.5"
-            stroke-linejoin="round"
-          />
-          <path
-            d="M54 351 Q256 330 458 351 L447 439 Q256 465 65 439 Z"
-            fill="none"
-            stroke="#fbbf24"
-            stroke-width="1.5"
-            opacity="0.55"
-          />
-
-          <!-- "Study & Learn" Title -->
-          <text
-            x="256"
-            y="395"
-            text-anchor="middle"
-            fill="#ffffff"
-            stroke="#040d24"
-            stroke-width="3"
-            paint-order="stroke fill"
-            font-family="Inter, sans-serif"
-            font-weight="800"
-            font-size="45"
-            letter-spacing="-0.5"
-          >
-            Study &amp; Learn
-          </text>
-
-          <!-- "Learn • Practice • Succeed" Subtitle -->
-          <text
-            x="256"
-            y="424"
-            text-anchor="middle"
-            fill="#fde68a"
-            font-family="Inter, sans-serif"
-            font-style="italic"
-            font-weight="600"
-            font-size="21"
-            letter-spacing="0.4"
-          >
-            Learn • Practice • Succeed
-          </text>
-
-          <!-- Decorative Gold Lines & Star at Bottom -->
-          <line x1="158" y1="444" x2="232" y2="444" stroke="url(#goldRimGrad)" stroke-width="2.5" stroke-linecap="round" />
-          <line x1="280" y1="444" x2="354" y2="444" stroke="url(#goldRimGrad)" stroke-width="2.5" stroke-linecap="round" />
-          <polygon
-            points="256,431 260.2,439.8 270,441.2 262.9,448 264.6,457.7 256,453.1 247.4,457.7 249.1,448 242,441.2 251.8,439.8"
-            fill="url(#goldRimGrad)"
-            stroke="#7c4a03"
-            stroke-width="1.2"
-          />
-        </g>
-      </g>
-    </svg>
-  </template>
-
-  <!-- Top Application Header -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <!-- Header Emblem Mount -->
-          <div id="headerEmblemMount" class="w-12 h-12 rounded-full shrink-0 shadow-sm overflow-hidden"></div>
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
-                خوێندنی بەرنامەی عطاء
-              </h1>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-royal-900 text-gold-300 font-display">
-                Study &amp; Learn
-              </span>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-500">
-              پۆلی ١ تا ١٢ • پۆلی ٩ (بەشی زانستی و بەشی ئەدەبی) • بەشی IT (قۆناغی ١ تا ٥)
-            </p>
-          </div>
-        </div>
-
-        <!-- Global Progress Bar + Quick Self-Check Button -->
-        <div class="flex items-center justify-between md:justify-end gap-3 bg-slate-50 border border-slate-200/90 rounded-2xl px-3.5 py-2">
-          <div class="flex flex-col">
-            <span class="text-[11px] font-medium text-slate-500">پێشکەوتنی گشتیی خوێندن</span>
-            <div class="flex items-center gap-2">
-              <div class="w-28 sm:w-36 h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                <div id="globalProgressBar" class="h-full bg-royal-800 rounded-full transition-all duration-300" style="width: 0%"></div>
-              </div>
-              <span id="globalProgressText" class="text-xs sm:text-sm font-bold text-royal-900">0%</span>
-            </div>
-          </div>
-
-          <button
-            id="openCheckinBtn"
-            type="button"
-            class="px-3.5 py-2 rounded-xl bg-royal-900 hover:bg-royal-800 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-xs transition flex items-center gap-1.5 shrink-0"
-          >
-            <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span>پشکنینی خێرا</span>
-          </button>
-        </div>
-      </div>
-    </div>
+<body>
+  <header>
+    <h1>سەکۆی فێرکاری و پێداچوونەوە</h1>
+    <p>فێربوون و پێداچوونەوەی ڕێکخراو لە سایبەرسیکوریتی، بەشەکانی کۆد و ژیریی دەستکرد (AI)</p>
   </header>
 
-  <!-- Splash / App Showcase Banner with Full Emblem -->
-  <section aria-label="ناساندنی بەرنامە و ئایکۆنی سەرەکی" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5">
-    <div class="bg-gradient-to-br from-royal-950 via-royal-900 to-royal-800 text-white rounded-3xl p-5 sm:p-6 border border-gold-400/40 shadow-md">
-      <div class="flex flex-col sm:flex-row items-center gap-5">
-        <div id="splashEmblemMount" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full shrink-0 badge-float shadow-lg"></div>
-        <div class="flex-1 text-center sm:text-right space-y-2">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-gold-400/30 text-gold-300 text-xs font-semibold font-display">
-            <span>Learn • Practice • Succeed</span>
-          </div>
-          <h2 class="text-xl sm:text-2xl font-bold text-white">
-            خوێندنی بەرنامەی عطاء
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl">
-            بەرنامەیەکی ڕێکخراو بۆ خوێندنی مەنهەج لە پۆلی ١ تا ١٢ (لەگەڵ هەڵبژاردنی بەشی زانستی و بەشی ئەدەبی لە پۆلی ٩) و بەشی IT (قۆناغی ١ تا ٥) لەگەڵ تۆمارکردنی پێشکەوتن، خشتەی هەفتانە و تێبینیی تایبەت.
-          </p>
-        </div>
-      </div>
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="filterTrack('all', this)">هەموو بەشەکان</button>
+      <button class="tab-btn" onclick="filterTrack('cyber', this)">سایبەرسیکوریتی</button>
+      <button class="tab-btn" onclick="filterTrack('code', this)">بەشەکانی کۆد</button>
+      <button class="tab-btn" onclick="filterTrack('ai', this)">ژیریی دەستکرد (AI)</button>
     </div>
-  </section>
 
-  <!-- Main Workspace -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <input
+      id="searchInput"
+      class="search-box"
+      type="text"
+      placeholder="بگەڕێ بەدوای بابەت، چەمک، کۆد یان پێداچوونەوە..."
+      oninput="applyFilters()"
+    />
 
-    <!-- Stage & Grade Navigation Bar -->
-    <section aria-label="هەڵبژاردنی قۆناغ و پۆل" class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap gap-2" role="tablist" aria-label="قۆناغەکانی خوێندن">
-          <button
-            type="button"
-            data-stage="primary"
-            class="stage-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition border"
-          >
-            سەرەتایی (پۆلی ١ – ٦)
-          </button>
-          <button
-            type="button"
-            data-stage="intermediate"
-            class="stage-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition border"
-          >
-            ناوەندی و ئامادەیی (پۆلی ٧ – ١٢)
-          </button>
-          <button
-            type="button"
-            data-stage="it"
-            class="stage-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition border"
-          >
-            بەشی IT (قۆناغی ١ – ٥)
-          </button>
+    <div id="contentArea">
+      <!-- ==================== بەشی ١: سایبەرسیکوریتی ==================== -->
+      <article class="lesson-card" data-track="cyber">
+        <span class="badge">سایبەرسیکوریتی • وانەی ١</span>
+        <h2>بنەماکانی ئاسایشی زانیاری (CIA Triad) و دەسەڵاتەکان</h2>
+        <h3>فێربوون</h3>
+        <ul>
+          <li><strong>نهێنیبوون (Confidentiality):</strong> پاراستنی زانیاری لە بینینی کەسانی نایاسایی لە ڕێگەی کۆدکردن و سنووردارکردنی چوونەژوورەوە.</li>
+          <li><strong>تەواوەتی و دروستی (Integrity):</strong> دڵنیابوون لەوەی داتا بەبێ ڕێگەپێدان دەستکاری نەکراوە یان نەگۆڕدراوە.</li>
+          <li><strong>بەردەستبوون (Availability):</strong> دڵنیابوون لەوەی سیستەم و داتا لە کاتی پێویستدا بۆ بەکارهێنەرانی ڕێگەپێدراو کار دەکەن.</li>
+          <li><strong>کەمترین دەسەڵات (Least Privilege):</strong> پێدانی تەنها ئەو دەسەڵاتەی کە بۆ ڕاپەڕاندنی ئەرکەکە پێویستە.</li>
+        </ul>
+        <div class="review-box">
+          <h3>پێداچوونەوە</h3>
+          <p>سێ کۆڵەکەی سەرەکیی ئاسایش بریتین لە <strong>Confidentiality</strong>، <strong>Integrity</strong> و <strong>Availability</strong>؛ پاراستنی دروستی سیستەم لە ڕێگەی دابەشکردنی دەسەڵاتی ورد و کەمترین مافی پێویست دەستەبەر دەکرێت.</p>
         </div>
+      </article>
 
-        <!-- Search Filter Input -->
-        <div class="relative w-full sm:w-72">
-          <input
-            id="searchInput"
-            type="search"
-            placeholder="گەڕان لە وانە و بابەتەکان..."
-            class="w-full pr-10 pl-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-royal-800 focus:ring-2 focus:ring-royal-700/20 outline-none text-sm transition"
-          />
-          <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
-          </svg>
+      <article class="lesson-card" data-track="cyber">
+        <span class="badge">سایبەرسیکوریتی • وانەی ٢</span>
+        <h2>تۆڕەکان، پرۆتۆکۆڵەکان و پەیوەندیی پارێزراو (HTTPS / TLS)</h2>
+        <h3>فێربوون</h3>
+        <ul>
+          <li><strong>IP و DNS:</strong> ناونیشانی IP شوێنی لۆجیکیی ئامێرە لە تۆڕدا، و DNS ناوی دۆمەین دەگۆڕێت بۆ IP.</li>
+          <li><strong>HTTPS / TLS:</strong> ترافیکی نێوان وێبگەڕ و سێرڤەر کۆد دەکات تا لە هەوڵەکانی سیخوڕی و دەستکاریکردن لە ڕێگەدا پارێزراو بێت.</li>
+          <li><strong>MFA:</strong> زیادکردنی هۆکارێکی تری سەلماندن لەگەڵ وشەی نهێنی بۆ کەمکردنەوەی مەترسی دزرانی هەژمار.</li>
+        </ul>
+        <div class="review-box">
+          <h3>پێداچوونەوە</h3>
+          <p>بۆ پاراستنی زانیاری لە کاتی گواستنەوەدا، بەکارهێنانی <strong>HTTPS</strong> لەسەر <strong>TLS</strong> و چالاککردنی <strong>MFA</strong> لە هەنگاوە بنەڕەتی و کاریگەرەکانی ئاسایشی تۆڕن.</p>
         </div>
-      </div>
+      </article>
 
-      <!-- Grade / Stage Pills -->
-      <div id="levelPillsContainer" class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100"></div>
-
-      <!-- Grade 9 Track Switcher (Science vs Arts/Literature) -->
-      <div id="grade9TrackBar" class="hidden flex-col sm:flex-row sm:items-center justify-between gap-3 bg-amber-50/95 border border-amber-300 rounded-2xl p-3.5">
-        <div class="flex items-center gap-2.5">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-200 text-amber-950 font-bold text-sm">٩</span>
-          <div>
-            <p class="text-sm font-bold text-amber-950">پۆلی نۆیەم: هەڵبژاردنی لق</p>
-            <p class="text-xs text-amber-900/80">لە نێوان بەشی زانستی و بەشی ئەدەبیدا هەڵبژێرە</p>
-          </div>
+      <article class="lesson-card" data-track="cyber">
+        <span class="badge">سایبەرسیکوریتی • وانەی ٣</span>
+        <h2>لاوازییەکانی وێب (SQLi و XSS) و ڕێگەکانی بەرگری</h2>
+        <h3>فێربوون</h3>
+        <ul>
+          <li><strong>SQL Injection:</strong> ڕوودەدات کاتێک هاتووی بەکارهێنەر بە شێوەی نەپارێزراو دەخرێتە ناو کوێری داتابەیسەوە.</li>
+          <li><strong>XSS:</strong> ڕوودەدات کاتێک کۆدی جاڤاسکریپتی نەپاککراوە لەناو لاپەڕەی وێبدا جێبەجێ دەبێت.</li>
+          <li><strong>بەرگری:</strong> بەکارهێنانی Parameterized Queries و پاککردنەوە/کۆدکردنی دەرەنجامی هاتووەکان.</li>
+        </ul>
+        <pre>const stmt = db.prepare("SELECT id, role FROM users WHERE email = ?");
+const user = stmt.get(userEmail);</pre>
+        <div class="review-box">
+          <h3>پێداچوونەوە</h3>
+          <p>جیاکردنەوەی داتا لە فەرمانی کوێری (<strong>Parameterized Queries</strong>) ڕێگری لە SQL Injection دەکات، و پاککردنەوە/کۆدکردنی دەرەنجام ڕێگری لە XSS دەکات.</p>
         </div>
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            data-g9-track="science"
-            class="g9-track-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border"
-          >
-            بەشی زانستی
-          </button>
-          <button
-            type="button"
-            data-g9-track="arts"
-            class="g9-track-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border"
-          >
-            بەشی ئەدەبی
-          </button>
+      </article>
+
+      <article class="lesson-card" data-track="cyber">
+        <span class="badge">سایبەرسیکوریتی • وانەی ٤</span>
+        <h2>کۆدکردن (Encryption)، هاشکردن (Hashing) و پشتگیریی پاشەکەوت (Backup)</h2>
+        <h3>فێربوون</h3>
+        <ul>
+          <li><strong>Encryption:</strong> داتا بە کلیلێک (Key) دەگۆڕێت بۆ شێوەیەکی نەخوێندراو و بە کلیلی گونجاو دەگەڕێ
+ داتا بە کلیلێک (Key) دەگۆڕێت بۆ شێوەیەکی نەخوێندراو و بە کلیلی گونجاو دەگەڕێندرێتەوە بۆ دۆخی ڕەسەن؛ گرنگە بۆ پاراستنی نهێنیبوون لە کاتی گواستنەوە و هەڵگرتندا.</li>
+          <li><strong>Hashing و Salt:</strong> هاشکردن کردارێکی یەکئاراستەیە (بۆ نموونە بۆ وشەی نهێنی) و زیادکردنی <strong>Salt</strong> ڕێگری دەکات لە هاوبەشبوونی هاشی وشە نهێنییە لەیەکچووەکان.</li>
+          <li><strong>Backup (یاسای 3-2-1):</strong> هەبوونی سێ کۆپی لە داتا، لەسەر دوو جۆری جیاوازی میدیا، و لانیکەم یەک کۆپی لە شوێنێکی جیاواز (Off-site) بۆ پاراستن لە لەناوچوون یان هێرشی باجگیر (Ransomware).</li>
+        </ul>
+        <div class="review-box">
+          <h3>پێداچوونەوە</h3>
+          <p><strong>Encryption</strong> بۆ گەڕاندنەوەی داتای نهێنی بەکاردێت، <strong>Hashing + Salt</strong> بۆ پاراستنی وشەی نهێنییە، و یاسای <strong>3-2-1 Backup</strong> بۆ بەردەستبوون و گەڕاندنەوەی داتا لە کاتی قەیراندا زۆر گرنگە.</p>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <!-- Active Grade / Stage Banner & Completion Bar -->
-    <section id="selectionBanner" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div class="space-y-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="activeStageBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-royal-900 text-gold-300"></span>
-            <span id="activeTrackBadge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-950"></span>
-          </div>
-          <h2 id="activeLevelTitle" class="text-xl sm:text-2xl font-bold text-slate-900"></h2>
-          <p id="activeLevelSubtitle" class="text-sm text-slate-600"></p>
+      <!-- ==================== بەشی ٢: هەموو بەشەکانی کۆد ==================== -->
+      <article class="lesson-card" data-track="code">
+        <span class="badge">بەشەکانی کۆد • جاڤا (Java)</span>
+        <h2>بنەماکانی جاڤا، مەرج و لوپ، و پرۆگرامسازی ئۆبجێکت-ئۆریێنتد (OOP)</h2>
+        <h3>فێربوون</h3>
+        <ul>
+          <li>لە <strong>Java</strong>دا بەرنامەکان لەناو کلاسەکاندا ڕێک دەخرێن و جۆرەکانی داتا وەک <code>int</code>، <code>double</code>، <code>boolean</code>، و <code>String</code> بەکاردێن.</li>
+          <li>بۆ بڕیاردان <code>if / else if / else</code> و <code>switch</code> بەکاردێن، و بۆ دووبارەکردنەوە <code>for</code> و <code>while</code> بەکاردێن.</li>
+          <li>لە <strong>OOP</strong>دا <strong>Class</strong> نەخشەی دروستکردنی ئۆبجێکتە، <strong>Encapsulation</strong> داتا دەپارێزێت بە <code>private</code> و <code>getter/setter</code>، و <strong>Inheritance</strong> میراتگری دەدات بە <code>extends</code>.</li>
+        </ul>
+        <pre>class Student {
+    private String name;
+    private int score;
+
+    public Student(String name, int score) {
+        this.name = name;
+        this.score = score;
+    }
+
+    public String getStatus() {
+        return score &gt;= 50 ? "Passed" : "Failed";
+    }
+}</pre>
+        <div class="review-box">
+          <h3>پێداچوونەوە</h3>
+          <p><strong>Java</strong> بە پێکهاتەی کلاس، جۆرەکانی داتا، و چەمکەکانی <strong>OOP</strong> (وەک Encapsulation و Inheritance) یارمەتی نووسینی کۆدی ڕێک و پارێزراو و دووبارە-بەکارهێنراو دەدات.</p>
         </div>
+      </article>
 
-        <div class="flex flex-col sm:flex-row sm:items-center gap-3 lg:min-w-[330px]">
-          <div class="flex-1 bg-slate-50 border border-slate-200/80 rounded-xl p-3">
-            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
-              <span class="text-slate-600">تەواوبوونی ئەم قۆناغە</span>
-              <span id="levelCompletionLabel" class="text-royal-900">0 / 0</span>
-            </div>
-            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-              <div id="levelProgressBar" class="h-full bg-royal-800 rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
-          <button
-            id="resetLevelProgressBtn"
-            type="button"
-            class="px-3 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs font-semibold transition shrink-0"
-          >
-            سفرکردنەوە
-          </button>
+      <article class="lesson-card" data-track="code">
+        <span class="badge">بەشەکانی کۆد • پایتۆن (Python)</span>
+        <h2>پایتۆن: لیستەکان، فەنکشنەکان و پرۆسێسکردنی داتا</h2>
+        <h3>فێربوون</h3>
+        <ul>
+          <li><strong>Python</strong> سینتاکسێکی سادە و خوێندنەوەی ڕوونی هەیە و لە شیکاریی داتا، ئۆتۆمەیشن، وێب و AIدا زۆر بەکاردێت.</li>
+          <li><strong>List Comprehension</strong> ڕێگەیەکی خێرایە بۆ فلتەرکردن و دروستکردنی لیست بە مەرج.</li>
+          <li>فەنکشنەکان بە <code>def</code> پێناسە دەکرێن و بە <code>return</code> ئەنجام دەگەڕێننەوە.</li>
+        </ul>
+        <pre>numbers = [2, 5, 8, 11, 14, 17]
+evens = [n for n in numbers if n % 2 == 0]
+
+def summarize(items):
+    return {"count": len(items), "sum": sum(items)}
+
+print(summarize(evens))</pre>
+        <div class="review-box">
+          <h3>پێداچوونەوە</h3>
+          <p><strong>Python</strong> بە کورتی سینتاکس و هێزی لە کارکردن لەگەڵ لیست، فەنکشن و داتا ناسراوە و بۆ ئۆتۆمەیشن و پرۆسێسکردنی داتا زۆر گونجاوە.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- Content Grid: Subjects + Study Schedule & Notes -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-      <!-- Subjects Column -->
-      <section aria-label="وانە و بابەتەکان" class="lg:col-span-7 space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-base sm:text-lg font-bold text-slate-800">وانەکان و بابەتەکانی مەنهەج</h3>
-          <span id="subjectCountLabel" class="text-xs font-medium text-slate-500 bg-white border border-slate-200 px-3 py-1 rounded-full"></span>
-        </div>
-
-        <!-- Inline Status Box -->
-        <div id="statusMessageBox" class="hidden rounded-xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-2">
-          <span id="statusMessageText"></span>
-          <button id="closeStatusBtn" type="button" class="text-xs underline opacity-80 hover:opacity-100">داخستن</button>
-        </div>
-
-        <div id="subjectsContainer" class="space-y-3.5"></div>
-      </section>
-
-      <!-- Weekly Schedule & Personal Notes Column -->
-      <aside aria-label="خشتەی خوێندنی هەفتانە و تێبینییەکان" class="lg:col-span-5 space-y-5">
-
-        <!-- Weekly Schedule Card -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="text-base sm:text-lg font-bold text-slate-900">خشتەی خوێندنی هەفتانە</h3>
-              <p class="text-xs text-slate-500">ڕێکخستنی هەفتانە بۆ خوێندن و پێداچوونەوە</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-lg bg-royal-950 text-gold-300 text-xs font-semibold">هەفتانە</span>
-          </div>
-          <div id="weeklyScheduleList" class="space-y-2.5"></div>
-        </div>
-
-        <!-- Personal Notes Card -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-3.5">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base sm:text-lg font-bold text-slate-900">تێبینییەکانی خوێندن</h3>
-            <span class="text-xs font-medium text-royal-900 bg-amber-100 px-2.5 py-1 rounded-full">پاشەکەوت دەکرێت</span>
-          </div>
-          <p class="text-xs text-slate-500">
-            تێبینی و ئامانجەکانت بۆ ئەم پۆل یان قۆناغە بنووسە؛ لە وێبگەڕەکەتدا پارێزراو دەبێت.
-          </p>
-          <textarea
-            id="levelNotesTextarea"
-            rows="4"
-            placeholder="تێبینی یان پلانی خوێندنت لێرە بنووسە..."
-            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-royal-800 focus:ring-2 focus:ring-royal-700/20 outline-none p-3 text-sm leading-relaxed transition"
-          ></textarea>
-          <div class="flex items-center justify-between gap-2">
-            <button
-              id="saveNoteBtn"
-              type="button"
-              class="px-4 py-2 rounded-xl bg-royal-900 hover:bg-royal-800 text-white text-xs sm:text-sm font-semibold transition"
-            >
-              پاشەکەوتکردن
-            </button>
-            <button
-              id="clearNoteBtn"
-              type="button"
-              class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs font-semibold transition"
-            >
-              پاککردنەوە
-            </button>
-          </div>
-        </div>
-
-      </aside>
-    </div>
-  </main>
-
-  <!-- Quick Self-Check Modal -->
-  <div
-    id="checkinModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="checkinModalTitle"
-  >
-    <div class="bg-white border border-slate-200 rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
-        <div>
-          <span class="text-xs font-semibold text-gold-600 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">پشکنینی خێرا</span>
-          <h3 id="checkinModalTitle" class="text-lg font-bold text-slate-900 mt-1">تاقیکردنەوەی کورتی خۆهەڵسەنگاندن</h3>
-          <p id="checkinSubtitle" class="text-xs text-slate-500"></p>
-        </div>
-        <button
-          id="closeCheckinBtn"
-          type="button"
-          class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition"
-          aria-label="داخستن"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <div id="checkinQuestionsBox" class="space-y-4"></div>
-      <div id="checkinResultBox" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-4 text-sm text-slate-900 font-semibold"></div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-        <button
-          id="submitCheckinBtn"
-          type="button"
-          class="px-4 py-2.5 rounded-xl bg-royal-900 hover:bg-royal-800 text-white text-sm font-semibold transition"
-        >
-          بینینی ئەنجام
-        </button>
-        <button
-          id="restartCheckinBtn"
-          type="button"
-          class="px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition"
-        >
-          دووبارەکردنەوە
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 mt-10 py-5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p>خوێندنی بەرنامەی عطاء (Study &amp; Learn) • پۆلی ١ تا ١٢ و بەشی IT (قۆناغی ١ تا ٥)</p>
-      <p>پێشکەوتن و تێبینییەکانت بە شێوەی خۆکار پاشەکەوت دەکرێن.</p>
-    </div>
-  </footer>
-  <script>
-    /**
-     * =========================================================================
-     * BADGE MOUNTING & PWA MANIFEST / TOUCH ICON DATA URL SETUP
-     * =========================================================================
-     */
-    function mountStudyLearnEmblems() {
-      const tpl = document.getElementById('studyLearnBadgeTemplate');
-      if (!tpl) return;
-
-      const targets = ['headerEmblemMount', 'splashEmblemMount'];
-      targets.forEach((id, idx) => {
-        const mount = document.getElementById(id);
-        if (!mount) return;
-        mount.innerHTML = '';
-        const clone = tpl.content.cloneNode(true);
-        const svg = clone.querySelector('svg');
-        if (svg) {
-          // Ensure unique SVG gradient/clip IDs when multiple SVGs exist on the page
-          const prefix = `badge_${idx}_`;
-          const idMap = {};
-          svg.querySelectorAll('[id]').forEach((el) => {
-            const oldId = el.id;
-            const newId = prefix + oldId;
-            idMap[oldId] = newId;
-            el.id = newId;
-          });
-          svg.querySelectorAll('*').forEach((el) => {
-            ['fill', 'stroke', 'filter', 'clip-path'].forEach((attr) => {
-              const val = el.getAttribute(attr);
-              if (val && val.includes('url(#')) {
-                const match = val.match(/url\(#([^)]+)\)/);
-                if (match && idMap[match[1]]) {
-                  el.setAttribute(attr, `url(#${idMap[match[1]]})`);
-                }
-              }
-            });
-          });
-        }
-        mount.appendChild(clone);
-      });
-
-      // Render crisp PNG data URL onto an offscreen canvas for apple-touch-icon & manifest
-      try {
-        const svgEl = tpl.content.querySelector('svg');
-        if (!svgEl) return;
-        const serializer = new XMLSerializer();
-        const svgString = serializer.serializeToString(svgEl);
-        const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString);
-
-        const img = new Image();
-        img.onload = () => {
-          try {
-            const canvas = document.createElement('canvas');
-            canvas.width = 512;
-            canvas.height = 512;
-            const ctx = canvas.getContext('2d');
-            if (!ctx) return;
-            ctx.drawImage(img, 0, 0, 512, 512);
-            const pngDataUrl = canvas.toDataURL('image/png');
-
-            const touchIcon = document.createElement('link');
-            touchIcon.rel = 'apple-touch-icon';
-            touchIcon.sizes = '512x512';
-            touchIcon.href = pngDataUrl;
-            document.head.appendChild(touchIcon);
-
-            const favIcon = document.createElement('link');
-            favIcon.rel = 'icon';
-            favIcon.type = 'image/png';
-            favIcon.href = pngDataUrl;
-            document.head.appendChild(favIcon);
-
-            const manifestObj = {
-              name: 'خوێندنی بەرنامەی عطاء',
-              short_name: 'عطاء • Study & Learn',
-              description: 'مەنهەجی خوێندن پۆلی ١ تا ١٢ (پۆلی ٩ زانستی و ئەدەبی) و بەشی IT قۆناغی ١ تا ٥',
-              start_url: '.',
-              display: 'standalone',
-              background_color: '#071a4a',
-              theme_color: '#071a4a',
-              lang: 'ckb',
-              dir: 'rtl',
-              icons: [
-                {
-                  src: pngDataUrl,
-                  sizes: '512x512',
-                  type: 'image/png',
-                  purpose: 'any maskable'
-                }
-              ]
-            };
-
-            const manifestJson = JSON.stringify(manifestObj);
-            const manifestDataUrl = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(manifestJson);
-            const manifestLink = document.createElement('link');
-            manifestLink.rel = 'manifest';
-            manifestLink.href = manifestDataUrl;
-            document.head.appendChild(manifestLink);
-          } catch (canvasErr) {
-            console.error('Canvas icon generation skipped:', canvasErr);
-          }
-        };
-        img.src = svgDataUrl;
-      } catch (err) {
-        console.error('Manifest setup error:', err);
-      }
-    }
-
-    /**
-     * =========================================================================
-     * CURRICULUM DATA (GRADES 1-12 + GRADE 9 SCIENCE/ARTS + IT STAGES 1-5)
-     * =========================================================================
-     */
-    const CURRICULUM_DATA = {
-      primary: {
-        label: 'سەرەتایی (پۆلی ١ – ٦)',
-        badge: 'قۆناغی سەرەتایی',
-        levels: [
-          {
-            id: 'g1',
-            title: 'پۆلی یەکەمی سەرەتایی',
-            subtitle: 'بنەماکانی خوێندن، نووسین، ژمارەکان و ناسینی دەوروبەر',
-            subjects: [
-              { id: 'g1-kurdish', name: 'زمانی کوردی', hours: '٨ وانە / هەفتە', topics: ['پیتە ئەلفبێکان و دەنگەکان', 'خوێندنەوەی بڕگە و وشەی سادە', 'نووسینی پیت و ڕستەی کورت', 'چیرۆک و گۆرانی منداڵان'] },
-              { id: 'g1-math', name: 'بیرکاری', hours: '٦ وانە / هەفتە', topics: ['ناسینەوە و ژماردنی ژمارەکان تا ٢٠ و ١٠٠', 'کۆکردنەوەی سادە بە بەکارهێنانی شتومەک', 'کەمکردنەوەی سادە', 'شێوە ئەندازەییە سەرەتاییەکان'] },
-              { id: 'g1-science', name: 'زانستی گشتی', hours: '٣ وانە / هەفتە', topics: ['هەستەوەرەکانی مرۆڤ', 'گیانلەبەران و ڕووەکەکان', 'پاکوخاوێنی و تەندروستیی ڕۆژانە', 'ئاو، هەوا و وەرزەکانی ساڵ'] },
-              { id: 'g1-islamic', name: 'پەروەردەی ئیسلامی', hours: '٢ وانە / هەفتە', topics: ['سورەتە کورتەکانی قورئان', 'ڕەوشتی جوان و ڕاستگۆیی', 'ڕێزگرتن لە دایک و باوک و مامۆستا'] },
-              { id: 'g1-art', name: 'هونەر و وەرزش', hours: '٣ وانە / هەفتە', topics: ['وێنەکێشان و ڕەنگکردن', 'یارییە هەماهەنگییە سەرەتاییەکان'] }
-            ]
-          },
-          {
-            id: 'g2',
-            title: 'پۆلی دووەمی سەرەتایی',
-            subtitle: 'پەرەپێدانی خوێندنەوە، ژمارە تا ١٠٠٠ و تێگەیشتن لە ژینگە',
-            subjects: [
-              { id: 'g2-kurdish', name: 'زمانی کوردی', hours: '٨ وانە / هەفتە', topics: ['خوێندنەوەی دەقی درێژتر بە دەربڕینی ڕوون', 'ئیملا و ڕێنووسی وشە باوەکان', 'دروستکردنی ڕستەی ناوی و کرداری'] },
-              { id: 'g2-math', name: 'بیرکاری', hours: '٦ وانە / هەفتە', topics: ['نرخی شوێن (یەکە، دە، سەد)', 'کۆ و کەمکردنەوەی ژمارە دوو و سێ ژمارەییەکان', 'سەرەتای لێکدان و دابەشکردنی سادە', 'پێوانەی کات و درێژی'] },
-              { id: 'g2-science', name: 'زانستی گشتی', hours: '٣ وانە / هەفتە', topics: ['پێداویستییەکانی زیندەوەران', 'دۆخەکانی ماددە (ڕەق، شل، گاز)', 'بزوتن و هێزە سادەکان'] },
-              { id: 'g2-islamic', name: 'پەروەردەی ئیسلامی', hours: '٢ وانە / هەفتە', topics: ['لەبەرکردنی سورەتە هەڵبژێردراوەکان', 'هاوکاری و لێبووردەیی', 'خۆشەویستیی نیشتمان'] },
-              { id: 'g2-art', name: 'هونەر و وەرزش', hours: '٣ وانە / هەفتە', topics: ['دەستکاری و کاری هونەریی سادە', 'وەرزشی بەکۆمەڵ'] }
-            ]
-          },
-          {
-            id: 'g3',
-            title: 'پۆلی سێیەمی سەرەتایی',
-            subtitle: 'خشتەی لێکدان، کۆتایی قۆناغی یەکەمی سەرەتایی و ڕێزمانە سەرەتاییەکان',
-            subjects: [
-              { id: 'g3-kurdish', name: 'زمانی کوردی', hours: '٧ وانە / هەفتە', topics: ['تێگەیشتن لە دەق و وەڵامدانەوەی پرسیارەکان', 'ناو، جێناو و کردار لە ڕستەدا', 'نووسینی داڕشتنی کورتی بەسەرهاتی'] },
-              { id: 'g3-math', name: 'بیرکاری', hours: '٦ وانە / هەفتە', topics: ['خشتەی لێکدان تا ١٠ و لێکدانی فرەژمارەیی', 'دابەشکردنی بە پاشماوە و بێ پاشماوە', 'کەرتە سەرەتاییەکان', 'دەوری و ڕووبەری شێوە سادەکان'] },
-              { id: 'g3-science', name: 'زانستی گشتی', hours: '٣ وانە / هەفتە', topics: ['سوڕی ژیانی ڕووەک و ئاژەڵ', 'خۆر و کۆمەڵەی خۆر', 'پاراستنی وزە و ئاو'] },
-              { id: 'g3-social', name: 'کۆمەڵایەتی', hours: '٢ وانە / هەفتە', topics: ['خێزان، قوتابخانە و گەڕەک', 'ئەرک و مافی منداڵ لە کۆمەڵگەدا'] },
-              { id: 'g3-islamic', name: 'پەروەردەی ئیسلامی', hours: '٢ وانە / هەفتە', topics: ['قورئان و فەرموودە ئاسانەکان', 'ڕەوشتی بەرزی هاوڕێیەتی'] }
-            ]
-          },
-          {
-            id: 'g4',
-            title: 'پۆلی چوارەمی سەرەتایی',
-            subtitle: 'دەستپێکی زمانی عەرەبی و ئینگلیزی، کەرتە دەییەکان و جوگرافیا',
-            subjects: [
-              { id: 'g4-kurdish', name: 'زمانی کوردی', hours: '٦ وانە / هەفتە', topics: ['ڕێزمانی کوردی: جۆرەکانی ناو و ئاوەڵکار', 'خوێندنەوە و شیکاریی بابەتە ئەدەبی و زانستییەکان', 'بەکارهێنانی هێماکانی خاڵبەندی'] },
-              { id: 'g4-arabic', name: 'زمانی عەرەبی', hours: '٤ وانە / هەفتە', topics: ['پیتە عەرەبییەکان، بزوێنەکان و خوێندنەوەی سادە', 'وشە و ڕستەی ڕۆژانە و ناساندنی خۆ'] },
-              { id: 'g4-english', name: 'زمانی ئینگلیزی', hours: '٤ وانە / هەفتە', topics: ['Letters, phonics & basic vocabulary', 'Greetings, numbers, colors & family', 'Simple present sentences'] },
-              { id: 'g4-math', name: 'بیرکاری', hours: '٦ وانە / هەفتە', topics: ['ژمارە گەورەکان و خڕکردنەوەیان', 'کۆ، کەم، لێکدان و دابەشکردنی کەرت و دەییەکان', 'پێوانەی گۆشە و جۆرەکانی سێگۆشە'] },
-              { id: 'g4-science', name: 'زانست', hours: '٤ وانە / هەفتە', topics: ['خانە و زیندەوەران', 'سیستەمەکانی لەشی مرۆڤ', 'کارەبا و موگناتیسی سەرەتایی'] },
-              { id: 'g4-social', name: 'کۆمەڵایەتی', hours: '٣ وانە / هەفتە', topics: ['نەخشەی کوردستان و عێراق', 'کەشوهەوا و سەرچاوە سروشتییەکان'] }
-            ]
-          },
-          {
-            id: 'g5',
-            title: 'پۆلی پێنجەمی سەرەتایی',
-            subtitle: 'فراوانبوونی کەرتەکان، ڕێژەی سەدی سەرەتایی، مێژوو و زانست',
-            subjects: [
-              { id: 'g5-kurdish', name: 'زمانی کوردی', hours: '٦ وانە / هەفتە', topics: ['پێکهاتەی ڕستە و کار و بکەر', 'داڕشتنی وەسفیی و کۆمەڵایەتی', 'شیعر و ئەدەبی منداڵان'] },
-              { id: 'g5-arabic', name: 'زمانی عەرەبی', hours: '٤ وانە / هەفتە', topics: ['المبتدأ والخبر وکان وأخواتها بە شێوەی سادە', 'خوێندنەوەی دەقی فێرکاری و گفتوگۆ'] },
-              { id: 'g5-english', name: 'زمانی ئینگلیزی', hours: '٤ وانە / هەفتە', topics: ['Daily routines, jobs & places', 'Present continuous & simple questions', 'Short reading comprehension'] },
-              { id: 'g5-math', name: 'بیرکاری', hours: '٦ وانە / هەفتە', topics: ['کردارەکانی سەر کەرتە ئاسایی و دەییەکان', 'تێگەیشتن لە ڕێژە و ڕێژەی سەدی', 'ڕووبەر و دەوری شێوە ئەندازەییەکان'] },
-              { id: 'g5-science', name: 'زانست', hours: '٤ وانە / هەفتە', topics: ['گۆڕانکارییەکانی ماددە و تێکەڵەکان', 'بەرگەهەوا و وزە', 'هاوسەنگیی ژینگە'] },
-              { id: 'g5-social', name: 'کۆمەڵایەتی', hours: '٣ وانە / هەفتە', topics: ['مێژووی دێرینی ناوچەکە', 'دانیشتووان و چالاکییە ئابوورییەکان'] }
-            ]
-          },
-          {
-            id: 'g6',
-            title: 'پۆلی شەشەمی سەرەتایی',
-            subtitle: 'کۆتایی قۆناغی سەرەتایی، هاوکێشەی سەرەتایی، قەبارە و زانست',
-            subjects: [
-              { id: 'g6-kurdish', name: 'زمانی کوردی', hours: '٦ وانە / هەفتە', topics: ['ڕستەی سادە و لێکدراو، هۆکار و ئەنجام', 'پوختەکردنەوەی دەق و نووسینی فەرمیی سادە', 'پێداچوونەوەی گشتیی ڕێنووس و ڕێزمان'] },
-              { id: 'g6-arabic', name: 'زمانی عەرەبی', hours: '٤ وانە / هەفتە', topics: ['الفاعل والمفعول به وحروف الجر', 'دەقی ئەدەبی و ڕاهێنانی ڕێزمانی'] },
-              { id: 'g6-english', name: 'زمانی ئینگلیزی', hours: '٤ وانە / هەفتە', topics: ['Past simple tense & storytelling', 'Comparatives, advice & travel', 'Paragraph writing'] },
-              { id: 'g6-math', name: 'بیرکاری', hours: '٦ وانە / هەفتە', topics: ['ژمارە تەواوە سەرەتاییەکان و هێڵی ژمارە', 'ڕێژە، ڕێژەبەند و ڕێژەی سەدی', 'هاوکێشە یەک هەنگاوییەکان', 'قەبارەی لاکێشە و ڕووبەری سێگۆشە'] },
-              { id: 'g6-science', name: 'زانست', hours: '٤ وانە / هەفتە', topics: ['خانە و بۆماوەزانیی سەرەتایی', 'وزەی کارەبا و خولگەکان', 'زەوی و گۆڕانکارییەکانی ڕووەکەی'] },
-              { id: 'g6-social', name: 'کۆمەڵایەتی', hours: '٣ وانە / هەفتە', topics: ['جوگرافیای هەرێم و وڵات', 'هاووڵاتیبوون و یاسا سەرەتاییەکان'] }
-            ]
-          }
-        ]
-      },
-      intermediate: {
-        label: 'ناوەندی و ئامادەیی (پۆلی ٧ – ١٢)',
-        badge: 'قۆناغی ناوەندی و ئامادەیی',
-        levels: [
-          {
-            id: 'g7',
-            title: 'پۆلی حەوتەمی بنەڕەتی',
-            subtitle: 'ژمارە تەواوەکان، ژمارە ڕێژییەکان، هاوکێشە، نایەکسانی و ئەندازە',
-            subjects: [
-              { id: 'g7-math', name: 'بیرکاری', hours: '٥ وانە / هەفتە', topics: ['ژمارە تەواوەکان و نرخی ڕەها', 'ژمارە ڕێژییەکان، بەراوردکردن و کردارەکان', 'دەربڕینە جەبرییەکان، هاوکێشە و نایەکسانییەکان', 'ڕێژەی سەدی، گۆشەکان، ڕووبەر و قەبارە'] },
-              { id: 'g7-kurdish', name: 'زمانی کوردی و ئەدەب', hours: '٥ وانە / هەفتە', topics: ['ڕستەسازی و کەرەستەکانی ڕستەی کوردی', 'خوێندنەوەی ئەدەبی و شیکاریی دەق', 'داڕشتن و ڕێنووس'] },
-              { id: 'g7-arabic', name: 'زمانی عەرەبی', hours: '٤ وانە / هەفتە', topics: ['قواعد اللغة العربية للمرحلة المتوسطة', 'النصوص والمطالعة والتعبير'] },
-              { id: 'g7-english', name: 'زمانی ئینگلیزی', hours: '٤ وانە / هەفتە', topics: ['Tenses review, modals & conditionals', 'Reading skills, dialogues & writing'] },
-              { id: 'g7-science', name: 'فیزیا، کیمیا و زیندەزانی', hours: '٥ وانە / هەفتە', topics: ['پێوانە، هێز و جووڵە', 'بارستایی، چڕی و ماددە', 'زیندەوەران و ژینگە'] },
-              { id: 'g7-social', name: 'مێژوو و جوگرافیا', hours: '٣ وانە / هەفتە', topics: ['شارستانییەتەکان و مێژووی هاوچەرخ', 'جوگرافیای سروشتی و مرۆیی'] }
-            ]
-          },
-          {
-            id: 'g8',
-            title: 'پۆلی هەشتەمی بنەڕەتی',
-            subtitle: 'ژمارە ناڕێژییەکان، تیۆرمی پیتاگۆرس، هێڵکاری و زانستەکان',
-            subjects: [
-              { id: 'g8-math', name: 'بیرکاری', hours: '٥ وانە / هەفتە', topics: ['ژمارە ناڕێژییەکان و ڕەگی دووجا و سێجا', 'تیۆرمی پیتاگۆرس و شێوە لێکچووەکان', 'سیستەمی هاوکێشە و هێڵکاریی هێڵی', 'ڕووبەری لاوەکی و قەبارەی لوولە و قووچەک'] },
-              { id: 'g8-kurdish', name: 'زمانی کوردی و ئەدەب', hours: '٥ وانە / هەفتە', topics: ['جۆرەکانی کار، کات و ڕووەکانی کار', 'ئەدەبی کلاسیک و نوێی کوردی'] },
-              { id: 'g8-arabic', name: 'زمانی عەرەبی', hours: '٤ وانە / هەفتە', topics: ['الأسماء الخمسة والأفعال الخمسة والتوابع', 'نصوص أدبية وإنشاء'] },
-              { id: 'g8-english', name: 'زمانی ئینگلیزی', hours: '٤ وانە / هەفتە', topics: ['Passive voice, reported speech & vocabulary', 'Structured paragraphs & comprehension'] },
-              { id: 'g8-science', name: 'فیزیا، کیمیا و زیندەزانی', hours: '٥ وانە / هەفتە', topics: ['تیشک، دەنگ و کارەبا', 'خشتەی خولی و کارلێکە کیمیاییەکان', 'کۆئەندامەکانی لەش و زیندەزانی'] },
-              { id: 'g8-social', name: 'مێژوو و جوگرافیا', hours: '٣ وانە / هەفتە', topics: ['مێژووی کوردستان و ناوچەکە', 'دانیشتووان، کشتوکاڵ و پیشەسازی'] }
-            ]
-          },
-          {
-            id: 'g9',
-            title: 'پۆلی نۆیەمی بنەڕەتی',
-            subtitle: 'هەڵبژاردنی نێوان بەشی زانستی و بەشی ئەدەبی',
-            tracks: {
-              science: {
-                badge: 'پۆلی ٩ • بەشی زانستی',
-                description: 'جەختکردنەوە لەسەر بیرکاریی پێشکەوتوو، فیزیا، کیمیا، زیندەزانی و شیکاریی زانستی.',
-                subjects: [
-                  { id: 'g9s-math', name: 'بیرکاری (بەشی زانستی)', hours: '٦ وانە / هەفتە', topics: ['هاوکێشە و نایەکسانییە دوو گۆڕاوەکان', 'سێگۆشەزانیی سەرەتایی و ڕێژە سێگۆشەییەکان', 'ئەندازەی شیکاری و لێژی هێڵ', 'ئامار و ئەگەر'] },
-                  { id: 'g9s-physics', name: 'فیزیا', hours: '٤ وانە / هەفتە', topics: ['یاساکانی نیوتن بۆ جووڵە', 'کار و وزە و توانا', 'شەپۆلەکان، تیشک و هاوێنەکان'] },
-                  { id: 'g9s-chemistry', name: 'کیمیا', hours: '٤ وانە / هەفتە', topics: ['پێکهاتەی گەردیلە و بەستەری کیمیایی', 'هاوسەنگکردنی هاوکێشەی کیمیایی', 'ترش، تفت و خوێیەکان'] },
-                  { id: 'g9s-biology', name: 'زیندەزانی', hours: '٤ وانە / هەفتە', topics: ['دابەشبوونی خانە (مایتۆسیس و مایۆسیس)', 'بنەماکانی بۆماوەزانی و DNA', 'سیستەمی دەمار و هۆرمۆنەکان'] },
-                  { id: 'g9s-kurdish', name: 'زمانی کوردی و ئەدەب', hours: '٤ وانە / هەفتە', topics: ['ڕێزمان و ڕستەسازیی کوردی', 'شیکاریی دەقی ئەدەبی و نووسین'] },
-                  { id: 'g9s-english', name: 'زمانی ئینگلیزی', hours: '٤ وانە / هەفتە', topics: ['Scientific reading, grammar & academic vocabulary'] }
-                ]
-              },
-              arts: {
-                badge: 'پۆلی ٩ • بەشی ئەدەبی',
-                description: 'جەختکردنەوە لەسەر ئەدەبی کوردی و عەرەبی، مێژوو، جوگرافیا، کۆمەڵناسی و بیرکاریی گشتی.',
-                subjects: [
-                  { id: 'g9a-kurdish', name: 'زمانی کوردی و ڕەوانبێژی', hours: '٦ وانە / هەفتە', topics: ['مێژووی ئەدەبی کوردی و شاعیرانی دیار', 'ڕەوانبێژی (لێکچواندن، خوازە و جوانکاری)', 'ڕێزمانی ورد و نووسینی وتار'] },
-                  { id: 'g9a-arabic', name: 'زمانی عەرەبی و ئەدەب', hours: '٥ وانە / هەفتە', topics: ['النحو والصرف والبلاغة', 'النصوص الأدبية والشعر والنثر'] },
-                  { id: 'g9a-history', name: 'مێژوو', hours: '٤ وانە / هەفتە', topics: ['مێژووی نوێ و هاوچەرخی کوردستان و جیهان', 'خوێندنەوەی سەرچاوە مێژووییەکان'] },
-                  { id: 'g9a-geography', name: 'جوگرافیا', hours: '٤ وانە / هەفتە', topics: ['جوگرافیای هەرێمی، ئابووری و نەخشەسازی', 'کێشەکانی ژینگە و دانیشتووان'] },
-                  { id: 'g9a-social', name: 'فەلسەفە و کۆمەڵناسیی سەرەتایی', hours: '٣ وانە / هەفتە', topics: ['بنەماکانی بیرکردنەوەی لۆژیکی', 'پەیوەندییە کۆمەڵایەتییەکان و کلتوور'] },
-                  { id: 'g9a-math', name: 'بیرکاریی گشتی و ئامار', hours: '٣ وانە / هەفتە', topics: ['ڕێژەی سەدی، قازانج و باج', 'خوێندنەوەی هێڵکاری و ناوەندە ئامارییەکان'] }
-                ]
-              }
-            }
-          },
-          {
-            id: 'g10',
-            title: 'پۆلی دەیەمی ئامادەیی',
-            subtitle: 'سەرەتای قۆناغی ئامادەیی و قووڵبوونەوە لە وانە پسپۆڕییەکان',
-            subjects: [
-              { id: 'g10-math', name: 'بیرکاری', hours: '٥ وانە / هەفتە', topics: ['فەنکشنەکان و نەخشەکانیان', 'سێگۆشەزانی و هاوکێشە سێگۆشەییەکان', 'ماتریکسی سەرەتایی و ئاڕاستەبڕەکان'] },
-              { id: 'g10-kurdish', name: 'زمانی کوردی و ئەدەب', hours: '٥ وانە / هەفتە', topics: ['قۆناغەکانی ئەدەبی کوردی', 'ڕێزمان و ڕەخنەی ئەدەبیی سەرەتایی'] },
-              { id: 'g10-arabic', name: 'زمانی عەرەبی', hours: '٤ وانە / هەفتە', topics: ['قواعد النحو والبيان والإنشاء'] },
-              { id: 'g10-english', name: 'زمانی ئینگلیزی', hours: '٤ وانە / هەفتە', topics: ['Advanced grammar, reading comprehension & essay basics'] },
-              { id: 'g10-science-group', name: 'فیزیا، کیمیا و زیندەزانی', hours: '٦ وانە / هەفتە', topics: ['میکانیک و کارەبا', 'هاوکێشە و ستۆکیۆمێتری', 'خانە، زیندەزانی و ژینگە'] },
-              { id: 'g10-humanities', name: 'مێژوو و جوگرافیا', hours: '٣ وانە / هەفتە', topics: ['گۆڕانکارییە جیۆپۆلەتیکی و مێژووییەکان'] }
-            ]
-          },
-          {
-            id: 'g11',
-            title: 'پۆلی یازدەیەمی ئامادەیی',
-            subtitle: 'پەرەپێدانی پسپۆڕی و خۆئامادەکردن بۆ تاقیکردنەوە نیشتمانییەکان',
-            subjects: [
-              { id: 'g11-math', name: 'بیرکاری', hours: '٥ وانە / هەفتە', topics: ['ڕادە و لۆگاریتمەکان', 'سنوور و بەردەوامیی سەرەتایی', 'ئەندازەی شیکاری و بڕگە قووچەکییەکان'] },
-              { id: 'g11-kurdish', name: 'زمانی کوردی و ئەدەب', hours: '٥ وانە / هەفتە', topics: ['شیکاریی شیعر و پەخشانی کوردی', 'ڕێزمانی وەرگێڕان و ڕستەسازی'] },
-              { id: 'g11-arabic', name: 'زمانی عەرەبی', hours: '٤ وانە / هەفتە', topics: ['النحو والبلاغة والأدب العربي'] },
-              { id: 'g11-english', name: 'زمانی ئینگلیزی', hours: '٤ وانە / هەفتە', topics: ['Academic writing, listening & critical reading'] },
-              { id: 'g11-specialized', name: 'وانە پسپۆڕییەکان (زانستی / وێژەیی)', hours: '٦ وانە / هەفتە', topics: ['بەشی زانستی: فیزیا، کیمیا و زیندەزانیی یازدە', 'بەشی وێژەیی: مێژوو، جوگرافیا و فەلسەفەی یازدە'] }
-            ]
-          },
-          {
-            id: 'g12',
-            title: 'پۆلی دوازدەیەمی ئامادەیی',
-            subtitle: 'ساڵی کۆتایی ئامادەیی و خۆئامادەکردن بۆ وزاری و زانکۆ',
-            subjects: [
-              { id: 'g12-math', name: 'بیرکاری', hours: '٦ وانە / هەفتە', topics: ['کالکیڵۆس (گرتە، تەواوکاری و جێبەجێکردنەکانیان)', 'ئەندازەی شیکاری، ئاڕاستەبڕ و ئەگەر'] },
-              { id: 'g12-kurdish', name: 'زمانی کوردی و ئەدەب', hours: '٥ وانە / هەفتە', topics: ['مێژووی ئەدەب، ڕەخنە و ڕێزمانی کوردی بۆ وزاری'] },
-              { id: 'g12-arabic', name: 'زمانی عەرەبی', hours: '٥ وانە / هەفتە', topics: ['قواعد النحو والأدب والبلاغة (مەنهەجی وزاری)'] },
-              { id: 'g12-english', name: 'زمانی ئینگلیزی', hours: '٥ وانە / هەفتە', topics: ['Curriculum units, grammar & exam practice'] },
-              { id: 'g12-major', name: 'وانە سەرەکییەکانی بەش (زانستی / وێژەیی)', hours: '٧ وانە / هەفتە', topics: ['زانستی: فیزیا، کیمیا و زیندەزانیی دوازدە', 'وێژەیی: مێژوو، جوگرافیا و ئابووری/فەلسەفە'] }
-            ]
-          }
-        ]
-      },
-      it: {
-        label: 'بەشی IT (قۆناغی ١ تا ٥)',
-        badge: 'بەشی IT',
-        levels: [
-          {
-            id: 'it1',
-            title: 'قۆناغی ١ (IT Stage 1)',
-            subtitle: 'بنەماکانی کۆمپیوتەر، سیستەمە ژمارەییەکان، ئەلگۆریتم و سەرەتای پرۆگرامسازی',
-            subjects: [
-              { id: 'it1-intro', name: 'بنەماکانی تەکنەلۆجیای زانیاری', hours: '٤ یەکە', topics: ['پێکهاتەکانی Hardware و Software', 'سیستەمە ژمارەییەکان (Binary, Decimal, Hex)', 'سیستەمەکانی کارپێکردن'] },
-              { id: 'it1-prog', name: 'بنەماکانی پرۆگرامسازی', hours: '٥ یەکە', topics: ['فلوچارت و ئەلگۆریتمە سەرەتاییەکان', 'گۆڕاوەکان، جۆرەکانی داتا و مەرجەکان', 'لوپەکان و فانکشنە سادەکان'] },
-              { id: 'it1-math', name: 'بیرکاری بۆ IT و لۆژیک', hours: '٤ یەکە', topics: ['لۆژیکی بیرکاری و خشتەی ڕاستی', 'کۆمەڵەکان، ماتریکس و بنەمای ژماردن'] },
-              { id: 'it1-web', name: 'بنەمای وێب (HTML5 & CSS3)', hours: '٣ یەکە', topics: ['پێکهاتەی پەڕەی وێب و تاگە سەرەکییەکان', 'دیزاینی سەرەتایی و ڕێکخستنی پەڕە'] }
-            ]
-          },
-          {
-            id: 'it2',
-            title: 'قۆناغی ٢ (IT Stage 2)',
-            subtitle: 'پێکهاتەی داتا، پرۆگرامسازیی شتخواز (OOP)، بنکەدراوە و تۆڕەکان',
-            subjects: [
-              { id: 'it2-oop', name: 'پرۆگرامسازیی شتخواز (OOP)', hours: '٤ یەکە', topics: ['Class و Object', 'بۆماوەیی (Inheritance)، پۆلی مۆرفیزم و Encapsulation'] },
-              { id: 'it2-ds', name: 'پێکهاتەی داتا و ئەلگۆریتم', hours: '٤ یەکە', topics: ['Arrays، Linked Lists، Stacks و Queues', 'گەڕان و ڕیزکردن'] },
-              { id: 'it2-db', name: 'بنکەدراوەکان (Database - SQL)', hours: '٤ یەکە', topics: ['مۆدێلی پەیوەندیدار (ERD) و نۆرمالایکردن', 'کوێرییەکانی SQL (SELECT, JOIN, INSERT, UPDATE)'] },
-              { id: 'it2-net', name: 'بنەماکانی تۆڕی کۆمپیوتەر', hours: '٣ یەکە', topics: ['مۆدێلەکانی OSI و TCP/IP', 'ناونیشانی IP، Subnetting و ڕاوتینگ'] }
-            ]
-          },
-          {
-            id: 'it3',
-            title: 'قۆناغی ٣ (IT Stage 3)',
-            subtitle: 'گەشەپێدانی وێب، ئەندازیاریی نەرمەکاڵا، سیستەمە کارپێکراوەکان و ئاسایش',
-            subjects: [
-              { id: 'it3-webdev', name: 'گەشەپێدانی وێب', hours: '٤ یەکە', topics: ['JavaScript، DOM و ڕووکاری کارا', 'دروستکردنی API و پەیوەستکردن بە بنکەدراوەوە'] },
-              { id: 'it3-se', name: 'ئەندازیاریی نەرمەکاڵا', hours: '٣ یەکە', topics: ['مۆدێلەکانی گەشەپێدانی نەرمەکاڵا', 'شیکاریی پێداویستییەکان، UML و تاقیکردنەوە'] },
-              { id: 'it3-os', name: 'سیستەمە کارپێکراوەکان', hours: '٣ یەکە', topics: ['بەڕێوەبردنی پرۆسەکان و Scheduling', 'بەڕێوەبردنی میمۆری و سیستەمی فایل'] },
-              { id: 'it3-sec', name: 'ئاسایشی زانیاری', hours: '٣ یەکە', topics: ['بنەماکانی کۆدکردن (Cryptography)', 'پاراستنی تۆڕ و ڕێگاکانی بەرگری'] }
-            ]
-          },
-          {
-            id: 'it4',
-            title: 'قۆناغی ٤ (IT Stage 4)',
-            subtitle: 'مۆبایل، هەژمارکردنی هەوری، داتا و زیرەکیی دەستکرد',
-            subjects: [
-              { id: 'it4-mobile', name: 'گەشەپێدانی ئەپڵیکەیشنی مۆبایل', hours: '٤ یەکە', topics: ['دیزاینی ڕووکاری مۆبایل و UX', 'بەکارهێنانی API و پاشەکەوتکردنی ناوخۆیی'] },
-              { id: 'it4-cloud', name: 'هەژمارکردنی هەوری و DevOps', hours: '٣ یەکە', topics: ['خزمەتگوزارییەکانی Cloud', 'کۆنتێنەرەکان و کۆنترۆڵی وەشان (Git)'] },
-              { id: 'it4-ai', name: 'زیرەکیی دەستکرد و داتا', hours: '٤ یەکە', topics: ['شیکاریی داتا و ئامادەکردنی زانیاری', 'چەمکەکانی فێربوونی ئامێر (Machine Learning)'] },
-              { id: 'it4-proj', name: 'پڕۆژەی پراکتیکی I', hours: '٣ یەکە', topics: ['دیزاین و پلانڕێژیی پڕۆژەیەکی کرداریی IT'] }
-            ]
-          },
-          {
-            id: 'it5',
-            title: 'قۆناغی ٥ (IT Stage 5)',
-            subtitle: 'تەلارسازیی سیستەم، ئاسایشی پێشکەوتوو، بەڕێوەبردنی پڕۆژە و پڕۆژەی دەرچوون',
-            subjects: [
-              { id: 'it5-arch', name: 'تەلارسازیی سیستەمە دابەشکراوەکان', hours: '٣ یەکە', topics: ['Microservices و API Gateway', 'هاوسەنگکردنی بار و خۆڕاگری سیستەم'] },
-              { id: 'it5-secops', name: 'ئاسایشی پێشکەوتوو و مەترسی', hours: '٣ یەکە', topics: ['پشکنینی لاوازییەکان و پاراستنی داتا', 'سیاسەتەکانی ئاسایش و بەردەوامیی کار'] },
-              { id: 'it5-pm', name: 'بەڕێوەبردنی پڕۆژەکانی IT', hours: '٣ یەکە', topics: ['پلانڕێژی کات، بودجە و تیم', 'مافی خاوەندارێتیی فیکری و ئەخلاقی پیشەیی'] },
-              { id: 'it5-thesis', name: 'پڕۆژەی دەرچوون', hours: '٥ یەکە', topics: ['جێبەجێکردن، تاقیکردنەوە و ئامادەکردنی ڕاپۆرت و نمایش'] }
-            ]
-          }
-        ]
-      }
-    };
-    const WEEKLY_SCHEDULE = [
-      { day: 'شەممە', focus: 'خوێندنی بابەتی نوێ لە وانە سەرەکییەکان' },
-      { day: 'یەکشەممە', focus: 'شیکردنەوەی ڕاهێنان و پرسیارە پراکتیکییەکان' },
-      { day: 'دووشەممە', focus: 'پێداچوونەوەی وانەکانی پێشوو و نووسینی تێبینی' },
-      { day: 'سێشەممە', focus: 'خوێندنی وانە زمانەوانی یان پسپۆڕییەکانی قۆناغ' },
-      { day: 'چوارشەممە', focus: 'چارەسەرکردنی بابەتە تێنەگەیشتووەکان' },
-      { day: 'پێنجشەممە', focus: 'پشکنینی خێرا و هەڵسەنگاندنی هەفتانە' },
-      { day: 'هەینی', focus: 'پشووی کورت و ڕێکخستنەوەی پلانی هەفتەی داهاتوو' }
-    ];
-
-    const SELF_CHECK_QUESTIONS = [
-      {
-        q: 'لە پۆلی نۆیەمدا چ دوو لقێک بۆ هەڵبژاردن دانراون؟',
-        options: ['بەشی زانستی و بەشی ئەدەبی', 'تەنها بەشی هونەر', 'هیچ لقێک نییە'],
-        answer: 0
-      },
-      {
-        q: 'بەشی IT لە خوێندنی بەرنامەی عطاء چ قۆناغێک تا چ قۆناغێک دەگرێتەوە؟',
-        options: ['قۆناغی ١ تا ٥', 'تەنها قۆناغی ١ و ٢', 'تەنها قۆناغی ٥'],
-        answer: 0
-      },
-      {
-        q: 'چۆن دەتوانیت بە خێرایی بزانیت چەند وانەی ئەم قۆناغەت تەواو کردووە؟',
-        options: ['بە دیاریکردنی هێمای تەواوبوون لەسەر هەر وانەیەک و بینینی هێڵی پێشکەوتن', 'تەنها بە گەڕان لە ناو لیستەکەدا', 'بە داخستنی بەرنامەکە'],
-        answer: 0
-      }
-    ];
-
-    /**
-     * =========================================================================
-     * STATE MANAGEMENT & STORAGE
-     * =========================================================================
-     */
-    const STORAGE_KEY = 'ataa_study_program_v2';
-
-    const defaultState = {
-      activeStage: 'primary',
-      activeLevelId: 'g1',
-      grade9Track: 'science',
-      searchQuery: '',
-      completedSubjects: {},
-      notesByContext: {},
-      expandedSubjectIds: []
-    };
-
-    function cloneDefaultState() {
-      return {
-        activeStage: defaultState.activeStage,
-        activeLevelId: defaultState.activeLevelId,
-        grade9Track: defaultState.grade9Track,
-        searchQuery: defaultState.searchQuery,
-        completedSubjects: {},
-        notesByContext: {},
-        expandedSubjectIds: []
-      };
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return cloneDefaultState();
-        const parsed = JSON.parse(raw);
-        return {
-          ...cloneDefaultState(),
-          ...parsed,
-          completedSubjects: parsed && typeof parsed.completedSubjects === 'object' && parsed.completedSubjects !== null ? parsed.completedSubjects : {},
-          notesByContext: parsed && typeof parsed.notesByContext === 'object' && parsed.notesByContext !== null ? parsed.notesByContext : {},
-          expandedSubjectIds: Array.isArray(parsed && parsed.expandedSubjectIds) ? parsed.expandedSubjectIds : []
-        };
-      } catch (err) {
-        console.error('Failed to load saved state:', err);
-        return cloneDefaultState();
-      }
-    }
-
-    let state = loadState();
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        console.error('Failed to save state:', err);
-      }
-    }
-
-    function getCurrentContext() {
-      const stageObj = CURRICULUM_DATA[state.activeStage] || CURRICULUM_DATA.primary;
-      let levelObj = stageObj.levels.find((l) => l.id === state.activeLevelId);
-      if (!levelObj) {
-        levelObj = stageObj.levels[0];
-        state.activeLevelId = levelObj.id;
-      }
-
-      let subjects = levelObj.subjects || [];
-      let trackLabel = null;
-
-      if (levelObj.id === 'g9' && levelObj.tracks) {
-        const key = state.grade9Track === 'arts' ? 'arts' : 'science';
-        const trackObj = levelObj.tracks[key];
-        subjects = trackObj.subjects;
-        trackLabel = trackObj.badge;
-      }
-
-      const contextKey = levelObj.id === 'g9' ? `g9-${state.grade9Track}` : levelObj.id;
-      return { stageObj, levelObj, subjects, trackLabel, contextKey };
-    }
-
-    function computeGlobalProgress() {
-      let total = 0;
-      let completed = 0;
-
-      Object.values(CURRICULUM_DATA).forEach((stage) => {
-        stage.levels.forEach((lvl) => {
-          if (lvl.id === 'g9' && lvl.tracks) {
-            ['science', 'arts'].forEach((tk) => {
-              const subs = lvl.tracks[tk].subjects || [];
-              total += subs.length;
-              subs.forEach((s) => {
-                if (state.completedSubjects[s.id]) completed += 1;
-              });
-            });
-          } else {
-            const subs = lvl.subjects || [];
-            total += subs.length;
-            subs.forEach((s) => {
-              if (state.completedSubjects[s.id]) completed += 1;
-            });
-          }
-        });
-      });
-
-      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
-      return { total, completed, pct };
-    }
-
-    function showStatusMessage(msg, type = 'info') {
-      const box = document.getElementById('statusMessageBox');
-      const text = document.getElementById('statusMessageText');
-      if (!box || !text) return;
-      box.className = 'rounded-xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-2';
-      if (type === 'success') {
-        box.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-950');
-      } else {
-        box.classList.add('bg-amber-50', 'border-amber-300', 'text-slate-900');
-      }
-      text.textContent = msg;
-      box.classList.remove('hidden');
-    }
-
-    /**
-     * =========================================================================
-     * RENDERING FUNCTIONS
-     * =========================================================================
-     */
-    function renderStageTabs() {
-      document.querySelectorAll('.stage-tab').forEach((btn) => {
-        const active = btn.dataset.stage === state.activeStage;
-        btn.className = active
-          ? 'stage-tab px-4 py-2.5 rounded-xl text-sm font-bold transition border bg-royal-900 text-gold-300 border-royal-900 shadow-xs'
-          : 'stage-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition border bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
-      });
-    }
-
-    function renderLevelPills() {
-      const container = document.getElementById('levelPillsContainer');
-      const stageObj = CURRICULUM_DATA[state.activeStage];
-      container.innerHTML = '';
-
-      stageObj.levels.forEach((lvl) => {
-        const selected = lvl.id === state.activeLevelId;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = lvl.title;
-        btn.className = selected
-          ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-royal-800 text-white shadow-xs transition'
-          : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200/80 transition';
-        btn.addEventListener('click', () => {
-          state.activeLevelId = lvl.id;
-          saveState();
-          renderAll();
-        });
-        container.appendChild(btn);
-      });
-    }
-
-    function renderGrade9TrackBar() {
-      const bar = document.getElementById('grade9TrackBar');
-      if (state.activeLevelId === 'g9') {
-        bar.classList.remove('hidden');
-        bar.classList.add('flex');
-      } else {
-        bar.classList.add('hidden');
-        bar.classList.remove('flex');
-      }
-
-      document.querySelectorAll('.g9-track-btn').forEach((btn) => {
-        const active = btn.dataset.g9Track === state.grade9Track;
-        btn.className = active
-          ? 'g9-track-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border bg-amber-500 text-slate-950 border-amber-600'
-          : 'g9-track-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border bg-white text-amber-950 border-amber-300 hover:bg-amber-100';
-      });
-    }
-
-    function renderBannerAndProgress() {
-      const { stageObj, levelObj, subjects, trackLabel } = getCurrentContext();
-      const globalProg = computeGlobalProgress();
-
-      document.getElementById('globalProgressBar').style.width = `${globalProg.pct}%`;
-      document.getElementById('globalProgressText').textContent = `${globalProg.pct}% (${globalProg.completed}/${globalProg.total})`;
-
-      document.getElementById('activeStageBadge').textContent = stageObj.badge;
-      const trackBadge = document.getElementById('activeTrackBadge');
-      if (trackLabel) {
-        trackBadge.textContent = trackLabel;
-        trackBadge.classList.remove('hidden');
-      } else {
-        trackBadge.classList.add('hidden');
-      }
-
-      document.getElementById('activeLevelTitle').textContent = levelObj.title;
-      if (levelObj.id === 'g9' && levelObj.tracks) {
-        const activeTrackObj = levelObj.tracks[state.grade9Track === 'arts' ? 'arts' : 'science'];
-        document.getElementById('activeLevelSubtitle').textContent = activeTrackObj.description;
-      } else {
-        document.getElementById('activeLevelSubtitle').textContent = levelObj.subtitle;
-      }
-
-      const totalInLevel = subjects.length;
-      const doneInLevel = subjects.filter((s) => Boolean(state.completedSubjects[s.id])).length;
-      const levelPct = totalInLevel > 0 ? Math.round((doneInLevel / totalInLevel) * 100) : 0;
-
-      document.getElementById('levelCompletionLabel').textContent = `${doneInLevel} / ${totalInLevel} (${levelPct}%)`;
-      document.getElementById('levelProgressBar').style.width = `${levelPct}%`;
-    }
-
-    function renderSubjects() {
-      const container = document.getElementById('subjectsContainer');
-      const countLabel = document.getElementById('subjectCountLabel');
-      const { subjects } = getCurrentContext();
-
-      const q = state.searchQuery.trim().toLowerCase();
-      const filtered = subjects.filter((subj) => {
-        if (!q) return true;
-        return (
-          subj.name.toLowerCase().includes(q) ||
-          subj.topics.some((t) => t.toLowerCase().includes(q))
-        );
-      });
-
-      countLabel.textContent = `${filtered.length} وانە`;
-      container.innerHTML = '';
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center space-y-1.5">
-            <p class="text-sm font-semibold text-slate-700">هیچ وانە یان بابەتێک نەدۆزرایەوە.</p>
-            <p class="text-xs text-slate-500">وشەیەکی تر بنووسە یان خانەی گەڕان بەتاڵ بکەرەوە.</p>
-          </div>
-        `;
-        return;
-      }
-
-      filtered.forEach((subj) => {
-        const isDone = Boolean(state.completedSubjects[subj.id]);
-        const isExpanded = state.expandedSubjectIds.includes(subj.id);
-
-        const card = document.createElement('article');
-        card.className = `bg-white border rounded-2xl shadow-xs transition ${
-          isDone ? 'border-royal-800/40 bg-royal-900/[0.02]' : 'border-slate-200'
-        }`;
-
-        card.innerHTML = `
-          <div class="p-4 sm:p-5 flex items-start justify-between gap-3">
-            <div class="flex items-start gap-3 min-w-0">
-              <button
-                type="button"
-                aria-label="تەواوبوونی ${subj.name}"
-                class="toggle-done-btn mt-0.5 w-6 h-6 rounded-lg border flex items-center justify-center transition shrink-0 ${
-                  isDone
-                    ? 'bg-royal-900 border-royal-900 text-gold-300'
-                    : 'bg-white border-slate-300 text-transparent hover:border-royal-700'
-                }"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-              </button>
-
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h4 class="text-base font-bold ${isDone ? 'line-through text-slate-500' : 'text-slate-900'}">
-                    ${subj.name}
-                  </h4>
-                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
-                    ${subj.hours}
-                  </span>
-                  ${
-                    isDone
-                      ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-950">تەواوکراو</span>'
-                      : ''
-                  }
-                </div>
-                <p class="text-xs text-slate-500 mt-1">
-                  ${subj.topics.length} تەوەری مەنهەج — کلیک بکە بۆ بینینی بابەتەکان
-                </p>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              aria-expanded="${isExpanded}"
-              class="expand-btn p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition shrink-0"
-              title="کردنەوە / داخستن"
-            >
-              <svg class="w-5 h-5 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-          </div>
-
-          <div class="${isExpanded ? 'block' : 'hidden'} px-4 sm:px-5 pb-4 pt-1 border-t border-slate-100">
-            <ul class="space-y-2 mt-2.5">
-              ${subj.topics
-                .map(
-                  (topic) => `
-                <li class="flex items-start gap-2 text-sm text-slate-700">
-                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0"></span>
-                  <span>${topic}</span>
-                </li>
-              `
-                )
-                .join('')}
-            </ul>
-          </div>
-        `;
-
-        card.querySelector('.toggle-done-btn').addEventListener('click', () => {
-          state.completedSubjects[subj.id] = !state.completedSubjects[subj.id];
-          saveState();
-          renderBannerAndProgress();
-          renderSubjects();
-        });
-
-        card.querySelector('.expand-btn').addEventListener('click', () => {
-          const idx = state.expandedSubjectIds.indexOf(subj.id);
-          if (idx >= 0) {
-            state.expandedSubjectIds.splice(idx, 1);
-          } else {
-            state.expandedSubjectIds.push(subj.id);
-          }
-          saveState();
-          renderSubjects();
-        });
-
-        container.appendChild(card);
-      });
-    }
-
-    function renderWeeklyScheduleAndNotes() {
-      const { levelObj, contextKey } = getCurrentContext();
-      const scheduleBox = document.getElementById('weeklyScheduleList');
-      scheduleBox.innerHTML = '';
-
-      WEEKLY_SCHEDULE.forEach((item) => {
-        const row = document.createElement('div');
-        row.className = 'flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70';
-        row.innerHTML = `
-          <span class="px-2.5 py-1 rounded-lg bg-royal-900 text-gold-300 text-xs font-bold shrink-0">
-            ${item.day}
-          </span>
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-            ${item.focus} <span class="text-slate-400">(${levelObj.title})</span>
-          </p>
-        `;
-        scheduleBox.appendChild(row);
-      });
-
-      document.getElementById('levelNotesTextarea').value = state.notesByContext[contextKey] || '';
-    }
-
-    function renderAll() {
-      renderStageTabs();
-      renderLevelPills();
-      renderGrade9TrackBar();
-      renderBannerAndProgress();
-      renderSubjects();
-      renderWeeklyScheduleAndNotes();
-    }
-
-    /**
-     * =========================================================================
-     * SELF-CHECK MODAL & EVENTS
-     * =========================================================================
-     */
-    const modal = document.getElementById('checkinModal');
-    const questionsBox = document.getElementById('checkinQuestionsBox');
-    const resultBox = document.getElementById('checkinResultBox');
-    let selectedAnswers = {};
-
-    function openCheckinModal() {
-      const { levelObj } = getCurrentContext();
-      selectedAnswers = {};
-      resultBox.classList.add('hidden');
-      resultBox.textContent = '';
-      document.getElementById('checkinSubtitle').textContent = `خۆهەڵسەنگاندنی خێرا (${levelObj.title})`;
-
-      questionsBox.innerHTML = '';
-      SELF_CHECK_QUESTIONS.forEach((item, qIdx) => {
-        const div = document.createElement('div');
-        div.className = 'p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5';
-        div.innerHTML = `
-          <p class="text-sm font-bold text-slate-900">${qIdx + 1}. ${item.q}</p>
-          <div class="space-y-1.5">
-            ${item.options
-              .map(
-                (opt, oIdx) => `
-              <button
-                type="button"
-                data-q="${qIdx}"
-                data-o="${oIdx}"
-                class="checkin-opt w-full text-right px-3.5 py-2 rounded-xl border text-xs sm:text-sm transition bg-white border-slate-200 text-slate-700 hover:border-royal-700"
-              >
-                ${opt}
-              </button>
-            `
-              )
-              .join('')}
-          </div>
-        `;
-        questionsBox.appendChild(div);
-      });
-
-      questionsBox.querySelectorAll('.checkin-opt').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const qIdx = Number(btn.dataset.q);
-          const oIdx = Number(btn.dataset.o);
-          selectedAnswers[qIdx] = oIdx;
-
-          questionsBox.querySelectorAll(`.checkin-opt[data-q="${qIdx}"]`).forEach((b) => {
-            const active = Number(b.dataset.o) === oIdx;
-            b.className = active
-              ? 'checkin-opt w-full text-right px-3.5 py-2 rounded-xl border text-xs sm:text-sm transition font-semibold bg-royal-900 border-royal-900 text-gold-300'
-              : 'checkin-opt w-full text-right px-3.5 py-2 rounded-xl border text-xs sm:text-sm transition bg-white border-slate-200 text-slate-700 hover:border-royal-700';
-          });
-        });
-      });
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeCheckinModal() {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      mountStudyLearnEmblems();
-
-      document.querySelectorAll('.stage-tab').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const stageKey = btn.dataset.stage;
-          state.activeStage = stageKey;
-          state.activeLevelId = CURRICULUM_DATA[stageKey].levels[0].id;
-          saveState();
-          renderAll();
-        });
-      });
-
-      document.querySelectorAll('.g9-track-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.grade9Track = btn.dataset.g9Track;
-          saveState();
-          renderAll();
-          showStatusMessage(
-            `لقی پۆلی ٩ گۆڕدرا بۆ ${state.grade9Track === 'arts' ? 'بەشی ئەدەبی' : 'بەشی زانستی'}.`,
-            'info'
-          );
-        });
-      });
-
-      document.getElementById('searchInput').addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
-        renderSubjects();
-      });
-
-      document.getElementById('resetLevelProgressBtn').addEventListener('click', () => {
-        const { subjects, levelObj } = getCurrentContext();
-        subjects.forEach((s) => {
-          delete state.completedSubjects[s.id];
-        });
-        saveState();
-        renderBannerAndProgress();
-        renderSubjects();
-        showStatusMessage(`هێمای تەواوبوونی ${levelObj.title} سفر کرایەوە.`, 'info');
-      });
-
-      document.getElementById('saveNoteBtn').addEventListener('click', () => {
-        const { contextKey, levelObj } = getCurrentContext();
-        state.notesByContext[contextKey] = document.getElementById('levelNotesTextarea').value;
-        saveState();
-        showStatusMessage(`تێبینییەکانی ${levelObj.title} پاشەکەوت کران.`, 'success');
-      });
-
-      document.getElementById('clearNoteBtn').addEventListener('click', () => {
-        const { contextKey } = getCurrentContext();
-        document.getElementById('levelNotesTextarea').value = '';
-        delete state.notesByContext[contextKey];
-        saveState();
-        showStatusMessage('تێبینییەکە پاک کرایەوە.', 'info');
-      });
-
-      document.getElementById('closeStatusBtn').addEventListener('click', () => {
-        document.getElementById('statusMessageBox').classList.add('hidden');
-      });
-
-      document.getElementById('openCheckinBtn').addEventListener('click', openCheckinModal);
-      document.getElementById('closeCheckinBtn').addEventListener('click', closeCheckinModal);
-      document.getElementById('restartCheckinBtn').addEventListener('click', openCheckinModal);
-
-      document.getElementById('submitCheckinBtn').addEventListener('click', () => {
-        let score = 0;
-        SELF_CHECK_QUESTIONS.forEach((item, idx) => {
-          if (selectedAnswers[idx] === item.answer) score += 1;
-        });
-        resultBox.classList.remove('hidden');
-        resultBox.textContent = `ئەنجامی پشکنینی خێرا: ${score} لە ${SELF_CHECK_QUESTIONS.length}`;
-      });
-
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeCheckinModal();
-      });
-
-      renderAll();
-    });
-  </script>
-</body>
-</html>
-
+      </article>
+
+      <article class="lesson-card" data-track="code">
+        <span class="badge">بەشەکانی کۆد • وێب و ئەلگۆریتم</span>
+        <h2>پەرەپێدانی وێب (HTML / CSS / JS) و بنەماکانی ئەلگۆریتم (Time Complexity)</h2>
+        <h3>فێربوون</h3>
+        <ul>
+          <li>لە وێبدا <strong>HTML</strong> پێکهاتە و توخمەکان دروست دەکات، <strong>CSS</strong> دیزاین و ڕێکخستنی بینراو دادەنێت، و <strong>JavaScript</strong> کارلێک و دەستکاریکردنی DOM زیاد د
