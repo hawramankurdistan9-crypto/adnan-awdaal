@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سەکۆی فێرکاری و پێداچوونەوە — سایبەرسیکوریتی، کۆد و AI</title>
+  <title>سەکۆی فێرکاری، پێداچوونەوە و ڕاهێنان — سایبەرسیکوریتی، کۆد و AI</title>
   <style>
     :root {
       --bg: #0b1120;
       --card: #111827;
       --review-bg: rgba(34, 197, 94, 0.08);
       --review-border: rgba(34, 197, 94, 0.35);
+      --ex-bg: rgba(250, 204, 21, 0.08);
+      --ex-border: rgba(250, 204, 21, 0.35);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #4ade80;
+      --accent-3: #facc15;
       --border: rgba(148, 163, 184, 0.2);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -21,23 +24,23 @@
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.8;
-      padding-bottom: 60px;
+      line-height: 1.85;
+      padding-bottom: 80px;
     }
     header {
       background: linear-gradient(135deg, #0f172a, #172554);
       border-bottom: 1px solid var(--border);
-      padding: 24px 16px;
+      padding: 26px 16px;
       text-align: center;
     }
-    header h1 { font-size: 1.5rem; margin-bottom: 6px; color: var(--accent); }
+    header h1 { font-size: 1.55rem; margin-bottom: 6px; color: var(--accent); }
     header p { color: var(--muted); font-size: 0.95rem; }
-    .container { max-width: 960px; margin: 20px auto; padding: 0 14px; }
+    .container { max-width: 980px; margin: 22px auto; padding: 0 14px; }
     .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .tab-btn {
       flex: 1 1 140px;
@@ -62,7 +65,7 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 11px 14px;
+      padding: 12px 14px;
       font-size: 0.95rem;
       margin-bottom: 18px;
     }
@@ -71,7 +74,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     .badge {
       display: inline-block;
@@ -83,8 +86,9 @@
       font-size: 0.8rem;
       margin-bottom: 8px;
     }
-    .lesson-card h2 { font-size: 1.2rem; margin-bottom: 10px; color: #e0f2fe; }
+    .lesson-card h2 { font-size: 1.22rem; margin-bottom: 10px; color: #e0f2fe; }
     .lesson-card h3 { font-size: 1rem; margin: 14px 0 6px; color: var(--accent); }
+    .lesson-card p { margin-bottom: 8px; }
     .lesson-card ul { padding-right: 20px; margin-bottom: 10px; }
     .lesson-card li { margin-bottom: 6px; }
     pre {
@@ -107,17 +111,40 @@
       padding: 12px 14px;
       margin-top: 12px;
     }
-    .review-box h3 {
-      margin-top: 0;
-      color: var(--accent-2);
+    .review-box h3 { margin-top: 0; color: var(--accent-2); }
+    .exercise-box {
+      background: var(--ex-bg);
+      border: 1px solid var(--ex-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
     }
+    .exercise-box h3 { margin-top: 0; color: var(--accent-3); }
+    .ans-btn {
+      margin-top: 8px;
+      background: rgba(250, 204, 21, 0.18);
+      color: #fef08a;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .ans-text {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(250, 204, 21, 0.35);
+      color: #fde68a;
+    }
+    .ans-text.show { display: block; }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <header>
-    <h1>سەکۆی فێرکاری و پێداچوونەوە</h1>
-    <p>فێربوون و پێداچوونەوەی ڕێکخراو لە سایبەرسیکوریتی، بەشەکانی کۆد و ژیریی دەستکرد (AI)</p>
+    <h1>سەکۆی فێرکاری، پێداچوونەوە و ڕاهێنان</h1>
+    <p>شەرحی تەواو، پێداچوونەوە و ڕاهێنان لە سایبەرسیکوریتی، هەموو بەشەکانی کۆد و ژیریی دەستکرد (AI)</p>
   </header>
 
   <div class="container">
@@ -132,7 +159,7 @@
       id="searchInput"
       class="search-box"
       type="text"
-      placeholder="بگەڕێ بەدوای بابەت، چەمک، کۆد یان پێداچوونەوە..."
+      placeholder="بگەڕێ بەدوای شەرح، پێداچوونەوە، ڕاهێنان یان کۆد..."
       oninput="applyFilters()"
     />
 
@@ -140,122 +167,227 @@
       <!-- ==================== بەشی ١: سایبەرسیکوریتی ==================== -->
       <article class="lesson-card" data-track="cyber">
         <span class="badge">سایبەرسیکوریتی • وانەی ١</span>
-        <h2>بنەماکانی ئاسایشی زانیاری (CIA Triad) و دەسەڵاتەکان</h2>
-        <h3>فێربوون</h3>
+        <h2>بنەماکانی ئاسایشی زانیاری (CIA Triad)، کەمترین دەسەڵات و MFA</h2>
+        <h3>شەرحی تەواو</h3>
+        <p>ئاسایشی زانیاری ئامانجی پاراستنی داتا و سیستەمەکانە لە دەستگەیشتنی نایاسایی، دەستکاریکردن یان لەکارکەوتن. سێ کۆڵەکەی سەرەکیی ئاسایش بریتین لە <strong>CIA Triad</strong>:</p>
         <ul>
-          <li><strong>نهێنیبوون (Confidentiality):</strong> پاراستنی زانیاری لە بینینی کەسانی نایاسایی لە ڕێگەی کۆدکردن و سنووردارکردنی چوونەژوورەوە.</li>
-          <li><strong>تەواوەتی و دروستی (Integrity):</strong> دڵنیابوون لەوەی داتا بەبێ ڕێگەپێدان دەستکاری نەکراوە یان نەگۆڕدراوە.</li>
-          <li><strong>بەردەستبوون (Availability):</strong> دڵنیابوون لەوەی سیستەم و داتا لە کاتی پێویستدا بۆ بەکارهێنەرانی ڕێگەپێدراو کار دەکەن.</li>
-          <li><strong>کەمترین دەسەڵات (Least Privilege):</strong> پێدانی تەنها ئەو دەسەڵاتەی کە بۆ ڕاپەڕاندنی ئەرکەکە پێویستە.</li>
+          <li><strong>نهێنیبوون (Confidentiality):</strong> دڵنیابوون لەوەی زانیاری تەنها بۆ ئەو کەس و سیستەمانە دەبینرێت و دەخوێندرێتەوە کە ڕێگەپێدراون، لە ڕێگەی کۆدکردن و کۆنترۆڵی دەسەڵات.</li>
+          <li><strong>تەواوەتی و دروستی (Integrity):</strong> پاراستنی داتا لە گۆڕانکاری یان دەستکاریکردنی نایاسایی لە کاتی هەڵگرتن یان گواستنەوەدا، بە بەکارهێنانی هاشکردن و واژۆی دیجیتاڵی.</li>
+          <li><strong>بەردەستبوون (Availability):</strong> دڵنیابوون لەوەی خزمەتگوزاری و داتاکان لە کاتی پێویستدا بە شێوەیەکی بەردەوام کار دەکەن و لە هێرش و لەکارکەوتن دەپارێزرێن.</li>
+          <li><strong>کەمترین دەسەڵات (Least Privilege) و MFA:</strong> پێدانی تەنها ئەو مافانەی کە بۆ ئەرکەکە پێویستن، لەگەڵ زیادکردنی هۆکارێکی دووەم بۆ سەلماندنی ناسنامە (MFA).</li>
         </ul>
         <div class="review-box">
           <h3>پێداچوونەوە</h3>
-          <p>سێ کۆڵەکەی سەرەکیی ئاسایش بریتین لە <strong>Confidentiality</strong>، <strong>Integrity</strong> و <strong>Availability</strong>؛ پاراستنی دروستی سیستەم لە ڕێگەی دابەشکردنی دەسەڵاتی ورد و کەمترین مافی پێویست دەستەبەر دەکرێت.</p>
+          <p><strong>Confidentiality</strong> داتا دەشارێتەوە لە کەسانی نەشیاو، <strong>Integrity</strong> دروستی و نەگۆڕانی داتا دەپارێزێت، و <strong>Availability</strong> بەردەستبوون مسۆگەر دەکات؛ <strong>Least Privilege</strong> و <strong>MFA</strong> مەترسی دزرانی هەژمار و دەسەڵاتی زیادە کەم دەکەنەوە.</p>
+        </div>
+        <div class="exercise-box">
+          <h3>ڕاهێنان</h3>
+          <p>ئەگەر هێرشبەرێک ترافیکی تۆڕ بگرێت و فایلێکی نهێنی بخوێنێتەوە، کام کۆڵەکەی CIA زیاتر پێشێل کراوە؟ هەروەها چۆن دەتوانیت مەترسی دزرانی هەژمار کەم بکەیتەوە؟</p>
+          <button class="ans-btn" onclick="toggleAnswer(this)">پیشاندانی وەڵام</button>
+          <div class="ans-text">کۆڵەکەی <strong>نهێنیبوون (Confidentiality)</strong> پێشێل کراوە؛ بۆ کەمکردنەوەی مەترسی هەژمارەکان <strong>MFA</strong> چالاک بکە و وشەی نهێنی بەهێز و جیاواز بەکاربهێنە.</div>
         </div>
       </article>
 
       <article class="lesson-card" data-track="cyber">
         <span class="badge">سایبەرسیکوریتی • وانەی ٢</span>
-        <h2>تۆڕەکان، پرۆتۆکۆڵەکان و پەیوەندیی پارێزراو (HTTPS / TLS)</h2>
-        <h3>فێربوون</h3>
+        <h2>تۆڕەکان، پرۆتۆکۆڵەکان، فایروۆڵ و پەیوەندیی پارێزراو (HTTPS / TLS)</h2>
+        <h3>شەرحی تەواو</h3>
+        <p>لە تۆڕەکانی کۆمپیوتەردا زانیاری لە ڕێگەی پاکێت و پرۆتۆکۆڵەوە دەگوازرێتەوە. تێگەیشتن لە چۆنیەتی ئەم گواستنەوەیە بنەمای پاراستنی تۆڕە:</p>
         <ul>
-          <li><strong>IP و DNS:</strong> ناونیشانی IP شوێنی لۆجیکیی ئامێرە لە تۆڕدا، و DNS ناوی دۆمەین دەگۆڕێت بۆ IP.</li>
-          <li><strong>HTTPS / TLS:</strong> ترافیکی نێوان وێبگەڕ و سێرڤەر کۆد دەکات تا لە هەوڵەکانی سیخوڕی و دەستکاریکردن لە ڕێگەدا پارێزراو بێت.</li>
-          <li><strong>MFA:</strong> زیادکردنی هۆکارێکی تری سەلماندن لەگەڵ وشەی نهێنی بۆ کەمکردنەوەی مەترسی دزرانی هەژمار.</li>
+          <li><strong>IP و Subnetting:</strong> ناونیشانی IP ناسنامەی ئامێرە لە تۆڕدا، و Subnetting تۆڕ بەش دەکات بۆ کۆنترۆڵکردنی ترافیک و کەمکردنەوەی بڵاوبوونەوەی هێرش.</li>
+          <li><strong>DNS:</strong> ناوی دۆمەین دەگۆڕێت بۆ ناونیشانی IP؛ بەکارهێنانی DNSSEC یان Encrypted DNS یارمەتی پاراستنی ڕێڕەوی گەڕان دەدات.</li>
+          <li><strong>TCP، UDP و Firewall:</strong> <strong>TCP</strong> گەیاندنی دڵنیا و بەڕیز دابین دەکات، <strong>UDP</strong> خێراترە بۆ هەندێک ترافیک وەک دەنگ و ڤیدیۆ، و <strong>Firewall</strong> ترافیک بەپێی یاسا فلتەر دەکات.</li>
+          <li><strong>HTTPS / TLS:</strong> پەیوەندیی نێوان وێبگەڕ و سێرڤەر کۆد دەکات تا ڕێگری لە بینین و دەستکاریکردنی داتا لە ڕێگەدا بکات.</li>
         </ul>
+        <pre># پشکنینی پۆرت و پەیوەندییە چالاکەکان لە سیستەمدا
+ss -tulnp
+nslookup example.com</pre>
         <div class="review-box">
           <h3>پێداچوونەوە</h3>
-          <p>بۆ پاراستنی زانیاری لە کاتی گواستنەوەدا، بەکارهێنانی <strong>HTTPS</strong> لەسەر <strong>TLS</strong> و چالاککردنی <strong>MFA</strong> لە هەنگاوە بنەڕەتی و کاریگەرەکانی ئاسایشی تۆڕن.</p>
+          <p><strong>IP / DNS</strong> ئاراستەکردن دەکەن، <strong>TCP / UDP</strong> شێوازی گواستنەوەن، <strong>HTTPS / TLS</strong> پەیوەندی کۆد دەکات، و <strong>Firewall</strong> ترافیکی نەخوازراو سنووردار دەکات.</p>
+        </div>
+        <div class="exercise-box">
+          <h3>ڕاهێنان</h3>
+          <p>جیاوازی سەرەکی نێوان HTTP و HTTPS چییە لە ڕووی ئاسایشەوە؟</p>
+          <button class="ans-btn" onclick="toggleAnswer(this)">پیشاندانی وەڵام</button>
+          <div class="ans-text"><strong>HTTPS</strong> داتاکان لە ڕێگەی پرۆتۆکۆڵی <strong>TLS</strong> کۆد دەکات تا لە کاتی گواستنەوەدا نەخوێندرێنەوە و دەستکاری نەکرێن، بەڵام HTTP بە شێوەی کۆدنەکراو دەینێرێت.</div>
         </div>
       </article>
-
       <article class="lesson-card" data-track="cyber">
         <span class="badge">سایبەرسیکوریتی • وانەی ٣</span>
-        <h2>لاوازییەکانی وێب (SQLi و XSS) و ڕێگەکانی بەرگری</h2>
-        <h3>فێربوون</h3>
+        <h2>لاوازییەکانی وێب (SQLi، XSS) و ڕێگەکانی بەرگریی بنەڕەتی</h2>
+        <h3>شەرحی تەواو</h3>
+        <p>ئەپلیکەیشنەکانی وێب بەردەوام داتا لە بەکارهێنەرەوە وەردەگرن و لە داتابەیس یان وێبگەڕدا پیشانی دەدەن. ئەگەر هاتوو و دەرەنجامەکان بە دروستی پاک و سنووردار نەکرێن، لاوازیی مەترسیدار دروست دەبێت:</p>
         <ul>
-          <li><strong>SQL Injection:</strong> ڕوودەدات کاتێک هاتووی بەکارهێنەر بە شێوەی نەپارێزراو دەخرێتە ناو کوێری داتابەیسەوە.</li>
-          <li><strong>XSS:</strong> ڕوودەدات کاتێک کۆدی جاڤاسکریپتی نەپاککراوە لەناو لاپەڕەی وێبدا جێبەجێ دەبێت.</li>
-          <li><strong>بەرگری:</strong> بەکارهێنانی Parameterized Queries و پاککردنەوە/کۆدکردنی دەرەنجامی هاتووەکان.</li>
+          <li><strong>SQL Injection (SQLi):</strong> کاتێک هاتووی بەکارهێنەر بە شێوەی دەقێکی نەپارێزراو تێکەڵی کوێری SQL دەکرێت، هێرشبەر دەتوانێت فەرمانی کوێری بگۆڕێت و داتای نهێنی بخوێنێتەوە یان دەستکاری بکات.</li>
+          <li><strong>Cross-Site Scripting (XSS):</strong> کاتێک بەکارهێنەر کۆدی جاڤاسکریپت لە هاتوودا بنێرێت و بێ پاککردنەوە لەناو لاپەڕەی کەسانی تردا جێبەجێ بکرێت، کە دەکرێت بۆ دزرانی کۆکی یان سێشن بەکاربهێنرێت.</li>
+          <li><strong>ڕێگەی بەرگری:</strong> بەکارهێنانی <strong>Parameterized Queries / Prepared Statements</strong> بۆ جیاکردنەوەی داتا لە فەرمانی SQL، و پاککردنەوە و کۆدکردنی دەرەنجام (Output Encoding) بۆ ڕێگری لە XSS.</li>
         </ul>
-        <pre>const stmt = db.prepare("SELECT id, role FROM users WHERE email = ?");
+        <pre>// نموونەی پارێزراو بۆ کوێری داتابەیس بە Parameterized Query
+const stmt = db.prepare("SELECT id, role FROM users WHERE email = ?");
 const user = stmt.get(userEmail);</pre>
         <div class="review-box">
           <h3>پێداچوونەوە</h3>
-          <p>جیاکردنەوەی داتا لە فەرمانی کوێری (<strong>Parameterized Queries</strong>) ڕێگری لە SQL Injection دەکات، و پاککردنەوە/کۆدکردنی دەرەنجام ڕێگری لە XSS دەکات.</p>
+          <p><strong>SQLi</strong> بە هۆی تێکەڵکردنی نەپارێزراوی هاتوو لە کوێری داتابەیس دروست دەبێت و بە <strong>Parameterized Queries</strong> چارەسەر دەکرێت؛ <strong>XSS</strong> بە جێبەجێکردنی کۆدی نەپاککراو لە وێبگەڕدا دروست دەبێت و بە پاککردنەوە و کۆدکردنی دەرەنجام ڕێگری لێ دەکرێت.</p>
+        </div>
+        <div class="exercise-box">
+          <h3>ڕاهێنان</h3>
+          <p>بۆچی پێکەوەلکاندنی ڕاستەوخۆی هاتووی بەکارهێنەر بە دەقی کوێری SQL مەترسیدارە و چۆن چارەسەر دەکرێت؟</p>
+          <button class="ans-btn" onclick="toggleAnswer(this)">پیشاندانی وەڵام</button>
+          <div class="ans-text">چونکە بەکارهێنەر دەتوانێت پێکهاتەی کوێرییەکە بگۆڕێت (SQL Injection)؛ چارەسەرەکەی بەکارهێنانی <strong>Parameterized Queries</strong>ـە تا هاتوو تەنها وەک نرخ مامەڵەی لەگەڵ بکرێت نەک وەک فەرمان.</div>
         </div>
       </article>
 
       <article class="lesson-card" data-track="cyber">
         <span class="badge">سایبەرسیکوریتی • وانەی ٤</span>
         <h2>کۆدکردن (Encryption)، هاشکردن (Hashing) و پشتگیریی پاشەکەوت (Backup)</h2>
-        <h3>فێربوون</h3>
+        <h3>شەرحی تەواو</h3>
+        <p>پاراستنی نهێنیبوون و مانەوەی داتا لە کاتی قەیراندا پێویستی بە تەکنیکە دروستەکانی کۆدکردن، هاشکردن، و پاشەکەوتکردن هەیە:</p>
         <ul>
-          <li><strong>Encryption:</strong> داتا بە کلیلێک (Key) دەگۆڕێت بۆ شێوەیەکی نەخوێندراو و بە کلیلی گونجاو دەگەڕێ
- داتا بە کلیلێک (Key) دەگۆڕێت بۆ شێوەیەکی نەخوێندراو و بە کلیلی گونجاو دەگەڕێندرێتەوە بۆ دۆخی ڕەسەن؛ گرنگە بۆ پاراستنی نهێنیبوون لە کاتی گواستنەوە و هەڵگرتندا.</li>
-          <li><strong>Hashing و Salt:</strong> هاشکردن کردارێکی یەکئاراستەیە (بۆ نموونە بۆ وشەی نهێنی) و زیادکردنی <strong>Salt</strong> ڕێگری دەکات لە هاوبەشبوونی هاشی وشە نهێنییە لەیەکچووەکان.</li>
-          <li><strong>Backup (یاسای 3-2-1):</strong> هەبوونی سێ کۆپی لە داتا، لەسەر دوو جۆری جیاوازی میدیا، و لانیکەم یەک کۆپی لە شوێنێکی جیاواز (Off-site) بۆ پاراستن لە لەناوچوون یان هێرشی باجگیر (Ransomware).</li>
+          <li><strong>Encryption:</strong> داتا بە بەکارهێنانی ئەلگۆریتم و کلیل (Key) دەگۆڕێت بۆ شێوەیەکی نەخوێندراو (Ciphertext)، و بە کلیلی گونجاو دەکرێتەوە (Decrypt) بۆ دۆخی ڕەسەن؛ بۆ پاراستنی داتا لە کاتی هەڵگرتن و گواستنەوەدا بەکاردێت.</li>
+          <li><strong>Hashing و Salt:</strong> هاشکردن داتای هەر درێژییەک دەگۆڕێت بۆ کۆدێکی جێگیر بە شێوەی یەکئاراستە (بۆ دڵنیابوون لە تەواوەتی داتا یان هەڵگرتنی وشەی نهێنی)؛ زیادکردنی <strong>Salt</strong> بەهایەکی هەڕەمەکی زیاد دەکات تا دوو وشەی نهێنیی یەکسان هاشی جیاواز دروست بکەن.</li>
+          <li><strong>Backup (یاسای 3-2-1):</strong> هەبوونی <strong>٣</strong> کۆپی لە داتا، لەسەر <strong>٢</strong> جۆر میدیای جیاواز، و <strong>١</strong> کۆپی لە شوێنێکی جیاواز (Off-site) بۆ گەڕاندنەوەی داتا لە کاتی هەڵە یان هێرشی باجگیر.</li>
         </ul>
         <div class="review-box">
           <h3>پێداچوونەوە</h3>
-          <p><strong>Encryption</strong> بۆ گەڕاندنەوەی داتای نهێنی بەکاردێت، <strong>Hashing + Salt</strong> بۆ پاراستنی وشەی نهێنییە، و یاسای <strong>3-2-1 Backup</strong> بۆ بەردەستبوون و گەڕاندنەوەی داتا لە کاتی قەیراندا زۆر گرنگە.</p>
+          <p><strong>Encryption</strong> دووئاراستەیە و بە کلیل دەکرێتەوە، <strong>Hashing + Salt</strong> یەکئاراستەیە و بۆ وشەی نهێنی و تەواوەتی داتا بەکاردێت، و یاسای <strong>3-2-1 Backup</strong> دڵنیایی گەڕاندنەوەی داتا دەدات.</p>
+        </div>
+        <div class="exercise-box">
+          <h3>ڕاهێنان</h3>
+          <p>جیاوازی نێوان Encryption و Hashing چییە، و بۆچی Salt لەگەڵ هاشی وشەی نهێنی بەکاردێت؟</p>
+          <button class="ans-btn" onclick="toggleAnswer(this)">پیشاندانی وەڵام</button>
+          <div class="ans-text"><strong>Encryption</strong> بۆ گەڕاندنەوەی داتا بە کلیلە، بەڵام <strong>Hashing</strong> یەکئاراستەیە؛ <strong>Salt</strong> ڕێگری لە هاوشێوەبوونی هاش و هێرشەکانی پێشوەخت-حیسابکراو (وەک Rainbow Tables) دەکات.</div>
         </div>
       </article>
 
-      <!-- ==================== بەشی ٢: هەموو بەشەکانی کۆد ==================== -->
+      <!-- ==================== بەشی ٢: بەشەکانی کۆد ==================== -->
       <article class="lesson-card" data-track="code">
         <span class="badge">بەشەکانی کۆد • جاڤا (Java)</span>
-        <h2>بنەماکانی جاڤا، مەرج و لوپ، و پرۆگرامسازی ئۆبجێکت-ئۆریێنتد (OOP)</h2>
-        <h3>فێربوون</h3>
+        <h2>بنەماکانی جاڤا، جۆرەکانی داتا، مەرج و لوپ، و OOP</h2>
+        <h3>شەرحی تەواو</h3>
+        <p>زمانی <strong>Java</strong> زمانێکی پرۆگرامسازی ستاتیک-تایپ و ئۆبجێکت-ئۆریێنتدە کە بە شێوەیەکی فراوان لە سیستەمەکانی سێرڤەر، ئەندرۆید، و ئەپلیکەیشنە گەورەکاندا بەکاردێت:</p>
         <ul>
-          <li>لە <strong>Java</strong>دا بەرنامەکان لەناو کلاسەکاندا ڕێک دەخرێن و جۆرەکانی داتا وەک <code>int</code>، <code>double</code>، <code>boolean</code>، و <code>String</code> بەکاردێن.</li>
-          <li>بۆ بڕیاردان <code>if / else if / else</code> و <code>switch</code> بەکاردێن، و بۆ دووبارەکردنەوە <code>for</code> و <code>while</code> بەکاردێن.</li>
-          <li>لە <strong>OOP</strong>دا <strong>Class</strong> نەخشەی دروستکردنی ئۆبجێکتە، <strong>Encapsulation</strong> داتا دەپارێزێت بە <code>private</code> و <code>getter/setter</code>، و <strong>Inheritance</strong> میراتگری دەدات بە <code>extends</code>.</li>
+          <li><strong>گۆڕاوەکان و جۆرەکانی داتا:</strong> پێش بەکارهێنان جۆری داتا دیاری دەکرێت وەک <code>int</code> بۆ ژمارەی تەواو، <code>double</code> بۆ ژمارەی دەیی، <code>boolean</code> بۆ راست/هەڵە، و <code>String</code> بۆ دەق.</li>
+          <li><strong>مەرج و لوپ:</strong> بەکارهێنانی <code>if / else</code> و <code>switch</code> بۆ بڕیاردان، و <code>for</code> و <code>while</code> بۆ دووبارەکردنەوەی هەنگاوەکان.</li>
+          <li><strong>OOP:</strong> <strong>Class</strong> نەخشەی دروستکردنە، <strong>Object</strong> نموونەی دروستکراوە لە کلاس، <strong>Encapsulation</strong> داتا دەپارێزێت بە <code>private</code> و میتۆدی گونجاو، و <strong>Inheritance</strong> میراتگری دەدات بە <code>extends</code>.</li>
         </ul>
-        <pre>class Student {
-    private String name;
-    private int score;
+        <pre>class BankAccount {
+    private String owner;
+    private double balance;
 
-    public Student(String name, int score) {
-        this.name = name;
-        this.score = score;
+    public BankAccount(String owner, double initialBalance) {
+        this.owner = owner;
+        this.balance = Math.max(0, initialBalance);
     }
 
-    public String getStatus() {
-        return score &gt;= 50 ? "Passed" : "Failed";
+    public void deposit(double amount) {
+        if (amount &gt; 0) {
+            balance += amount;
+        }
+    }
+
+    public double getBalance() {
+        return balance;
     }
 }</pre>
         <div class="review-box">
           <h3>پێداچوونەوە</h3>
-          <p><strong>Java</strong> بە پێکهاتەی کلاس، جۆرەکانی داتا، و چەمکەکانی <strong>OOP</strong> (وەک Encapsulation و Inheritance) یارمەتی نووسینی کۆدی ڕێک و پارێزراو و دووبارە-بەکارهێنراو دەدات.</p>
+          <p>لە <strong>Java</strong>دا پێکهاتەی کلاس، جۆرەکانی داتا، مەرج و لوپ، و کۆڵەکەکانی <strong>OOP</strong> (وەک Encapsulation و Inheritance) کۆد ڕێک و پارێزراو و دووبارە-بەکارهێنراو دەکەن.</p>
+        </div>
+        <div class="exercise-box">
+          <h3>ڕاهێنان</h3>
+          <p>لە کۆدەکەی سەرەوەدا، بۆچی <code>balance</code> بە <code>private</code> دانراوە و چۆن دەستکاری دەکرێت؟</p>
+          <button class="ans-btn" onclick="toggleAnswer(this)">پیشاندانی وەڵام</button>
+          <div class="ans-text">بۆ پاراستنی داتا (Encapsulation) تا بە هەڵە یان بە نرخی نەشیاو نەگۆڕدرێت؛ تەنها لە ڕێگەی میتۆدی <code>deposit</code> بە مەرجی <code>amount &gt; 0</code> زیاد دەکرێت.</div>
         </div>
       </article>
 
       <article class="lesson-card" data-track="code">
         <span class="badge">بەشەکانی کۆد • پایتۆن (Python)</span>
         <h2>پایتۆن: لیستەکان، فەنکشنەکان و پرۆسێسکردنی داتا</h2>
-        <h3>فێربوون</h3>
+        <h3>شەرحی تەواو</h3>
+        <p><strong>Python</strong> بە سینتاکسی سادە و ڕوون ناسراوە و لە شیکاریی داتا، ئۆتۆمەیشن، دروستکردنی API و وێب، و ژیریی دەستکرددا زۆر بەکاردێت:</p>
         <ul>
-          <li><strong>Python</strong> سینتاکسێکی سادە و خوێندنەوەی ڕوونی هەیە و لە شیکاریی داتا، ئۆتۆمەیشن، وێب و AIدا زۆر بەکاردێت.</li>
-          <li><strong>List Comprehension</strong> ڕێگەیەکی خێرایە بۆ فلتەرکردن و دروستکردنی لیست بە مەرج.</li>
-          <li>فەنکشنەکان بە <code>def</code> پێناسە دەکرێن و بە <code>return</code> ئەنجام دەگەڕێننەوە.</li>
+          <li><strong>لیستەکان و List Comprehension:</strong> لیست کۆمەڵێک بەها بە ڕیزبەندی هەڵدەگرێت، و List Comprehension ڕێگەیەکی کورت و ڕوونە بۆ دروستکردن و فلتەرکردنی لیستەکان.</li>
+          <li><strong>فەنکشنەکان:</strong> بە <code>def</code> دەنووسرێن و بە <code>return</code> ئەنجام دەگەڕێننەوە بۆ دووبارە-بەکارهێنانەوەی لۆجیک بێ دووبارەکردنەوەی کۆد.</li>
         </ul>
-        <pre>numbers = [2, 5, 8, 11, 14, 17]
-evens = [n for n in numbers if n % 2 == 0]
+        <pre>scores = [45, 78, 90, 32, 66, 84]
+passed = [s for s in scores if s &gt;= 50]
 
-def summarize(items):
-    return {"count": len(items), "sum": sum(items)}
+def average(values):
+    return sum(values) / len(values) if values else 0
 
-print(summarize(evens))</pre>
+print("Passed:", passed, "Avg:", average(passed))</pre>
         <div class="review-box">
           <h3>پێداچوونەوە</h3>
-          <p><strong>Python</strong> بە کورتی سینتاکس و هێزی لە کارکردن لەگەڵ لیست، فەنکشن و داتا ناسراوە و بۆ ئۆتۆمەیشن و پرۆسێسکردنی داتا زۆر گونجاوە.</p>
+          <p><strong>Python</strong> بە خوێندنەوەی ئاسان و هێزی لە کارکردن لەگەڵ لیست و فەنکشن و پرۆسێسکردنی داتا ناسراوە و بۆ ئۆتۆمەیشن و داتا و AI زۆر بەکاردێت.</p>
+        </div>
+        <div class="exercise-box">
+          <h3>ڕاهێنان</h3>
+          <p>لە فەنکشنی <code>average(values)</code>دا، مەرجی <code>if values else 0</code> چ سوودێکی هەیە؟</p>
+          <button class="ans-btn" onclick="toggleAnswer(this)">پیشاندانی وەڵام</button>
+          <div class="ans-text">ڕێگری لە هەڵەی دابەشکردن بەسەر سفر (<code>ZeroDivisionError</code>) دەکات ئەگەر لیستی <code>values</code> بەتاڵ بێت، و لەو حاڵەتەدا <code>0</code> دەگەڕێنێتەوە.</div>
+        </div>
+      </article>
+      <article class="lesson-card" data-track="code">
+        <span class="badge">بەشەکانی کۆد • وێب و ئەلگۆریتم</span>
+        <h2>پەرەپێدانی وێب (HTML / CSS / JS) و بنەماکانی ئەلگۆریتم (Time Complexity)</h2>
+        <h3>شەرحی تەواو</h3>
+        <p>لە پەرەپێدانی وێب و نووسینی ئەلگۆریتمەکاندا، تێگەیشتن لە ڕۆڵی هەر تەکنەلۆژیایەک و پێوانەکردنی خێرایی کۆد بنەڕەتییە:</p>
+        <ul>
+          <li><strong>HTML، CSS و JavaScript:</strong> <strong>HTML</strong> پێکهاتە و توخمەکانی لاپەڕە دادەنێت، <strong>CSS</strong> دیزاین و ڕەنگ و جێگیربوون ڕێک دەخات، و <strong>JavaScript</strong> کارلێک و لۆجیک و دەستکاریکردنی توخمەکان زیاد دەکات.</li>
+          <li><strong>Time Complexity (Big-O):</strong> شێوازی هەڵسەنگاندنی گەشەی کاتی جێبەجێکردنە کاتێک قەبارەی داتا (<code>n</code>) زیاد دەکات؛ بۆ نموونە <code>O(1)</code> کاتی جێگیرە، <code>O(log n)</code> زۆر خێرایە بۆ گەڕانی ڕێکخراو، و <code>O(n)</code> بە شێوەی هێڵی گەشە دەکات.</li>
+        </ul>
+        <pre>const btn = document.getElementById("btn");
+if (btn) {
+  btn.addEventListener("click", () =&gt; {
+    document.getElementById("msg").textContent = "دۆخ نوێ کرایەوە";
+  });
+}</pre>
+        <div class="review-box">
+          <h3>پێداچوونەوە</h3>
+          <p><strong>HTML</strong> پێکهاتەیە، <strong>CSS</strong> دیزاینە، و <strong>JS</strong> کارلێکی وێبە؛ <strong>Time Complexity</strong> بە <strong>Big-O</strong> یارمەتیمان دەدات خێرایی و کارایی ئەلگۆریتم لەسەر داتای گەورە هەڵبسەنگێنین.</p>
+        </div>
+        <div class="exercise-box">
+          <h3>ڕاهێنان</h3>
+          <p>ئەگەر لوپێک هەموو توخمەکانی لیستێکی قەبارە <code>n</code> بە یەکجار بپشکنێت، کام Time Complexity گونجاوە بۆ وەسفکردنی؟</p>
+          <button class="ans-btn" onclick="toggleAnswer(this)">پیشاندانی وەڵام</button>
+          <div class="ans-text"><strong>O(n)</strong>، چونکە ژمارەی هەنگاوەکان بە شێوەی هێڵی لەگەڵ زیادبوونی ژمارەی توخمەکانی <code>n</code> زیاد دەکات.</div>
         </div>
       </article>
 
       <article class="lesson-card" data-track="code">
-        <span class="badge">بەشەکانی کۆد • وێب و ئەلگۆریتم</span>
-        <h2>پەرەپێدانی وێب (HTML / CSS / JS) و بنەماکانی ئەلگۆریتم (Time Complexity)</h2>
-        <h3>فێربوون</h3>
+        <span class="badge">بەشەکانی کۆد • C++، داتا و هەڵەکان</span>
+        <h2>پێکهاتەی داتا (Key-Value / Arrays) و مامەڵەکردن لەگەڵ هەڵەکان (Try / Catch)</h2>
+        <h3>شەرحی تەواو</h3>
+        <p>بۆ هەڵگرتنی داتا بە شێوەی ڕێک و پاراستنی بەرنامە لە کاتی کێشەی چاوەڕواننەکراو، بەکارهێنانی پێکهاتەی داتای گونجاو و مامەڵەکردنی دروست لەگەڵ هەڵەکان زۆر گرنگە:</p>
         <ul>
-          <li>لە وێبدا <strong>HTML</strong> پێکهاتە و توخمەکان دروست دەکات، <strong>CSS</strong> دیزاین و ڕێکخستنی بینراو دادەنێت، و <strong>JavaScript</strong> کارلێک و دەستکاریکردنی DOM زیاد د
+          <li><strong>Key-Value / Map / Dictionary:</strong> داتا بە جووتی کلیل و بەها هەڵدەگرێت، بە شێوەیەک کە دۆزینەوەی بەها بە ناوی کلیل ڕوون و خێرا دەبێت.</li>
+          <li><strong>Try / Catch (Error Handling):</strong> کۆدی ئەگەری هەڵە لەناو <code>try</code> دەنووسرێت، و ئەگەر هەڵەیەک ڕوو بدات کۆنترۆڵ دەچێتە ناو <code>catch</code> تا بەرنامە بە شێوەی کتوپڕ نەوەستێت و هەڵەکە بە شێوەی گونجاو چارەسەر یان تۆمار بکرێت.</li>
+        </ul>
+        <pre>try {
+  const payload = JSON.parse('{"service":"api","ok":true}');
+  console.log(payload.service, payload.ok);
+} catch (error) {
+  console.error("هەڵە لە خوێندنەوەی داتا:", error.message);
+}</pre>
+        <div class="review-box">
+          <h3>پێداچوونەوە</h3>
+          <p><strong>Key-Value</strong> داتا بە کلیل و بەها ڕێک دەخات، و <strong>Try / Catch</strong> ڕێگری لە لەناکاو وەستانی بەرنامە دەکات کاتێک هەڵەیەک لە کاتی جێبەجێکردندا ڕوو دەدات.</p>
+        </div>
+        <div class="exercise-box">
+          <h3>ڕاهێنان</h3>
+          <p>لە کۆدی سەرەوەدا، ئەگەر دەقی ناو <code>JSON.parse</code> شێواو بێت و JSON نەبێت، چی ڕوو دەدات؟</p>
+          <button class="ans-btn" onclick="toggleAnswer(this)">پیشاندانی وەڵام</button>
+          <div class="ans-text">هەڵەیەک دروست دەبێت و ڕاستەوخۆ دەچێتە ناو بلۆکی <code>catch (error)</code> و پەیامی هەڵەکە چاپ دەکات بێ ئەوەی بەرنامەکە بە تەواوی بوەستێت.</div>
+        </div>
+      </article>
+
+      <!-- ==================== بەشی ٣: ژیریی دەستکرد (AI) ==================== -->
+      <article class="lesson-card" data-track="ai">
+        <span class="badge">ژیریی دەستکرد (AI) • وانەی ١</span>
+        <h2>چەمکەکانی AI، Machine Learning و Deep Learning</h2>
+        <h3>شەرحی تەواو</h3>
+        <p>ژیریی دەستکرد بوارێکی فراوانە بۆ دروستکردنی سیستەم کە توانای ئەنجامدانی ئەرکە زیرەکەکانیان هەبێت؛ لە ناویدا <strong>Machine Learning</strong> و <strong>Deep Learning</strong> ڕۆڵی سەرەکییان هەیە:</p>
+        <ul>
+          <li><strong>Artificial Intelligence (
