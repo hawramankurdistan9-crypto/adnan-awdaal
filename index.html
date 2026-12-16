@@ -4,138 +4,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="IT Academy - پلاتفۆرمی فێربوونی تەکنەلۆژیا">
   <title>IT Academy</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="main-header">
-    <div class="logo">
-      <span>🎓</span>
-      <h1>IT Academy</h1>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  <h1>IT <span>Academy</span></h1>
+  <span class="header-icon">✦</span>
+</header>
+
+<nav class="sidebar" id="sidebar">
+  <h2>IT Academy</h2>
+  <button onclick="showSection('home')">🏠 سەرەتا</button>
+  <button onclick="showSection('courses')">📚 کۆرسەکان</button>
+  <button onclick="showSection('progress')">📊 پێشکەوتن</button>
+  <button onclick="showSection('about')">ℹ️ دەربارە</button>
+</nav>
+
+<main class="container">
+
+<section id="home" class="page active">
+  <div class="hero">
+    <span class="gold-label">WELCOME TO</span>
+    <h2>IT Academy</h2>
+    <p>فێربە، درووست بکە، داهێنان بکە.</p>
+    <button class="main-btn" onclick="showSection('courses')">
+      دەست پێبکە
+    </button>
+  </div>
+
+  <h2 class="section-title">بوارەکانی فێربوون</h2>
+  <div class="course-grid">
+    <button class="course-card" onclick="openCourse('it')">💻<h3>بنەماکانی IT</h3></button>
+    <button class="course-card" onclick="openCourse('programming')">⌨️<h3>پرۆگرامسازی</h3></button>
+    <button class="course-card" onclick="openCourse('web')">🌐<h3>گەشەپێدانی وێب</h3></button>
+    <button class="course-card" onclick="openCourse('ai')">🤖<h3>زیرەکی دەستکرد</h3></button>
+    <button class="course-card" onclick="openCourse('cyber')">🔐<h3>سایبەرسیکوریتی</h3></button>
+    <button class="course-card" onclick="openCourse('network')">📡<h3>تۆڕەکان</h3></button>
+    <button class="course-card" onclick="openCourse('database')">🗄️<h3>بنکەدراوە</h3></button>
+    <button class="course-card" onclick="openCourse('systems')">⚙️<h3>سیستەمەکانی کۆمپیوتەر</h3></button>
+  </div>
+</section>
+
+<section id="courses" class="page">
+  <h2 class="section-title">📚 هەموو کۆرسەکان</h2>
+  <div id="courseList" class="course-grid"></div>
+</section>
+
+<section id="lesson" class="page">
+  <button class="back-btn" onclick="showSection('courses')">← گەڕانەوە</button>
+  <div id="lessonArea">
+    <h2>وانەکان</h2>
+    <div id="lessonContent"></div>
+  </div>
+</section>
+
+<section id="progress" class="page">
+  <h2 class="section-title">📊 پێشکەوتنی فێربوون</h2>
+  <div class="panel">
+    <p>ژمارەی وانە تەواوکراوەکان</p>
+    <h2 id="completedCount">0</h2>
+    <div class="progress-track">
+      <div id="progressBar"></div>
     </div>
-    <button id="menuBtn">☰</button>
-  </header>
+    <p id="progressText">0% تەواوکراوە</p>
+  </div>
+</section>
 
-  <nav id="mainMenu" class="main-menu">
-    <a href="#home">🏠 سەرەتا</a>
-    <a href="#courses">📚 کۆرسەکان</a>
-    <a href="#lessonArea">🎧 وانەکان</a>
-    <a href="#progress">📊 پێشکەوتن</a>
-    <a href="#settings">⚙️ ڕێکخستن</a>
-  </nav>
+<section id="about" class="page">
+  <div class="panel">
+    <h2>دەربارەی IT Academy</h2>
+    <p>پلاتفۆرمێکی فێرکاری بۆ فێربوونی تەکنەلۆژیا، لە بنەڕەتەوە تا ئاستی پێشکەوتوو، بە وانەی تیۆری و پراکتیکی.</p>
+  </div>
+</section>
 
-  <main>
+</main>
 
-    <section id="home" class="hero">
-      <span class="hero-label">WELCOME TO IT ACADEMY</span>
-      <h2>بەخێربێیت بۆ دنیای تەکنەلۆژیا</h2>
-      <p>
-        فێربە، تواناکانت پەرە پێ بدە و
-        داهاتووی خۆت لە تەکنەلۆژیا درووست بکە.
-      </p>
-      <a href="#courses" class="primary-btn">
-        دەستپێکردنی فێربوون
-      </a>
-    </section>
+<footer>
+  <p>IT Academy © 2026</p>
+</footer>
 
-    <section class="dashboard">
-      <h2>داشبۆردی فێرخواز</h2>
-      <div class="dashboard-grid">
-        <article class="dashboard-card">
-          <span>📚</span>
-          <h3>کۆرسەکان</h3>
-          <p>چوار بەشی سەرەکی</p>
-        </article>
-        <article class="dashboard-card">
-          <span>🎧</span>
-          <h3>وانەی دەنگی</h3>
-          <p>کوردی و ئینگلیزی</p>
-        </article>
-        <article class="dashboard-card">
-          <span>📝</span>
-          <h3>تاقیکردنەوە</h3>
-          <p>ڕاهێنان و هەڵسەنگاندن</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="courses" class="courses-section">
-      <h2>بەشە فێرکارییەکان</h2>
-      <div class="course-grid">
-
-        <article class="course-card">
-          <div class="course-icon">💻</div>
-          <h3>Programming</h3>
-          <p>زمانەکانی پرۆگرامسازی و درووستکردنی وێبسایت.</p>
-          <button onclick="openCourse('programming')">
-            چوونە ناو بەش
-          </button>
-        </article>
-
-        <article class="course-card">
-          <div class="course-icon">🛡️</div>
-          <h3>Cybersecurity</h3>
-          <p>پاراستنی سیستەم و داتا و ئاسایشی تۆڕ.</p>
-          <button onclick="openCourse('cybersecurity')">
-            چوونە ناو بەش
-          </button>
-        </article>
-
-        <article class="course-card">
-          <div class="course-icon">🤖</div>
-          <h3>Artificial Intelligence</h3>
-          <p>زیرەکی دەستکرد و Machine Learning.</p>
-          <button onclick="openCourse('ai')">
-            چوونە ناو بەش
-          </button>
-        </article>
-
-        <article class="course-card">
-          <div class="course-icon">🌐</div>
-          <h3>IT Fundamentals</h3>
-          <p>بنەماکانی کۆمپیوتەر و تەکنەلۆژیای زانیاری.</p>
-          <button onclick="openCourse('it')">
-            چوونە ناو بەش
-          </button>
-        </article>
-
-      </div>
-    </section>
-
-    <section id="progress" class="progress-section">
-      <h2>پێشکەوتنی فێربوون</h2>
-      <div class="progress-card">
-        <p>پێشکەوتنی گشتی</p>
-        <div class="progress-bar">
-          <div class="progress-fill"></div>
-        </div>
-        <small>دوای خۆتۆمارکردن و خوێندنی وانەکان چالاک دەبێت.</small>
-      </div>
-    </section>
-
-    <section id="lessonArea" class="lesson-area">
-      <h2>📖 ناوەڕۆکی وانە</h2>
-      <div id="lessonContent">
-        تکایە یەکێک لە بەشەکان هەڵبژێرە.
-      </div>
-    </section>
-
-    <section id="settings" class="settings-section">
-      <h2>⚙️ ڕێکخستنەکان</h2>
-      <div id="settingsArea">
-        ڕێکخستنەکان لە قۆناغی داهاتوودا چالاک دەبن.
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <p>IT Academy</p>
-    <p>پلاتفۆرمێک بۆ فێربوونی تەکنەلۆژیا</p>
-  </footer>
-
-  <script src="app.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
