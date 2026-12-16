@@ -1,1 +1,254 @@
+/* IT ACADEMY DESIGN */
 
+:root {
+  --bg: #101827;
+  --surface: #1b2638;
+  --surface-light: #25334a;
+  --primary: #d4af37;
+  --gold-light: #f0d77a;
+  --text: #f5f7fa;
+  --muted: #b8c2d1;
+  --border: rgba(255,255,255,0.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+}
+
+.main-header {
+  background: #0b1220;
+  padding: 15px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo span {
+  font-size: 30px;
+}
+
+.logo h1 {
+  color: var(--primary);
+  font-size: 23px;
+}
+
+#menuBtn {
+  background: var(--surface);
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.main-menu {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 15px;
+  background: var(--surface);
+}
+
+.main-menu a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.main-menu a:hover {
+  color: var(--gold-light);
+}
+
+.hero {
+  min-height: 420px;
+  padding: 80px 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(circle at top, #34445d, transparent 65%),
+    linear-gradient(135deg, #101827, #172b42);
+}
+
+.hero-label {
+  color: var(--gold-light);
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.hero h2 {
+  font-size: clamp(27px, 5vw, 45px);
+  max-width: 800px;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 650px;
+  margin-bottom: 28px;
+}
+
+.primary-btn {
+  display: inline-block;
+  background: var(--primary);
+  color: #101010;
+  padding: 12px 28px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.courses-section,
+.lesson-area,
+.account-section,
+.settings-section {
+  padding: 55px 6%;
+}
+
+.courses-section h2,
+.lesson-area h2,
+.account-section h2,
+.settings-section h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: var(--gold-light);
+  font-size: 28px;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.course-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 20px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+  background: var(--surface-light);
+}
+
+.course-icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.course-card h3 {
+  color: var(--gold-light);
+  margin-bottom: 10px;
+}
+
+.course-card p {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.course-card button {
+  background: var(--primary);
+  color: #111;
+  border: none;
+  border-radius: 9px;
+  padding: 10px 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.lesson-area {
+  background: #0c1422;
+  min-height: 180px;
+}
+
+#lessonContent {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 22px;
+  color: var(--muted);
+}
+
+.account-section,
+.settings-section {
+  text-align: center;
+}
+
+.account-section p {
+  color: var(--muted);
+}
+
+footer {
+  background: #080d16;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 25px 10px;
+  color: var(--muted);
+}
+
+footer p:first-child {
+  color: var(--gold-light);
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .main-header {
+    padding: 12px 5%;
+  }
+
+  .logo h1 {
+    font-size: 19px;
+  }
+
+  .main-menu {
+    gap: 12px;
+    font-size: 14px;
+  }
+
+  .hero {
+    min-height: 360px;
+    padding: 55px 6%;
+  }
+
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .courses-section,
+  .lesson-area,
+  .account-section,
+  .settings-section {
+    padding: 35px 5%;
+  }
+}
