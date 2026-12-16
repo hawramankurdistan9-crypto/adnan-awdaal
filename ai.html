@@ -1,1 +1,139 @@
 
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATA AI - Created by Ata</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f5f7ff;color:#20243a;
+ min-height:100vh;display:flex;justify-content:center;
+}
+.app{width:100%;max-width:1000px;min-height:100vh;
+ display:flex;flex-direction:column;background:white}
+header{padding:18px 22px;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid #eee}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:15px;
+ background:linear-gradient(135deg,#4778ff,#a45bff);
+ color:white;display:grid;place-items:center;
+ font-size:23px;font-weight:bold}
+h2{margin:0;font-size:20px}
+small{color:#8990a5}
+.status{color:#20a477;font-size:12px}
+main{flex:1;padding:25px 18px;display:flex;
+ flex-direction:column;align-items:center}
+.welcome{text-align:center;margin:auto 0 25px}
+.symbol{font-size:48px;margin-bottom:12px}
+.welcome h1{font-size:29px;margin:8px}
+.welcome p{color:#858ba0;line-height:1.9}
+.suggestions{display:grid;grid-template-columns:1fr 1fr;
+ gap:10px;width:100%;max-width:650px;margin-bottom:20px}
+.suggestion{border:1px solid #e6e9f4;background:#fff;
+ border-radius:15px;padding:15px;text-align:right;
+ color:#444b63;font-size:13px;cursor:pointer}
+.suggestion:hover{border-color:#829bff;background:#f7f8ff}
+#chat{width:100%;max-width:700px;display:flex;
+ flex-direction:column;gap:14px;margin-bottom:20px}
+.message{padding:14px 17px;border-radius:17px;
+ max-width:90%;line-height:1.9;white-space:pre-wrap}
+.user{background:#edf1ff;align-self:flex-start}
+.assistant{background:#f6f5ff;align-self:flex-end}
+.composer{width:100%;max-width:700px;margin:auto auto 15px;
+ border:1px solid #e3e6f0;border-radius:20px;padding:10px;
+ box-shadow:0 5px 25px #20243a0b}
+textarea{width:100%;border:0;outline:0;resize:none;
+ font:15px Arial;padding:10px;min-height:48px}
+.actions{display:flex;justify-content:space-between;align-items:center}
+.hint{font-size:11px;color:#a0a5b5;padding:5px}
+button{border:0;cursor:pointer}
+.send{background:linear-gradient(135deg,#4778ff,#945cff);
+ color:white;padding:12px 22px;border-radius:13px}
+footer{text-align:center;padding:12px;color:#a0a5b5;
+ font-size:11px;border-top:1px solid #f0f0f5}
+@media(max-width:500px){
+ .suggestions{grid-template-columns:1fr}
+ .welcome h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand">
+  <div class="logo">A</div>
+  <div><h2>ATA AI</h2><small>Created by Ata</small></div>
+ </div>
+ <span class="status">● ئامادەیە</span>
+</header>
+
+<main>
+ <div class="welcome" id="welcome">
+  <div class="symbol">✦</div>
+  <h1>بەخێربێیت بۆ ATA AI</h1>
+  <p>یارمەتییەکی زیرەک بۆ بیرکردنەوە، فێربوون و داهێنان.<br>
+  پرسیارەکەت بنووسە و دەست پێ بکە.</p>
+ </div>
+
+ <div id="chat"></div>
+
+ <div class="suggestions" id="suggestions">
+  <button class="suggestion" onclick="choose('AI چییە و چۆن کار دەکات؟')">✦ AI چییە و چۆن کار دەکات؟</button>
+  <button class="suggestion" onclick="choose('فێرم بکە چۆن وێبسایت دروست بکەم')">💻 دروستکردنی وێبسایت</button>
+  <button class="suggestion" onclick="choose('JavaScript بە نموونە فێرم بکە')">⌨️ فێربوونی پرۆگرامسازی</button>
+  <button class="suggestion" onclick="choose('سایبەرسیکوریتی چییە؟')">🛡️ سایبەرسیکوریتی</button>
+ </div>
+
+ <div class="composer">
+  <textarea id="prompt" rows="2" placeholder="پرسیارەکەت لێرە بنووسە..."></textarea>
+  <div class="actions">
+   <span class="hint">ATA AI · Created by Ata</span>
+   <button class="send" onclick="sendMessage()">ناردن ↑</button>
+  </div>
+ </div>
+</main>
+<footer>ATA AI — A smarter way to learn and create.</footer>
+</div>
+
+<script>
+const promptBox=document.getElementById('prompt');
+const chat=document.getElementById('chat');
+
+function choose(text){
+ promptBox.value=text;
+ promptBox.focus();
+}
+
+function sendMessage(){
+ const text=promptBox.value.trim();
+ if(!text)return;
+
+ document.getElementById('welcome').style.display='none';
+ document.getElementById('suggestions').style.display='none';
+
+ const msg=document.createElement('div');
+ msg.className='message user';
+ msg.textContent=text;
+ chat.appendChild(msg);
+
+ const reply=document.createElement('div');
+ reply.className='message assistant';
+ reply.textContent='سوپاس بۆ پرسیارەکەت! ❤️\nئەم ڕووکارە هێشتا بە مۆدێلی AI نەبەستراوەتەوە. لە قۆناغی داهاتوودا بە شێوەیەکی پارێزراو AI ـی ڕاستەقینەی پێوە دەبەستین.';
+ chat.appendChild(reply);
+
+ promptBox.value='';
+ chat.scrollIntoView({behavior:'smooth',block:'end'});
+}
+
+promptBox.addEventListener('keydown',function(e){
+ if(e.key==='Enter'&&!e.shiftKey){
+  e.preventDefault();
+  sendMessage();
+ }
+});
+</script>
+</body>
+</html>
