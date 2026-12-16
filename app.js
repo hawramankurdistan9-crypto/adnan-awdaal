@@ -1,7 +1,6 @@
 
-// IT ACADEMY - DASHBOARD SYSTEM
+// IT ACADEMY - LESSON SYSTEM
 
-// مێنیو
 const menuBtn = document.getElementById("menuBtn");
 const mainMenu = document.getElementById("mainMenu");
 
@@ -11,50 +10,103 @@ if (menuBtn && mainMenu) {
   });
 }
 
-// بەشە فێرکارییەکان
-const courseData = {
-  programming: {
-    title: "Programming",
-    description: "فێربوونی پرۆگرامسازی، HTML، CSS، JavaScript و بنەماکانی کۆدنووسین."
-  },
+const lessons = {
+  programming: [
+    {
+      title: "وانەی ١: Programming چییە؟",
+      content: `
+        <h3>Programming چییە؟</h3>
+        <p>
+          Programming پرۆسەی نووسینی فەرمانە بۆ کۆمپیوتەر،
+          بۆ ئەوەی کارێکی دیاریکراو ئەنجام بدات.
+        </p>
+        <h4>بۆچی پرۆگرامسازی گرنگە؟</h4>
+        <p>
+          بە پرۆگرامسازی دەتوانین وێبسایت،
+          ئەپلیکەیشن، یاری و سیستەمی زیرەکی دەستکرد درووست بکەین.
+        </p>
+        <h4>نموونە:</h4>
+        <pre><code>console.log("Hello World");</code></pre>
+        <p>ئەم کۆدە وشەی Hello World لە کۆنسۆڵ پیشان دەدات.</p>
+      `
+    }
+  ],
 
-  cybersecurity: {
-    title: "Cybersecurity",
-    description: "فێربوونی ئاسایشی سایبەری، پاراستنی داتا و ناسینەوەی مەترسییەکان."
-  },
+  cybersecurity: [
+    {
+      title: "وانەی ١: Cybersecurity چییە؟",
+      content: `
+        <h3>Cybersecurity چییە؟</h3>
+        <p>
+          ئاسایشی سایبەری کۆمەڵێک ڕێگا و تەکنەلۆژیایە
+          بۆ پاراستنی کۆمپیوتەر، تۆڕ و زانیاری.
+        </p>
+        <h4>ئامانجەکان</h4>
+        <p>پاراستنی نهێنی، دروستی و بەردەستبوونی داتا.</p>
+      `
+    }
+  ],
 
-  ai: {
-    title: "Artificial Intelligence",
-    description: "فێربوونی زیرەکی دەستکرد، Machine Learning و Deep Learning."
-  },
+  ai: [
+    {
+      title: "وانەی ١: AI چییە؟",
+      content: `
+        <h3>Artificial Intelligence چییە؟</h3>
+        <p>
+          AI واتە زیرەکی دەستکرد؛ ئەو تەکنەلۆژیایانەی
+          کە سیستەمەکان یارمەتیدەدەن لە داتا فێر ببن
+          و هەندێک ئەرک ئەنجام بدەن.
+        </p>
+      `
+    }
+  ],
 
-  it: {
-    title: "IT Fundamentals",
-    description: "فێربوونی بنەماکانی کۆمپیوتەر، تۆڕ و تەکنەلۆژیای زانیاری."
-  }
+  it: [
+    {
+      title: "وانەی ١: IT چییە؟",
+      content: `
+        <h3>Information Technology</h3>
+        <p>
+          IT بریتییە لە بەکارهێنانی کۆمپیوتەر،
+          نەرمەکاڵا و تۆڕ بۆ هەڵگرتن و گواستنەوەی زانیاری.
+        </p>
+      `
+    }
+  ]
 };
 
-// کردنەوەی بەش
 function openCourse(course) {
-  const lessonContent = document.getElementById("lessonContent");
+  const area = document.getElementById("lessonContent");
   const lessonArea = document.getElementById("lessonArea");
 
-  const selected = courseData[course];
+  if (!lessons[course] || !area) return;
 
-  if (!selected || !lessonContent) return;
-
-  lessonContent.innerHTML = `
-    <h3>${selected.title}</h3>
-    <p>${selected.description}</p>
-    <p>وانەکان لە قۆناغی داهاتوودا زیاد دەکرێن.</p>
+  area.innerHTML = `
+    <h3>${course.toUpperCase()}</h3>
+    ${lessons[course].map((lesson, index) => `
+      <article class="lesson-card">
+        <h4>${lesson.title}</h4>
+        <button onclick="openLesson('${course}', ${index})">
+          خوێندنەوەی وانە
+        </button>
+      </article>
+    `).join("")}
   `;
 
-  lessonArea.scrollIntoView({
-    behavior: "smooth"
-  });
+  lessonArea.scrollIntoView({ behavior: "smooth" });
 }
 
-// گۆڕینی مێنیو بۆ شێوازی مۆبایل
-document.addEventListener("DOMContentLoaded", () => {
-  console.log("IT Academy Dashboard Ready");
-});
+function openLesson(course, index) {
+  const lesson = lessons[course][index];
+  const area = document.getElementById("lessonContent");
+
+  area.innerHTML = `
+    <button onclick="openCourse('${course}')">گەڕانەوە بۆ وانەکان</button>
+    <h2>${lesson.title}</h2>
+    ${lesson.content}
+  `;
+
+  area.scrollIntoView({ behavior: "smooth" });
+}
+
+console.log("IT Academy Lessons Ready");
