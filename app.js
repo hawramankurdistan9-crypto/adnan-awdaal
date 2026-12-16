@@ -1,7 +1,7 @@
 
-// IT ACADEMY - APP.JS
+// IT ACADEMY - DASHBOARD SYSTEM
 
-// کردنەوە و داخستنی مێنیو
+// مێنیو
 const menuBtn = document.getElementById("menuBtn");
 const mainMenu = document.getElementById("mainMenu");
 
@@ -11,45 +11,50 @@ if (menuBtn && mainMenu) {
   });
 }
 
-// کردنەوەی بەشە فێرکارییەکان
+// بەشە فێرکارییەکان
+const courseData = {
+  programming: {
+    title: "Programming",
+    description: "فێربوونی پرۆگرامسازی، HTML، CSS، JavaScript و بنەماکانی کۆدنووسین."
+  },
+
+  cybersecurity: {
+    title: "Cybersecurity",
+    description: "فێربوونی ئاسایشی سایبەری، پاراستنی داتا و ناسینەوەی مەترسییەکان."
+  },
+
+  ai: {
+    title: "Artificial Intelligence",
+    description: "فێربوونی زیرەکی دەستکرد، Machine Learning و Deep Learning."
+  },
+
+  it: {
+    title: "IT Fundamentals",
+    description: "فێربوونی بنەماکانی کۆمپیوتەر، تۆڕ و تەکنەلۆژیای زانیاری."
+  }
+};
+
+// کردنەوەی بەش
 function openCourse(course) {
   const lessonContent = document.getElementById("lessonContent");
+  const lessonArea = document.getElementById("lessonArea");
 
-  const courses = {
-    programming: {
-      title: "Programming",
-      description: "بەخێربێیت بۆ بەشی پرۆگرامسازی. لێرە فێری بنەماکانی کۆدنووسین دەبیت."
-    },
-    cybersecurity: {
-      title: "Cybersecurity",
-      description: "بەخێربێیت بۆ بەشی ئاسایشی سایبەری و پاراستنی زانیاری."
-    },
-    ai: {
-      title: "Artificial Intelligence",
-      description: "بەخێربێیت بۆ بەشی زیرەکی دەستکرد و فێربوونی AI."
-    },
-    it: {
-      title: "IT Fundamentals",
-      description: "بەخێربێیت بۆ بەشی بنەماکانی تەکنەلۆژیای زانیاری."
-    }
-  };
-
-  const selected = courses[course];
+  const selected = courseData[course];
 
   if (!selected || !lessonContent) return;
 
   lessonContent.innerHTML = `
     <h3>${selected.title}</h3>
     <p>${selected.description}</p>
-    <p>وانەکان بە زوویی زیاد دەکرێن.</p>
+    <p>وانەکان لە قۆناغی داهاتوودا زیاد دەکرێن.</p>
   `;
 
-  document.getElementById("lessonArea").scrollIntoView({
+  lessonArea.scrollIntoView({
     behavior: "smooth"
   });
 }
 
-// پەیامی بەخێرهاتن
+// گۆڕینی مێنیو بۆ شێوازی مۆبایل
 document.addEventListener("DOMContentLoaded", () => {
-  console.log("IT Academy is ready!");
+  console.log("IT Academy Dashboard Ready");
 });
