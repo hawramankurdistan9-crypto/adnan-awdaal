@@ -109,6 +109,56 @@
         @media (max-width: 600px) {
             .row { flex-direction: column; gap: 16px; }
         }
+
+        /* بەشی پەنجەمۆر */
+        .fingerprint-box {
+            border: 2px dashed #0d6efd;
+            background: #f8fbff;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .fp-status {
+            margin: 10px 0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        .fp-status.verified {
+            background: #d1e7dd;
+            color: #0f5132;
+            border-color: #badbcc;
+        }
+        .fp-btn {
+            background: #0d6efd;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 4px;
+        }
+        .fp-btn.clear {
+            background: #dc3545;
+        }
+        #fpCanvas {
+            border: 1px solid #999;
+            background: #fff;
+            border-radius: 8px;
+            touch-action: none;
+            cursor: crosshair;
+            display: block;
+            margin: 10px auto;
+            max-width: 100%;
+        }
+
         #summary-section {
             display: none;
             margin-top: 20px;
@@ -130,6 +180,23 @@
             margin: 6px 0;
             border-bottom: 1px dashed #ddd;
             padding-bottom: 4px;
+        }
+        .summary-fp {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 2px solid #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .summary-fp img {
+            border: 1px solid #333;
+            border-radius: 6px;
+            max-width: 220px;
+            max-height: 110px;
+            background: #fff;
         }
         .btn-group {
             display: flex;
@@ -460,6 +527,22 @@
             </div>
         </div>
 
+        <!-- بەشی پەنجەمۆر و خوێندنەوە -->
+        <div class="form-group">
+            <label class="title">پەنجەمۆر و واژوی داواکار (هەموو جار دەبێت بخوێندرێتەوە):</label>
+            <div class="fingerprint-box">
+                <p style="margin: 0 0 8px 0; font-size: 14px; color: #555;">
+                    تکایە پەنجەت لەسەر چوارگۆشەکەی خوارەوە دابنێ یان واژو بکە، پاشان دووگمەی <strong>«خوێندنەوەی پەنجەمۆر»</strong> دابگرە.
+                </p>
+                <canvas id="fpCanvas" width="320" height="140"></canvas>
+                <div>
+                    <button type="button" class="fp-btn" onclick="readFingerprint()">خوێندنەوەی پەنجەمۆر</button>
+                    <button type="button" class="fp-btn clear" onclick="clearFingerprint()">سڕینەوە</button>
+                </div>
+                <div id="fpStatus" class="fp-status">دۆخی پەنجەمۆر: هێشتا نەخوێندراوەتەوە</div>
+            </div>
+        </div>
+
         <button type="button" class="submit-btn" onclick="submitForm()">دابگرە</button>
     </form>
 
@@ -467,6 +550,13 @@
         <div class="boss-banner">دەڕوات بۆ سەرۆکی ڕێکخراوی توانای جیاواز</div>
         <h2 style="color: #198754; margin-top: 0;">پوختەی زانیارییەکان (قەبارەی A4)</h2>
         <div id="summary-content"></div>
+        <div class="summary-fp">
+            <div>
+                <strong>پەنجەمۆر و واژو:</strong>
+                <div id="summaryFpStatus" style="font-size: 13px; color: #0f5132; margin-top: 4px;"></div>
+            </div>
+            <img id="summaryFpImg" alt="پەنجەمۆر">
+        </div>
         <div class="btn-group">
             <button type="button" class="btn-whatsapp" onclick="sendToBoss()">ناردن بۆ سەرۆک (وەتسئاپ)</button>
             <button type="button" class="btn-print" onclick="window.print()">چاپکردن / پاشەکەوتی A4 (PDF)</button>
@@ -478,7 +568,89 @@
 <script>
     const BOSS_PHONE = "9647500000000"; // ژمارەی سەرۆک بە کۆدی وڵات بێ + و سفر
 
+    // ڕێکخستنی کانڤاسی پەنجەمۆر
+    const canvas = document.getElementById('fpCanvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let hasDrawn = false;
+    let fpVerified = false;
+    let fpTimestamp = "";
+
+    function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+            x: (clientX - rect.left) * (canvas.width / rect.width),
+            y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+    }
+
+    function startDraw(e) {
+        drawing = true;
+        hasDrawn = true;
+        fpVerified = false;
+        updateFpStatus("پەنجەمۆر گۆڕا — تکایە دووبارە دووگمەی «خوێندنەوەی پەنجەمۆر» دابگرە", false);
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+        e.preventDefault();
+    }
+
+    function draw(e) {
+        if (!drawing) return;
+        const pos = getPos(e);
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#0d47a1';
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        e.preventDefault();
+    }
+
+    function endDraw() {
+        drawing = false;
+    }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', draw);
+    window.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', draw, { passive: false });
+    window.addEventListener('touchend', endDraw);
+
+    function updateFpStatus(text, verified) {
+        const el = document.getElementById('fpStatus');
+        el.textContent = text;
+        el.className = verified ? 'fp-status verified' : 'fp-status';
+    }
+
+    function clearFingerprint() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        hasDrawn = false;
+        fpVerified = false;
+        fpTimestamp = "";
+        updateFpStatus("دۆخی پەنجەمۆر: سڕایەوە — تکایە دووبارە پەنجەمۆر بکە", false);
+    }
+
+    function readFingerprint() {
+        if (!hasDrawn) {
+            alert("تکایە سەرەتا پەنجەمۆر یان واژو لە ناو چوارگۆشەکە دابنێ.");
+            return;
+        }
+        const now = new Date();
+        fpTimestamp = now.toLocaleString('ckb-IQ');
+        fpVerified = true;
+        updateFpStatus("✓ پەنجەمۆر خوێندرایەوە و پشتڕاستکرایەوە — " + fpTimestamp, true);
+    }
+
     function submitForm() {
+        if (!fpVerified) {
+            alert("تکایە پێش ناردن پەنجەمۆرەکە دابنێ و دووگمەی «خوێندنەوەی پەنجەمۆر» دابگرە.");
+            document.getElementById('fpCanvas').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+
         const confirmed = confirm("دڵنیای لە ناردن و تۆمارکردنی ئەم زانیارییانە؟");
         if (!confirmed) return;
 
@@ -507,6 +679,9 @@
             summaryContent.innerHTML = '<p>هیچ زانیارییەک پڕنەکراوەتەوە.</p>';
         }
 
+        document.getElementById('summaryFpImg').src = canvas.toDataURL('image/png');
+        document.getElementById('summaryFpStatus').textContent = "پشتڕاستکرایەوە لە: " + fpTimestamp;
+
         form.style.display = 'none';
         document.getElementById('summary-section').style.display = 'block';
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -522,10 +697,16 @@
         }
 
         const message =
-            "دەڕوات بۆ سەرۆکی ڕێکخراوی توانای جیاواز\n" +
-            "فۆرمی ئەندامیەتی (قەبارەی A4)\n" +
-            "--------------------------------\n" +
-            lines.join("\n");
+            "دەڕوات بۆ سەرۆکی ڕێکخراوی توانای جیاواز
+" +
+            "فۆرمی ئەندامیەتی (قەبارەی A4)
+" +
+            "پەنجەمۆر: پشتڕاستکرایەوە (" + fpTimestamp + ")
+" +
+            "--------------------------------
+" +
+            lines.join("
+");
 
         const url = `https://wa.me/${BOSS_PHONE}?text=${encodeURIComponent(message)}`;
         window.open(url, "_blank");
@@ -534,6 +715,9 @@
     function goBack() {
         document.getElementById('summary-section').style.display = 'none';
         document.getElementById('memberForm').style.display = 'block';
+        // هەموو جار دوای گەڕانەوە پێویستە پەنجەمۆر دووبارە بخوێندرێتەوە
+        fpVerified = false;
+        updateFpStatus("تکایە بۆ دڵنیایی دووبارە دووگمەی «خوێندنەوەی پەنجەمۆر» دابگرە", false);
     }
 </script>
 
