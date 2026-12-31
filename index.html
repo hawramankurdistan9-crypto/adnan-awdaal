@@ -117,6 +117,15 @@
             border: 2px solid #198754;
             border-radius: 8px;
         }
+        .boss-banner {
+            background: #eef6ff;
+            border-right: 4px solid #0d6efd;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            font-weight: bold;
+            color: #084298;
+            border-radius: 4px;
+        }
         #summary-content p {
             margin: 6px 0;
             border-bottom: 1px dashed #ddd;
@@ -124,15 +133,82 @@
         }
         .btn-group {
             display: flex;
+            flex-wrap: wrap;
             gap: 10px;
             margin-top: 15px;
         }
-        .btn-print { background: #198754; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 15px; }
-        .btn-back { background: #6c757d; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 15px; }
+        .btn-print {
+            background: #198754;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+        .btn-whatsapp {
+            background: #25D366;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+        .btn-back {
+            background: #6c757d;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        /* ڕێکخستنی تایبەت بە قەبارەی A4 بۆ چاپ و PDF */
+        @page {
+            size: A4 portrait;
+            margin: 12mm;
+        }
         @media print {
-            body { background: #fff; padding: 0; }
-            .container { box-shadow: none; border: none; padding: 0; }
-            .submit-btn, .btn-group { display: none !important; }
+            body {
+                background: #fff;
+                padding: 0;
+                margin: 0;
+                font-size: 12pt;
+                line-height: 1.45;
+            }
+            .container {
+                width: 210mm;
+                max-width: 210mm;
+                margin: 0 auto;
+                box-shadow: none;
+                border: none;
+                border-radius: 0;
+                padding: 8mm;
+            }
+            #memberForm, .submit-btn, .btn-group {
+                display: none !important;
+            }
+            #summary-section {
+                display: block !important;
+                border: 1.5px solid #222;
+                background: #fff;
+                padding: 12mm;
+                margin: 0;
+            }
+            #summary-content {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 4px 14px;
+            }
+            #summary-content p {
+                break-inside: avoid;
+                border-bottom: 1px solid #e0e0e0;
+                font-size: 11pt;
+            }
         }
     </style>
 </head>
@@ -388,16 +464,20 @@
     </form>
 
     <div id="summary-section">
-        <h2 style="color: #198754; margin-top: 0;">پوختەی زانیارییەکان (بە سەرکەوتوویی تۆمارکرا)</h2>
+        <div class="boss-banner">دەڕوات بۆ سەرۆکی ڕێکخراوی توانای جیاواز</div>
+        <h2 style="color: #198754; margin-top: 0;">پوختەی زانیارییەکان (قەبارەی A4)</h2>
         <div id="summary-content"></div>
         <div class="btn-group">
-            <button type="button" class="btn-print" onclick="window.print()">چاپکردن (Print)</button>
+            <button type="button" class="btn-whatsapp" onclick="sendToBoss()">ناردن بۆ سەرۆک (وەتسئاپ)</button>
+            <button type="button" class="btn-print" onclick="window.print()">چاپکردن / پاشەکەوتی A4 (PDF)</button>
             <button type="button" class="btn-back" onclick="goBack()">گەڕانەوە و دەستکاریکردن</button>
         </div>
     </div>
 </div>
 
 <script>
+    const BOSS_PHONE = "9647500000000"; // ژمارەی سەرۆک بە کۆدی وڵات بێ + و سفر
+
     function submitForm() {
         const confirmed = confirm("دڵنیای لە ناردن و تۆمارکردنی ئەم زانیارییانە؟");
         if (!confirmed) return;
@@ -430,6 +510,25 @@
         form.style.display = 'none';
         document.getElementById('summary-section').style.display = 'block';
         window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function sendToBoss() {
+        const lines = Array.from(document.querySelectorAll('#summary-content p'))
+            .map(p => p.innerText.trim());
+
+        if (lines.length === 0) {
+            alert("هیچ زانیارییەک نییە بۆ ناردن.");
+            return;
+        }
+
+        const message =
+            "دەڕوات بۆ سەرۆکی ڕێکخراوی توانای جیاواز\n" +
+            "فۆرمی ئەندامیەتی (قەبارەی A4)\n" +
+            "--------------------------------\n" +
+            lines.join("\n");
+
+        const url = `https://wa.me/${BOSS_PHONE}?text=${encodeURIComponent(message)}`;
+        window.open(url, "_blank");
     }
 
     function goBack() {
