@@ -1,111 +1,442 @@
-
 <!DOCTYPE html>
-<html lang="ku" dir="rtl">
+<html lang="ckb" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <meta name="description" content="IT Academy - پلاتفۆرمی فێربوونی تەکنەلۆژیا">
-  <title>IT Academy</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فۆرمی ئەندامیەتی - ڕێکخراوی توانای جیاواز</title>
+    <style>
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #222;
+            margin: 0;
+            padding: 15px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border-top: 5px solid #0d6efd;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #0d6efd;
+            margin-top: 0;
+        }
+        h2 {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label.title {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #333;
+        }
+        input[type="text"], input[type="tel"], input[type="date"], input[type="number"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        input:focus {
+            outline: none;
+            border-color: #0d6efd;
+        }
+        .options-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .option-btn {
+            display: inline-flex;
+            align-items: center;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            user-select: none;
+            transition: all 0.15s;
+        }
+        .option-btn input {
+            margin-left: 6px;
+            cursor: pointer;
+        }
+        .option-btn:has(input:checked) {
+            background: #e7f1ff;
+            border-color: #0d6efd;
+            color: #0d6efd;
+            font-weight: bold;
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background: #0d6efd;
+            color: #fff;
+            border: none;
+            padding: 14px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+        .submit-btn:hover {
+            background: #0b5ed7;
+        }
+        .row {
+            display: flex;
+            gap: 12px;
+        }
+        .row > div {
+            flex: 1;
+        }
+        @media (max-width: 600px) {
+            .row { flex-direction: column; gap: 16px; }
+        }
+        #summary-section {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8fff9;
+            border: 2px solid #198754;
+            border-radius: 8px;
+        }
+        #summary-content p {
+            margin: 6px 0;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 4px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .btn-print { background: #198754; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 15px; }
+        .btn-back { background: #6c757d; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 15px; }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .container { box-shadow: none; border: none; padding: 0; }
+            .submit-btn, .btn-group { display: none !important; }
+        }
+    </style>
 </head>
 <body>
 
-<header class="topbar">
-  <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-  <h1>IT <span>Academy</span></h1>
-  <span class="header-icon">✦</span>
-</header>
+<div class="container">
+    <h1>ڕێکخراوی توانای جیاواز بۆ مافی کەسانی کەمئەندام</h1>
+    <h2>فۆرمی زانیاری ئەندامیەتی</h2>
 
-<nav class="sidebar" id="sidebar">
-  <h2>IT Academy</h2>
-  <button onclick="showSection('home')">🏠 سەرەتا</button>
-  <button onclick="showSection('courses')">📚 کۆرسەکان</button>
-  <button onclick="showSection('progress')">📊 پێشکەوتن</button>
-  <button onclick="showSection('about')">ℹ️ دەربارە</button>
-  <a href="ai.html" style="
-display:block;
-margin:15px auto;
-max-width:350px;
-padding:16px;
-border-radius:16px;
-background:linear-gradient(135deg,#4778ff,#945cff);
-color:white;
-text-align:center;
-text-decoration:none;
-font-size:18px;
-font-weight:bold;
-">
-✦ بچۆ ناو ATA AI
-<span style="display:block;font-size:12px;margin-top:5px">
-Created by Ata
-</span>
-  </a>
-</nav>
+    <form id="memberForm">
+        <div class="row form-group">
+            <div>
+                <label class="title">ناوی چواری ئەندام:</label>
+                <input type="text" name="ناوی چواری ئەندام" required>
+            </div>
+            <div>
+                <label class="title">لە دایک بووی (ساڵ / بەروار):</label>
+                <input type="text" name="لە دایک بووی">
+            </div>
+        </div>
 
-<main class="container">
+        <div class="row form-group">
+            <div>
+                <label class="title">ناوی دایک:</label>
+                <input type="text" name="ناوی دایک">
+            </div>
+            <div>
+                <label class="title">ناوی هاوسەر:</label>
+                <input type="text" name="ناوی هاوسەر">
+            </div>
+        </div>
 
-<section id="home" class="page active">
-  <div class="hero">
-    <span class="gold-label">WELCOME TO</span>
-    <h2>IT Academy</h2>
-    <p>فێربە، درووست بکە، داهێنان بکە.</p>
-    <button class="main-btn" onclick="showSection('courses')">
-      دەست پێبکە
-    </button>
-  </div>
+        <div class="row form-group">
+            <div>
+                <label class="title">ژمارەی تەلەفۆنی ئەندام:</label>
+                <input type="tel" name="ژ.ت ئەندام">
+            </div>
+            <div>
+                <label class="title">ژمارەی تەلەفۆنی هاوسەر:</label>
+                <input type="tel" name="ژ.ت هاوسەر">
+            </div>
+        </div>
 
-  <h2 class="section-title">بوارەکانی فێربوون</h2>
-  <div class="course-grid">
-    <button class="course-card" onclick="openCourse('it')">💻<h3>بنەماکانی IT</h3></button>
-    <button class="course-card" onclick="openCourse('programming')">⌨️<h3>پرۆگرامسازی</h3></button>
-    <button class="course-card" onclick="openCourse('web')">🌐<h3>گەشەپێدانی وێب</h3></button>
-    <button class="course-card" onclick="openCourse('ai')">🤖<h3>زیرەکی دەستکرد</h3></button>
-    <button class="course-card" onclick="openCourse('cyber')">🔐<h3>سایبەرسیکوریتی</h3></button>
-    <button class="course-card" onclick="openCourse('network')">📡<h3>تۆڕەکان</h3></button>
-    <button class="course-card" onclick="openCourse('database')">🗄️<h3>بنکەدراوە</h3></button>
-    <button class="course-card" onclick="openCourse('systems')">⚙️<h3>سیستەمەکانی کۆمپیوتەر</h3></button>
-  </div>
-</section>
+        <div class="form-group">
+            <label class="title">ڕەگەز:</label>
+            <div class="options-grid">
+                <label class="option-btn"><input type="radio" name="ڕەگەز" value="نێر"> نێر</label>
+                <label class="option-btn"><input type="radio" name="ڕەگەز" value="مێ"> مێ</label>
+            </div>
+        </div>
 
-<section id="courses" class="page">
-  <h2 class="section-title">📚 هەموو کۆرسەکان</h2>
-  <div id="courseList" class="course-grid"></div>
-</section>
+        <div class="form-group">
+            <label class="title">جۆری خوێن:</label>
+            <div class="options-grid">
+                <label class="option-btn"><input type="radio" name="جۆری خوێن" value="A+"> A+</label>
+                <label class="option-btn"><input type="radio" name="جۆری خوێن" value="A-"> A-</label>
+                <label class="option-btn"><input type="radio" name="جۆری خوێن" value="B+"> B+</label>
+                <label class="option-btn"><input type="radio" name="جۆری خوێن" value="B-"> B-</label>
+                <label class="option-btn"><input type="radio" name="جۆری خوێن" value="AB+"> AB+</label>
+                <label class="option-btn"><input type="radio" name="جۆری خوێن" value="AB-"> AB-</label>
+                <label class="option-btn"><input type="radio" name="جۆری خوێن" value="O+"> O+</label>
+                <label class="option-btn"><input type="radio" name="جۆری خوێن" value="O-"> O-</label>
+                <label class="option-btn"><input type="radio" name="جۆری خوێن" value="نازانێت"> نازانێت</label>
+            </div>
+        </div>
 
-<section id="lesson" class="page">
-  <button class="back-btn" onclick="showSection('courses')">← گەڕانەوە</button>
-  <div id="lessonArea">
-    <h2>وانەکان</h2>
-    <div id="lessonContent"></div>
-  </div>
-</section>
+        <div class="form-group">
+            <label class="title">باری خێزانی:</label>
+            <div class="options-grid">
+                <label class="option-btn"><input type="radio" name="باری خێزانی" value="سەڵت"> سەڵت</label>
+                <label class="option-btn"><input type="radio" name="باری خێزانی" value="خێزاندار"> خێزاندار</label>
+                <label class="option-btn"><input type="radio" name="باری خێزانی" value="بێوەژن"> بێوەژن</label>
+            </div>
+        </div>
 
-<section id="progress" class="page">
-  <h2 class="section-title">📊 پێشکەوتنی فێربوون</h2>
-  <div class="panel">
-    <p>ژمارەی وانە تەواوکراوەکان</p>
-    <h2 id="completedCount">0</h2>
-    <div class="progress-track">
-      <div id="progressBar"></div>
+        <div class="row form-group">
+            <div>
+                <label class="title">ناوی هاوکار:</label>
+                <input type="text" name="ناوی هاوکار">
+            </div>
+            <div>
+                <label class="title">ژمارەی خێزان (کوڕ / کچ):</label>
+                <input type="text" name="ژمارەی خێزان">
+            </div>
+        </div>
+
+        <div class="row form-group">
+            <div>
+                <label class="title">دانیشتووی شاری / گەڕەکی:</label>
+                <input type="text" name="ناونیشان (شار و گەڕەک)" placeholder="هەولێر - گەڕەکی...">
+            </div>
+            <div>
+                <label class="title">نزیک مزگەوت / قوتابخانە:</label>
+                <input type="text" name="نیشانەی نزیک">
+            </div>
+        </div>
+
+        <div class="row form-group">
+            <div>
+                <label class="title">ژمارەی کارتی دەنگدان:</label>
+                <input type="text" name="ژمارەی کارتی دەنگدان">
+            </div>
+            <div>
+                <label class="title">بنکەی دەنگدان:</label>
+                <input type="text" name="بنکەی دەنگدان">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="title">لایەنی سیاسی:</label>
+            <div class="options-grid">
+                <label class="option-btn"><input type="radio" name="لایەنی سیاسی" value="پارتی"> پارتی</label>
+                <label class="option-btn"><input type="radio" name="لایەنی سیاسی" value="بێلایەن"> بێلایەن</label>
+                <label class="option-btn"><input type="radio" name="لایەنی سیاسی" value="یەکێتی"> یەکێتی</label>
+                <label class="option-btn"><input type="radio" name="لایەنی سیاسی" value="وەڵام نییە"> وەڵام نییە</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="title">جۆری خانوو:</label>
+            <div class="options-grid">
+                <label class="option-btn"><input type="radio" name="جۆری خانوو" value="بە کرێ"> بە کرێ</label>
+                <label class="option-btn"><input type="radio" name="جۆری خانوو" value="وەرەسە"> وەرەسە</label>
+                <label class="option-btn"><input type="radio" name="جۆری خانوو" value="حکومی"> حکومی</label>
+                <label class="option-btn"><input type="radio" name="جۆری خانوو" value="ماڵەوە"> ماڵەوە</label>
+                <label class="option-btn"><input type="radio" name="جۆری خانوو" value="بە خۆڕایی"> بە خۆڕایی</label>
+                <label class="option-btn"><input type="radio" name="جۆری خانوو" value="خێرخوازی"> خێرخوازی</label>
+            </div>
+        </div>
+
+        <div class="row form-group">
+            <div>
+                <label class="title">ژمارەی خانوو:</label>
+                <input type="text" name="ژمارەی خانوو">
+            </div>
+            <div>
+                <label class="title">ڕێژەی کەمئەندامی بە پێی ڕاپۆرتی پزیشکی (%):</label>
+                <input type="text" name="ڕێژەی کەمئەندامی" placeholder="بۆ نموونە: 70%">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="title">نەخۆشی درێژخایەنی هەیە؟</label>
+            <div class="options-grid" style="margin-bottom: 8px;">
+                <label class="option-btn"><input type="radio" name="نەخۆشی درێژخایەن" value="بەڵێ"> بەڵێ</label>
+                <label class="option-btn"><input type="radio" name="نەخۆشی درێژخایەن" value="نەخێر"> نەخێر</label>
+            </div>
+            <input type="text" name="ناوی نەخۆشییەکە" placeholder="ناوی نەخۆشییەکە (ئەگەر هەیە)">
+        </div>
+
+        <div class="form-group">
+            <label class="title">ئاستی خوێندن:</label>
+            <div class="options-grid">
+                <label class="option-btn"><input type="radio" name="ئاستی خوێندن" value="نییە"> نییە</label>
+                <label class="option-btn"><input type="radio" name="ئاستی خوێندن" value="بنەڕەتی"> بنەڕەتی</label>
+                <label class="option-btn"><input type="radio" name="ئاستی خوێندن" value="ناوەندی"> ناوەندی</label>
+                <label class="option-btn"><input type="radio" name="ئاستی خوێندن" value="ئامادەیی"> ئامادەیی</label>
+                <label class="option-btn"><input type="radio" name="ئاستی خوێندن" value="دبلۆم"> دبلۆم</label>
+                <label class="option-btn"><input type="radio" name="ئاستی خوێندن" value="بەکالۆریۆس"> بەکالۆریۆس</label>
+                <label class="option-btn"><input type="radio" name="ئاستی خوێندن" value="ماستەر"> ماستەر</label>
+                <label class="option-btn"><input type="radio" name="ئاستی خوێندن" value="دکتۆرا"> دکتۆرا</label>
+                <label class="option-btn"><input type="radio" name="ئاستی خوێندن" value="قورئان خوێن"> قورئان خوێن</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="title">پیشەی ئەندام:</label>
+            <div class="options-grid">
+                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="بێکار"> بێکار</label>
+                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="کاسب"> کاسب</label>
+                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="خانەنشین"> خانەنشین</label>
+                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="فەرمانبەر"> فەرمانبەر</label>
+                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="ژنی ماڵ"> ژنی ماڵ</label>
+                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="قوتابی"> قوتابی</label>
+                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="سەرباز"> سەرباز</label>
+                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="پێشمەرگە"> پێشمەرگە</label>
+                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="پۆلیس"> پۆلیس</label>
+                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="کچی ماڵ"> کچی ماڵ</label>
+                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="پەککەوتەیە"> پەککەوتەیە</label>
+            </div>
+        </div>
+
+        <div class="row form-group">
+            <div>
+                <label class="title">توانای کارکردن:</label>
+                <div class="options-grid">
+                    <label class="option-btn"><input type="radio" name="توانای کارکردن" value="بەڵێ"> بەڵێ</label>
+                    <label class="option-btn"><input type="radio" name="توانای کارکردن" value="نەخێر"> نەخێر</label>
+                </div>
+            </div>
+            <div>
+                <label class="title">هۆکاری کەمئەندامی:</label>
+                <div class="options-grid">
+                    <label class="option-btn"><input type="radio" name="هۆکار" value="نەخۆشی"> نەخۆشی</label>
+                    <label class="option-btn"><input type="radio" name="هۆکار" value="زگماک"> زگماک</label>
+                    <label class="option-btn"><input type="radio" name="هۆکار" value="کارەسات"> کارەسات</label>
+                </div>
+            </div>
+            <div>
+                <label class="title">ئەگەری چاکبوونەوە:</label>
+                <div class="options-grid">
+                    <label class="option-btn"><input type="radio" name="ئەگەری چاکبوونەوە" value="بەڵێ"> بەڵێ</label>
+                    <label class="option-btn"><input type="radio" name="ئەگەری چاکبوونەوە" value="نەخێر"> نەخێر</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="title">جۆری کەمئەندامی (دەتوانی زیاتر لە یەک دانە هەڵبژێری):</label>
+            <div class="options-grid">
+                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="شەکرە"> شەکرە</label>
+                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="جەستەیی"> جەستەیی</label>
+                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="نابینا"> نابینا</label>
+                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="کورتەباڵا"> کورتەباڵا</label>
+                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="داون سندڕۆم"> داون سندڕۆم</label>
+                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="شیزۆفرینیا"> شیزۆفرینیا</label>
+                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="مێشک"> مێشک</label>
+                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="هزری"> هزری</label>
+                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="نابیست"> نابیست</label>
+                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="ئۆتیزم"> ئۆتیزم</label>
+                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="هیتر"> هیتر</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="title">گشت پێداویستییەکان (کۆپی):</label>
+            <div class="options-grid">
+                <label class="option-btn"><input type="checkbox" name="پێداویستییەکان" value="فۆڕمی خۆراک"> فۆڕمی خۆراک</label>
+                <label class="option-btn"><input type="checkbox" name="پێداویستییەکان" value="سێ وێنەی تازە"> سێ وێنەی تازە</label>
+                <label class="option-btn"><input type="checkbox" name="پێداویستییەکان" value="کارتی نیشتمانی (نفوس)"> کارتی نیشتمانی (نفوس)</label>
+                <label class="option-btn"><input type="checkbox" name="پێداویستییەکان" value="کارتی زانیاری"> کارتی زانیاری</label>
+                <label class="option-btn"><input type="checkbox" name="پێداویستییەکان" value="کارتی دەنگدان"> کارتی دەنگدان</label>
+                <label class="option-btn"><input type="checkbox" name="پێداویستییەکان" value="کارتی مووچەی کەمئەندامی"> کارتی مووچەی کەمئەندامی</label>
+            </div>
+        </div>
+
+        <div class="row form-group">
+            <div>
+                <label class="title">ناوی داواکار:</label>
+                <input type="text" name="ناوی داواکار">
+            </div>
+            <div>
+                <label class="title">ناوی نووسەر:</label>
+                <input type="text" name="ناوی نووسەر">
+            </div>
+            <div>
+                <label class="title">ڕێککەوتی پڕکردنەوە:</label>
+                <input type="date" name="ڕێککەوت">
+            </div>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="submitForm()">دابگرە</button>
+    </form>
+
+    <div id="summary-section">
+        <h2 style="color: #198754; margin-top: 0;">پوختەی زانیارییەکان (بە سەرکەوتوویی تۆمارکرا)</h2>
+        <div id="summary-content"></div>
+        <div class="btn-group">
+            <button type="button" class="btn-print" onclick="window.print()">چاپکردن (Print)</button>
+            <button type="button" class="btn-back" onclick="goBack()">گەڕانەوە و دەستکاریکردن</button>
+        </div>
     </div>
-    <p id="progressText">0% تەواوکراوە</p>
-  </div>
-</section>
+</div>
 
-<section id="about" class="page">
-  <div class="panel">
-    <h2>دەربارەی IT Academy</h2>
-    <p>پلاتفۆرمێکی فێرکاری بۆ فێربوونی تەکنەلۆژیا، لە بنەڕەتەوە تا ئاستی پێشکەوتوو، بە وانەی تیۆری و پراکتیکی.</p>
-  </div>
-</section>
+<script>
+    function submitForm() {
+        const confirmed = confirm("دڵنیای لە ناردن و تۆمارکردنی ئەم زانیارییانە؟");
+        if (!confirmed) return;
 
-</main>
+        const form = document.getElementById('memberForm');
+        const formData = new FormData(form);
+        const summaryContent = document.getElementById('summary-content');
+        summaryContent.innerHTML = '';
 
-<footer>
-  <p>IT Academy © 2026</p>
-</footer>
+        const grouped = {};
+        for (const [key, value] of formData.entries()) {
+            if (!value.trim()) continue;
+            if (grouped[key]) {
+                grouped[key] += '، ' + value;
+            } else {
+                grouped[key] = value;
+            }
+        }
 
-<script src="app.js"></script>
+        for (const [key, value] of Object.entries(grouped)) {
+            const p = document.createElement('p');
+            p.innerHTML = `<strong>${key}:</strong> ${value}`;
+            summaryContent.appendChild(p);
+        }
+
+        if (Object.keys(grouped).length === 0) {
+            summaryContent.innerHTML = '<p>هیچ زانیارییەک پڕنەکراوەتەوە.</p>';
+        }
+
+        form.style.display = 'none';
+        document.getElementById('summary-section').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goBack() {
+        document.getElementById('summary-section').style.display = 'none';
+        document.getElementById('memberForm').style.display = 'block';
+    }
+</script>
+
 </body>
 </html>
