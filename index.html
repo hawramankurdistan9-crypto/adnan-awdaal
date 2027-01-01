@@ -1,725 +1,234 @@
-<!DOCTYPE html>
-<html lang="ckb" dir="rtl">
+<!doctype html>
+<html lang="ku" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>فۆرمی ئەندامیەتی - ڕێکخراوی توانای جیاواز</title>
-    <style>
-        body {
-            font-family: Tahoma, Arial, sans-serif;
-            background-color: #f4f6f9;
-            color: #222;
-            margin: 0;
-            padding: 15px;
-            line-height: 1.6;
-        }
-        .container {
-            max-width: 750px;
-            margin: 0 auto;
-            background: #fff;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-            border-top: 5px solid #0d6efd;
-        }
-        h1, h2 {
-            text-align: center;
-            color: #0d6efd;
-            margin-top: 0;
-        }
-        h2 {
-            font-size: 1.1em;
-            color: #555;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 10px;
-        }
-        .form-group {
-            margin-bottom: 16px;
-        }
-        label.title {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 6px;
-            color: #333;
-        }
-        input[type="text"], input[type="tel"], input[type="date"], input[type="number"], textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 15px;
-            box-sizing: border-box;
-            font-family: inherit;
-        }
-        input:focus {
-            outline: none;
-            border-color: #0d6efd;
-        }
-        .options-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .option-btn {
-            display: inline-flex;
-            align-items: center;
-            background: #f8f9fa;
-            border: 1px solid #ddd;
-            padding: 8px 14px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 14px;
-            user-select: none;
-            transition: all 0.15s;
-        }
-        .option-btn input {
-            margin-left: 6px;
-            cursor: pointer;
-        }
-        .option-btn:has(input:checked) {
-            background: #e7f1ff;
-            border-color: #0d6efd;
-            color: #0d6efd;
-            font-weight: bold;
-        }
-        .submit-btn {
-            display: block;
-            width: 100%;
-            background: #0d6efd;
-            color: #fff;
-            border: none;
-            padding: 14px;
-            font-size: 18px;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-            margin-top: 25px;
-        }
-        .submit-btn:hover {
-            background: #0b5ed7;
-        }
-        .row {
-            display: flex;
-            gap: 12px;
-        }
-        .row > div {
-            flex: 1;
-        }
-        @media (max-width: 600px) {
-            .row { flex-direction: column; gap: 16px; }
-        }
-
-        /* بەشی پەنجەمۆر */
-        .fingerprint-box {
-            border: 2px dashed #0d6efd;
-            background: #f8fbff;
-            border-radius: 10px;
-            padding: 15px;
-            text-align: center;
-            margin-top: 10px;
-        }
-        .fp-status {
-            margin: 10px 0;
-            padding: 8px 12px;
-            border-radius: 6px;
-            font-size: 14px;
-            font-weight: bold;
-            background: #fff3cd;
-            color: #856404;
-            border: 1px solid #ffeeba;
-        }
-        .fp-status.verified {
-            background: #d1e7dd;
-            color: #0f5132;
-            border-color: #badbcc;
-        }
-        .fp-btn {
-            background: #0d6efd;
-            color: #fff;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 6px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            margin: 4px;
-        }
-        .fp-btn.clear {
-            background: #dc3545;
-        }
-        #fpCanvas {
-            border: 1px solid #999;
-            background: #fff;
-            border-radius: 8px;
-            touch-action: none;
-            cursor: crosshair;
-            display: block;
-            margin: 10px auto;
-            max-width: 100%;
-        }
-
-        #summary-section {
-            display: none;
-            margin-top: 20px;
-            padding: 20px;
-            background: #f8fff9;
-            border: 2px solid #198754;
-            border-radius: 8px;
-        }
-        .boss-banner {
-            background: #eef6ff;
-            border-right: 4px solid #0d6efd;
-            padding: 10px 14px;
-            margin-bottom: 14px;
-            font-weight: bold;
-            color: #084298;
-            border-radius: 4px;
-        }
-        #summary-content p {
-            margin: 6px 0;
-            border-bottom: 1px dashed #ddd;
-            padding-bottom: 4px;
-        }
-        .summary-fp {
-            margin-top: 15px;
-            padding-top: 10px;
-            border-top: 2px solid #ccc;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-        .summary-fp img {
-            border: 1px solid #333;
-            border-radius: 6px;
-            max-width: 220px;
-            max-height: 110px;
-            background: #fff;
-        }
-        .btn-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 15px;
-        }
-        .btn-print {
-            background: #198754;
-            color: #fff;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 15px;
-            font-weight: bold;
-        }
-        .btn-whatsapp {
-            background: #25D366;
-            color: #fff;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 15px;
-            font-weight: bold;
-        }
-        .btn-back {
-            background: #6c757d;
-            color: #fff;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 15px;
-        }
-
-        /* ڕێکخستنی تایبەت بە قەبارەی A4 بۆ چاپ و PDF */
-        @page {
-            size: A4 portrait;
-            margin: 12mm;
-        }
-        @media print {
-            body {
-                background: #fff;
-                padding: 0;
-                margin: 0;
-                font-size: 12pt;
-                line-height: 1.45;
-            }
-            .container {
-                width: 210mm;
-                max-width: 210mm;
-                margin: 0 auto;
-                box-shadow: none;
-                border: none;
-                border-radius: 0;
-                padding: 8mm;
-            }
-            #memberForm, .submit-btn, .btn-group {
-                display: none !important;
-            }
-            #summary-section {
-                display: block !important;
-                border: 1.5px solid #222;
-                background: #fff;
-                padding: 12mm;
-                margin: 0;
-            }
-            #summary-content {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 4px 14px;
-            }
-            #summary-content p {
-                break-inside: avoid;
-                border-bottom: 1px solid #e0e0e0;
-                font-size: 11pt;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b55">
+<title>ATA-MEMBERS | فۆرمی ئەندامێتی</title>
+<style>
+:root{--navy:#123b55;--blue:#176b87;--teal:#16a6a1;--bg:#f3f7fa;--ink:#173042;--muted:#647887;--line:#dce6ec;--white:#fff;--red:#b42318;--green:#087443}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;padding:22px 16px;text-align:center}
+header img{max-width:100px;max-height:75px;object-fit:contain;display:none;margin:0 auto 8px}header h1{margin:0;font-size:25px}header p{margin:4px 0 0;color:#d9edf4}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:#fff;border-bottom:1px solid var(--line)}
+button,.btn{border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:bold;cursor:pointer;background:var(--blue);color:white}
+button.secondary{background:#e8f1f5;color:var(--navy)}button.danger{background:#b42318}button:disabled{opacity:.55;cursor:not-allowed}
+main{max-width:980px;margin:22px auto;padding:0 12px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 5px 20px #16384a0a}
+h2{font-size:20px;color:var(--navy);margin:0 0 14px}h3{font-size:17px;color:var(--blue);margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{min-width:0}.field label,.label{display:block;font-weight:bold;margin-bottom:5px}.field input,.field select,.field textarea,input[type=email],input[type=password]{width:100%;border:1px solid #cbd9e1;border-radius:9px;padding:11px;font:inherit;background:white;color:var(--ink)}.field textarea{min-height:80px}
+.options{display:flex;flex-wrap:wrap;gap:8px}.options label{font-weight:normal;background:#f3f7fa;border:1px solid var(--line);border-radius:9px;padding:6px 10px}
+.small{font-size:13px;color:var(--muted)}.required{color:var(--red)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.notice{padding:12px;border-radius:10px;background:#eef7fa;margin:12px 0}.status{font-weight:bold;margin-top:12px}.hidden{display:none!important}
+table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{background:#f3f7fa}
+.carditem{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.pill{display:inline-block;border-radius:20px;padding:2px 10px;background:#edf4f7;font-size:12px}
+footer{text-align:center;color:var(--muted);padding:22px;font-size:13px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:14px}header h1{font-size:21px}}
+@media print{nav,.no-print,footer,header p{display:none!important}body{background:white}main{max-width:none;margin:0}.panel{box-shadow:none;border:0;padding:0}.panel:not(#printArea){display:none!important}#printArea{display:block!important}button{display:none!important}}
+</style>
 </head>
 <body>
-
-<div class="container">
-    <h1>ڕێکخراوی توانای جیاواز بۆ مافی کەسانی کەمئەندام</h1>
-    <h2>فۆرمی زانیاری ئەندامیەتی</h2>
-
-    <form id="memberForm">
-        <div class="row form-group">
-            <div>
-                <label class="title">ناوی چواری ئەندام:</label>
-                <input type="text" name="ناوی چواری ئەندام" required>
-            </div>
-            <div>
-                <label class="title">لە دایک بووی (ساڵ / بەروار):</label>
-                <input type="text" name="لە دایک بووی">
-            </div>
-        </div>
-
-        <div class="row form-group">
-            <div>
-                <label class="title">ناوی دایک:</label>
-                <input type="text" name="ناوی دایک">
-            </div>
-            <div>
-                <label class="title">ناوی هاوسەر:</label>
-                <input type="text" name="ناوی هاوسەر">
-            </div>
-        </div>
-
-        <div class="row form-group">
-            <div>
-                <label class="title">ژمارەی تەلەفۆنی ئەندام:</label>
-                <input type="tel" name="ژ.ت ئەندام">
-            </div>
-            <div>
-                <label class="title">ژمارەی تەلەفۆنی هاوسەر:</label>
-                <input type="tel" name="ژ.ت هاوسەر">
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label class="title">ڕەگەز:</label>
-            <div class="options-grid">
-                <label class="option-btn"><input type="radio" name="ڕەگەز" value="نێر"> نێر</label>
-                <label class="option-btn"><input type="radio" name="ڕەگەز" value="مێ"> مێ</label>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label class="title">جۆری خوێن:</label>
-            <div class="options-grid">
-                <label class="option-btn"><input type="radio" name="جۆری خوێن" value="A+"> A+</label>
-                <label class="option-btn"><input type="radio" name="جۆری خوێن" value="A-"> A-</label>
-                <label class="option-btn"><input type="radio" name="جۆری خوێن" value="B+"> B+</label>
-                <label class="option-btn"><input type="radio" name="جۆری خوێن" value="B-"> B-</label>
-                <label class="option-btn"><input type="radio" name="جۆری خوێن" value="AB+"> AB+</label>
-                <label class="option-btn"><input type="radio" name="جۆری خوێن" value="AB-"> AB-</label>
-                <label class="option-btn"><input type="radio" name="جۆری خوێن" value="O+"> O+</label>
-                <label class="option-btn"><input type="radio" name="جۆری خوێن" value="O-"> O-</label>
-                <label class="option-btn"><input type="radio" name="جۆری خوێن" value="نازانێت"> نازانێت</label>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label class="title">باری خێزانی:</label>
-            <div class="options-grid">
-                <label class="option-btn"><input type="radio" name="باری خێزانی" value="سەڵت"> سەڵت</label>
-                <label class="option-btn"><input type="radio" name="باری خێزانی" value="خێزاندار"> خێزاندار</label>
-                <label class="option-btn"><input type="radio" name="باری خێزانی" value="بێوەژن"> بێوەژن</label>
-            </div>
-        </div>
-
-        <div class="row form-group">
-            <div>
-                <label class="title">ناوی هاوکار:</label>
-                <input type="text" name="ناوی هاوکار">
-            </div>
-            <div>
-                <label class="title">ژمارەی خێزان (کوڕ / کچ):</label>
-                <input type="text" name="ژمارەی خێزان">
-            </div>
-        </div>
-
-        <div class="row form-group">
-            <div>
-                <label class="title">دانیشتووی شاری / گەڕەکی:</label>
-                <input type="text" name="ناونیشان (شار و گەڕەک)" placeholder="هەولێر - گەڕەکی...">
-            </div>
-            <div>
-                <label class="title">نزیک مزگەوت / قوتابخانە:</label>
-                <input type="text" name="نیشانەی نزیک">
-            </div>
-        </div>
-
-        <div class="row form-group">
-            <div>
-                <label class="title">ژمارەی کارتی دەنگدان:</label>
-                <input type="text" name="ژمارەی کارتی دەنگدان">
-            </div>
-            <div>
-                <label class="title">بنکەی دەنگدان:</label>
-                <input type="text" name="بنکەی دەنگدان">
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label class="title">لایەنی سیاسی:</label>
-            <div class="options-grid">
-                <label class="option-btn"><input type="radio" name="لایەنی سیاسی" value="پارتی"> پارتی</label>
-                <label class="option-btn"><input type="radio" name="لایەنی سیاسی" value="بێلایەن"> بێلایەن</label>
-                <label class="option-btn"><input type="radio" name="لایەنی سیاسی" value="یەکێتی"> یەکێتی</label>
-                <label class="option-btn"><input type="radio" name="لایەنی سیاسی" value="وەڵام نییە"> وەڵام نییە</label>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label class="title">جۆری خانوو:</label>
-            <div class="options-grid">
-                <label class="option-btn"><input type="radio" name="جۆری خانوو" value="بە کرێ"> بە کرێ</label>
-                <label class="option-btn"><input type="radio" name="جۆری خانوو" value="وەرەسە"> وەرەسە</label>
-                <label class="option-btn"><input type="radio" name="جۆری خانوو" value="حکومی"> حکومی</label>
-                <label class="option-btn"><input type="radio" name="جۆری خانوو" value="ماڵەوە"> ماڵەوە</label>
-                <label class="option-btn"><input type="radio" name="جۆری خانوو" value="بە خۆڕایی"> بە خۆڕایی</label>
-                <label class="option-btn"><input type="radio" name="جۆری خانوو" value="خێرخوازی"> خێرخوازی</label>
-            </div>
-        </div>
-
-        <div class="row form-group">
-            <div>
-                <label class="title">ژمارەی خانوو:</label>
-                <input type="text" name="ژمارەی خانوو">
-            </div>
-            <div>
-                <label class="title">ڕێژەی کەمئەندامی بە پێی ڕاپۆرتی پزیشکی (%):</label>
-                <input type="text" name="ڕێژەی کەمئەندامی" placeholder="بۆ نموونە: 70%">
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label class="title">نەخۆشی درێژخایەنی هەیە؟</label>
-            <div class="options-grid" style="margin-bottom: 8px;">
-                <label class="option-btn"><input type="radio" name="نەخۆشی درێژخایەن" value="بەڵێ"> بەڵێ</label>
-                <label class="option-btn"><input type="radio" name="نەخۆشی درێژخایەن" value="نەخێر"> نەخێر</label>
-            </div>
-            <input type="text" name="ناوی نەخۆشییەکە" placeholder="ناوی نەخۆشییەکە (ئەگەر هەیە)">
-        </div>
-
-        <div class="form-group">
-            <label class="title">ئاستی خوێندن:</label>
-            <div class="options-grid">
-                <label class="option-btn"><input type="radio" name="ئاستی خوێندن" value="نییە"> نییە</label>
-                <label class="option-btn"><input type="radio" name="ئاستی خوێندن" value="بنەڕەتی"> بنەڕەتی</label>
-                <label class="option-btn"><input type="radio" name="ئاستی خوێندن" value="ناوەندی"> ناوەندی</label>
-                <label class="option-btn"><input type="radio" name="ئاستی خوێندن" value="ئامادەیی"> ئامادەیی</label>
-                <label class="option-btn"><input type="radio" name="ئاستی خوێندن" value="دبلۆم"> دبلۆم</label>
-                <label class="option-btn"><input type="radio" name="ئاستی خوێندن" value="بەکالۆریۆس"> بەکالۆریۆس</label>
-                <label class="option-btn"><input type="radio" name="ئاستی خوێندن" value="ماستەر"> ماستەر</label>
-                <label class="option-btn"><input type="radio" name="ئاستی خوێندن" value="دکتۆرا"> دکتۆرا</label>
-                <label class="option-btn"><input type="radio" name="ئاستی خوێندن" value="قورئان خوێن"> قورئان خوێن</label>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label class="title">پیشەی ئەندام:</label>
-            <div class="options-grid">
-                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="بێکار"> بێکار</label>
-                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="کاسب"> کاسب</label>
-                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="خانەنشین"> خانەنشین</label>
-                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="فەرمانبەر"> فەرمانبەر</label>
-                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="ژنی ماڵ"> ژنی ماڵ</label>
-                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="قوتابی"> قوتابی</label>
-                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="سەرباز"> سەرباز</label>
-                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="پێشمەرگە"> پێشمەرگە</label>
-                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="پۆلیس"> پۆلیس</label>
-                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="کچی ماڵ"> کچی ماڵ</label>
-                <label class="option-btn"><input type="radio" name="پیشەی ئەندام" value="پەککەوتەیە"> پەککەوتەیە</label>
-            </div>
-        </div>
-
-        <div class="row form-group">
-            <div>
-                <label class="title">توانای کارکردن:</label>
-                <div class="options-grid">
-                    <label class="option-btn"><input type="radio" name="توانای کارکردن" value="بەڵێ"> بەڵێ</label>
-                    <label class="option-btn"><input type="radio" name="توانای کارکردن" value="نەخێر"> نەخێر</label>
-                </div>
-            </div>
-            <div>
-                <label class="title">هۆکاری کەمئەندامی:</label>
-                <div class="options-grid">
-                    <label class="option-btn"><input type="radio" name="هۆکار" value="نەخۆشی"> نەخۆشی</label>
-                    <label class="option-btn"><input type="radio" name="هۆکار" value="زگماک"> زگماک</label>
-                    <label class="option-btn"><input type="radio" name="هۆکار" value="کارەسات"> کارەسات</label>
-                </div>
-            </div>
-            <div>
-                <label class="title">ئەگەری چاکبوونەوە:</label>
-                <div class="options-grid">
-                    <label class="option-btn"><input type="radio" name="ئەگەری چاکبوونەوە" value="بەڵێ"> بەڵێ</label>
-                    <label class="option-btn"><input type="radio" name="ئەگەری چاکبوونەوە" value="نەخێر"> نەخێر</label>
-                </div>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label class="title">جۆری کەمئەندامی (دەتوانی زیاتر لە یەک دانە هەڵبژێری):</label>
-            <div class="options-grid">
-                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="شەکرە"> شەکرە</label>
-                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="جەستەیی"> جەستەیی</label>
-                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="نابینا"> نابینا</label>
-                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="کورتەباڵا"> کورتەباڵا</label>
-                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="داون سندڕۆم"> داون سندڕۆم</label>
-                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="شیزۆفرینیا"> شیزۆفرینیا</label>
-                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="مێشک"> مێشک</label>
-                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="هزری"> هزری</label>
-                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="نابیست"> نابیست</label>
-                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="ئۆتیزم"> ئۆتیزم</label>
-                <label class="option-btn"><input type="checkbox" name="جۆری کەمئەندامی" value="هیتر"> هیتر</label>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label class="title">گشت پێداویستییەکان (کۆپی):</label>
-            <div class="options-grid">
-                <label class="option-btn"><input type="checkbox" name="پێداویستییەکان" value="فۆڕمی خۆراک"> فۆڕمی خۆراک</label>
-                <label class="option-btn"><input type="checkbox" name="پێداویستییەکان" value="سێ وێنەی تازە"> سێ وێنەی تازە</label>
-                <label class="option-btn"><input type="checkbox" name="پێداویستییەکان" value="کارتی نیشتمانی (نفوس)"> کارتی نیشتمانی (نفوس)</label>
-                <label class="option-btn"><input type="checkbox" name="پێداویستییەکان" value="کارتی زانیاری"> کارتی زانیاری</label>
-                <label class="option-btn"><input type="checkbox" name="پێداویستییەکان" value="کارتی دەنگدان"> کارتی دەنگدان</label>
-                <label class="option-btn"><input type="checkbox" name="پێداویستییەکان" value="کارتی مووچەی کەمئەندامی"> کارتی مووچەی کەمئەندامی</label>
-            </div>
-        </div>
-
-        <div class="row form-group">
-            <div>
-                <label class="title">ناوی داواکار:</label>
-                <input type="text" name="ناوی داواکار">
-            </div>
-            <div>
-                <label class="title">ناوی نووسەر:</label>
-                <input type="text" name="ناوی نووسەر">
-            </div>
-            <div>
-                <label class="title">ڕێککەوتی پڕکردنەوە:</label>
-                <input type="date" name="ڕێککەوت">
-            </div>
-        </div>
-
-        <!-- بەشی پەنجەمۆر و خوێندنەوە -->
-        <div class="form-group">
-            <label class="title">پەنجەمۆر و واژوی داواکار (هەموو جار دەبێت بخوێندرێتەوە):</label>
-            <div class="fingerprint-box">
-                <p style="margin: 0 0 8px 0; font-size: 14px; color: #555;">
-                    تکایە پەنجەت لەسەر چوارگۆشەکەی خوارەوە دابنێ یان واژو بکە، پاشان دووگمەی <strong>«خوێندنەوەی پەنجەمۆر»</strong> دابگرە.
-                </p>
-                <canvas id="fpCanvas" width="320" height="140"></canvas>
-                <div>
-                    <button type="button" class="fp-btn" onclick="readFingerprint()">خوێندنەوەی پەنجەمۆر</button>
-                    <button type="button" class="fp-btn clear" onclick="clearFingerprint()">سڕینەوە</button>
-                </div>
-                <div id="fpStatus" class="fp-status">دۆخی پەنجەمۆر: هێشتا نەخوێندراوەتەوە</div>
-            </div>
-        </div>
-
-        <button type="button" class="submit-btn" onclick="submitForm()">دابگرە</button>
-    </form>
-
-    <div id="summary-section">
-        <div class="boss-banner">دەڕوات بۆ سەرۆکی ڕێکخراوی توانای جیاواز</div>
-        <h2 style="color: #198754; margin-top: 0;">پوختەی زانیارییەکان (قەبارەی A4)</h2>
-        <div id="summary-content"></div>
-        <div class="summary-fp">
-            <div>
-                <strong>پەنجەمۆر و واژو:</strong>
-                <div id="summaryFpStatus" style="font-size: 13px; color: #0f5132; margin-top: 4px;"></div>
-            </div>
-            <img id="summaryFpImg" alt="پەنجەمۆر">
-        </div>
-        <div class="btn-group">
-            <button type="button" class="btn-whatsapp" onclick="sendToBoss()">ناردن بۆ سەرۆک (وەتسئاپ)</button>
-            <button type="button" class="btn-print" onclick="window.print()">چاپکردن / پاشەکەوتی A4 (PDF)</button>
-            <button type="button" class="btn-back" onclick="goBack()">گەڕانەوە و دەستکاریکردن</button>
-        </div>
-    </div>
+<header>
+<img id="orgLogo" alt="لۆگۆی ڕێکخراو">
+<h1>ATA-MEMBERS</h1><p>فۆرمی تۆمارکردنی ئەندامان</p>
+</header>
+<nav class="no-print">
+<button onclick="showSection('application')">فۆرمی ئەندامێتی</button>
+<button class="secondary" onclick="showSection('president')">چوونەژوورەوەی سەرۆک</button>
+</nav>
+<main>
+<section id="application" class="panel">
+<h2>فۆرمی داواکاری ئەندامێتی</h2>
+<div class="notice">تکایە زانیارییەکان بە وردی پڕبکەرەوە. بارکردنی وێنەی ڕاپۆرتی پزیشکی پێویستە. زانیارییەکان بۆ پشکنینی داواکاری بەکاردەهێنرێن.</div>
+<form id="memberForm">
+<h3>زانیاریی کەسی و خێزانی</h3>
+<div class="grid" id="fieldsPersonal"></div>
+<h3>زانیاریی دانیشتن و دەنگدان</h3>
+<div class="grid" id="fieldsResidence"></div>
+<h3>زانیاریی خێزان و بارودۆخ</h3>
+<div class="grid" id="fieldsFamily"></div>
+<h3>زانیاریی تەندروستی و کەمئەندامی</h3>
+<div class="grid" id="fieldsDisability"></div>
+<h3>پێداویستی و بەڵگەنامەکان</h3>
+<div class="grid" id="fieldsDocuments"></div>
+<div class="field" style="margin-top:14px">
+<label>وێنەی ڕاپۆرتی پزیشکی <span class="required">*</span></label>
+<input id="medicalReport" type="file" accept="image/jpeg,image/png,image/webp" required>
+<div class="small">تەنها JPG، PNG یان WEBP؛ زۆرترین قەبارە ٥ مێگابایت.</div>
 </div>
+<div class="field" style="margin-top:14px">
+<label>پەنجەمۆر و واژوی داواکار (ئارەزوومەندانە)</label>
+<canvas id="signature" width="800" height="180" style="width:100%;height:150px;border:1px solid #cbd9e1;border-radius:10px;touch-action:none"></canvas>
+<div class="actions"><button type="button" class="secondary" onclick="clearSignature()">پاککردنەوەی واژۆ</button></div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="field"><label>ناوی داواکار</label><input name="ناوی داواکار" autocomplete="name"></div>
+<div class="field"><label>ناوی نووسەر</label><input name="ناوی نووسەر"></div>
+<div class="field"><label>ڕێککەوتی پڕکردنەوە</label><input name="ڕێککەوتی پڕکردنەوە" type="date"></div>
+</div>
+<div class="actions no-print"><button id="submitBtn" type="submit">ناردنی داواکاری</button><button type="reset" class="secondary" onclick="clearSignature()">پاککردنەوەی فۆرم</button></div>
+<p id="formStatus" class="status" role="status"></p>
+</form>
+</section>
 
+<section id="president" class="panel hidden">
+<h2>چوونەژوورەوەی سەرۆک</h2>
+<div id="loginBox">
+<div class="grid">
+<div class="field"><label>ئیمەیڵ</label><input id="presEmail" type="email" autocomplete="username"></div>
+<div class="field"><label>وشەی نهێنی</label><input id="presPassword" type="password" autocomplete="current-password"></div>
+</div>
+<div class="actions"><button onclick="presidentLogin()">چوونەژوورەوە</button></div><p id="loginStatus" class="status"></p>
+</div>
+<div id="dashboard" class="hidden">
+<div class="actions"><button class="secondary" onclick="loadApplications()">نوێکردنەوەی داواکارییەکان</button><button class="danger" onclick="presidentLogout()">چوونەدەرەوە</button></div>
+<div class="field" style="margin-top:15px"><label>گەڕان بە ناو یان ژمارەی تەلەفۆن</label><input id="searchApps" oninput="renderApplications()" placeholder="گەڕان..."></div>
+<div class="field" style="margin-top:12px"><label>گۆڕینی لۆگۆی ڕێکخراو</label><input id="logoFile" type="file" accept="image/*"></div>
+<div class="actions"><button onclick="uploadLogo()">بارکردنی لۆگۆ</button></div>
+<p id="dashStatus" class="status"></p>
+<div id="applicationsList"></div>
+</div>
+</section>
+<section id="printArea" class="panel hidden"></section>
+</main>
+<footer>ATA-MEMBERS</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-    const BOSS_PHONE = "9647500000000"; // ژمارەی سەرۆک بە کۆدی وڵات بێ + و سفر
-
-    // ڕێکخستنی کانڤاسی پەنجەمۆر
-    const canvas = document.getElementById('fpCanvas');
-    const ctx = canvas.getContext('2d');
-    let drawing = false;
-    let hasDrawn = false;
-    let fpVerified = false;
-    let fpTimestamp = "";
-
-    function getPos(e) {
-        const rect = canvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return {
-            x: (clientX - rect.left) * (canvas.width / rect.width),
-            y: (clientY - rect.top) * (canvas.height / rect.height)
-        };
-    }
-
-    function startDraw(e) {
-        drawing = true;
-        hasDrawn = true;
-        fpVerified = false;
-        updateFpStatus("پەنجەمۆر گۆڕا — تکایە دووبارە دووگمەی «خوێندنەوەی پەنجەمۆر» دابگرە", false);
-        const pos = getPos(e);
-        ctx.beginPath();
-        ctx.moveTo(pos.x, pos.y);
-        e.preventDefault();
-    }
-
-    function draw(e) {
-        if (!drawing) return;
-        const pos = getPos(e);
-        ctx.lineWidth = 3;
-        ctx.lineCap = 'round';
-        ctx.strokeStyle = '#0d47a1';
-        ctx.lineTo(pos.x, pos.y);
-        ctx.stroke();
-        e.preventDefault();
-    }
-
-    function endDraw() {
-        drawing = false;
-    }
-
-    canvas.addEventListener('mousedown', startDraw);
-    canvas.addEventListener('mousemove', draw);
-    window.addEventListener('mouseup', endDraw);
-    canvas.addEventListener('touchstart', startDraw, { passive: false });
-    canvas.addEventListener('touchmove', draw, { passive: false });
-    window.addEventListener('touchend', endDraw);
-
-    function updateFpStatus(text, verified) {
-        const el = document.getElementById('fpStatus');
-        el.textContent = text;
-        el.className = verified ? 'fp-status verified' : 'fp-status';
-    }
-
-    function clearFingerprint() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        hasDrawn = false;
-        fpVerified = false;
-        fpTimestamp = "";
-        updateFpStatus("دۆخی پەنجەمۆر: سڕایەوە — تکایە دووبارە پەنجەمۆر بکە", false);
-    }
-
-    function readFingerprint() {
-        if (!hasDrawn) {
-            alert("تکایە سەرەتا پەنجەمۆر یان واژو لە ناو چوارگۆشەکە دابنێ.");
-            return;
-        }
-        const now = new Date();
-        fpTimestamp = now.toLocaleString('ckb-IQ');
-        fpVerified = true;
-        updateFpStatus("✓ پەنجەمۆر خوێندرایەوە و پشتڕاستکرایەوە — " + fpTimestamp, true);
-    }
-
-    function submitForm() {
-        if (!fpVerified) {
-            alert("تکایە پێش ناردن پەنجەمۆرەکە دابنێ و دووگمەی «خوێندنەوەی پەنجەمۆر» دابگرە.");
-            document.getElementById('fpCanvas').scrollIntoView({ behavior: 'smooth', block: 'center' });
-            return;
-        }
-
-        const confirmed = confirm("دڵنیای لە ناردن و تۆمارکردنی ئەم زانیارییانە؟");
-        if (!confirmed) return;
-
-        const form = document.getElementById('memberForm');
-        const formData = new FormData(form);
-        const summaryContent = document.getElementById('summary-content');
-        summaryContent.innerHTML = '';
-
-        const grouped = {};
-        for (const [key, value] of formData.entries()) {
-            if (!value.trim()) continue;
-            if (grouped[key]) {
-                grouped[key] += '، ' + value;
-            } else {
-                grouped[key] = value;
-            }
-        }
-
-        for (const [key, value] of Object.entries(grouped)) {
-            const p = document.createElement('p');
-            p.innerHTML = `<strong>${key}:</strong> ${value}`;
-            summaryContent.appendChild(p);
-        }
-
-        if (Object.keys(grouped).length === 0) {
-            summaryContent.innerHTML = '<p>هیچ زانیارییەک پڕنەکراوەتەوە.</p>';
-        }
-
-        document.getElementById('summaryFpImg').src = canvas.toDataURL('image/png');
-        document.getElementById('summaryFpStatus').textContent = "پشتڕاستکرایەوە لە: " + fpTimestamp;
-
-        form.style.display = 'none';
-        document.getElementById('summary-section').style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function sendToBoss() {
-        const lines = Array.from(document.querySelectorAll('#summary-content p'))
-            .map(p => p.innerText.trim());
-
-        if (lines.length === 0) {
-            alert("هیچ زانیارییەک نییە بۆ ناردن.");
-            return;
-        }
-
-        const message =
-            "دەڕوات بۆ سەرۆکی ڕێکخراوی توانای جیاواز
-" +
-            "فۆرمی ئەندامیەتی (قەبارەی A4)
-" +
-            "پەنجەمۆر: پشتڕاستکرایەوە (" + fpTimestamp + ")
-" +
-            "--------------------------------
-" +
-            lines.join("
-");
-
-        const url = `https://wa.me/${BOSS_PHONE}?text=${encodeURIComponent(message)}`;
-        window.open(url, "_blank");
-    }
-
-    function goBack() {
-        document.getElementById('summary-section').style.display = 'none';
-        document.getElementById('memberForm').style.display = 'block';
-        // هەموو جار دوای گەڕانەوە پێویستە پەنجەمۆر دووبارە بخوێندرێتەوە
-        fpVerified = false;
-        updateFpStatus("تکایە بۆ دڵنیایی دووبارە دووگمەی «خوێندنەوەی پەنجەمۆر» دابگرە", false);
-    }
+const SUPABASE_URL='https://mjzredvjwflwfsewctka.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_BN0PmN8QhZA8tiqnka_T4w_v2dEYJ1b';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const choices={
+'ڕەگەز':['نێر','مێ'],
+'جۆری خوێن':['A+','A-','B+','B-','AB+','AB-','O+','O-','نازانێت'],
+'باری خێزانی':['سەڵت','خێزاندار','بێوەژن'],
+'لایەنی سیاسی':['پارتی','بێلایەن','یەکێتی','وەڵام نییە'],
+'جۆری خانوو':['بە کرێ','وەرەسە','حکومی','ماڵەوە','بە خۆڕایی','خێرخوازی'],
+'نەخۆشی درێژخایەنی هەیە؟':['بەڵێ','نەخێر'],
+'ئاستی خوێندن':['نییە','بنەڕەتی','ناوەندی','ئامادەیی','دبلۆم','بەکالۆریۆس','ماستەر','دکتۆرا','قورئان خوێن'],
+'پیشەی ئەندام':['بێکار','کاسب','خانەنشین','فەرمانبەر','ژنی ماڵ','قوتابی','سەرباز','پێشمەرگە','پۆلیس','کچی ماڵ','پەککەوتەیە'],
+'توانای کارکردن':['بەڵێ','نەخێر'],
+'هۆکاری کەمئەندامی':['نەخۆشی','زگماک','کارەسات'],
+'ئەگەری چاکبوونەوە':['بەڵێ','نەخێر']
+};
+const multi={
+'جۆری کەمئەندامی':['شەکرە','جەستەیی','نابینا','کورتەباڵا','داون سندڕۆم','شیزۆفرینیا','مێشک','هزری','نابیست','ئۆتیزم','هیتر'],
+'گشت پێداویستییەکان (کۆپی)':['فۆرمی خۆراک','سێ وێنەی تازە','کارتی نیشتمانی (نفوس)','کارتی زانیاری','کارتی دەنگدان','کارتی مووچەی کەمئەندامی']
+};
+const groups={
+fieldsPersonal:[
+['ناوی چواری ئەندام','text'],['لە دایک بووی (ساڵ / بەروار)','text'],['ناوی دایک','text'],['ناوی هاوسەر','text'],['ژمارەی تەلەفۆنی ئەندام','tel'],['ژمارەی تەلەفۆنی هاوسەر','tel'],['ڕەگەز','select'],['جۆری خوێن','select'],['باری خێزانی','select'],['ناوی هاوکار','text'],['ژمارەی خێزان (کوڕ / کچ)','text']
+],
+fieldsResidence:[
+['دانیشتووی شاری / گەڕەکی','text'],['نزیک مزگەوت / قوتابخانە','text'],['ژمارەی کارتی دەنگدان','text'],['بنکەی دەنگدان','text'],['لایەنی سیاسی','select']
+],
+fieldsFamily:[
+['جۆری خانوو','select'],['ژمارەی خانوو','text'],['ئاستی خوێندن','select'],['پیشەی ئەندام','select']
+],
+fieldsDisability:[
+['ڕێژەی کەمئەندامی بە پێی ڕاپۆرتی پزیشکی (%)','number'],['نەخۆشی درێژخایەنی هەیە؟','select'],['ناوی نەخۆشییەکە','text'],['توانای کارکردن','select'],['هۆکاری کەمئەندامی','select'],['ئەگەری چاکبوونەوە','select'],['جۆری کەمئەندامی','multi']
+],
+fieldsDocuments:[['گشت پێداویستییەکان (کۆپی)','multi']]
+};
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function addField(containerId,label,type){
+ const wrap=document.createElement('div');wrap.className='field';
+ const id='f'+Math.random().toString(36).slice(2);
+ const lab=document.createElement('label');lab.htmlFor=id;lab.textContent=label;wrap.appendChild(lab);
+ let el;
+ if(type==='select'){el=document.createElement('select');el.add(new Option('هەڵبژێرە',''));(choices[label]||[]).forEach(v=>el.add(new Option(v,v)));}
+ else if(type==='multi'){el=document.createElement('div');el.className='options';(multi[label]||[]).forEach(v=>{let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=v;c.dataset.field=label;l.append(c,document.createTextNode(' '+v));el.appendChild(l);});}
+ else{el=document.createElement('input');el.type=type;if(type==='number'){el.min='0';el.max='100';el.step='1';}}
+ if(type!=='multi'){el.id=id;el.name=label;if(type==='tel')el.inputMode='tel';}
+ else el.id=id;
+ wrap.appendChild(el);document.getElementById(containerId).appendChild(wrap);
+}
+Object.entries(groups).forEach(([id,fields])=>fields.forEach(([label,type])=>addField(id,label,type)));
+function showSection(id){['application','president','printArea'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
+function getData(){
+ const data={};
+ document.querySelectorAll('#memberForm input[name],#memberForm select[name],#memberForm textarea[name]').forEach(e=>{data[e.name]=e.value.trim();});
+ Object.keys(multi).forEach(label=>{data[label]=[...document.querySelectorAll('input[data-field="'+CSS.escape(label)+'"]:checked')].map(x=>x.value);});
+ return data;
+}
+function clearSignature(){const c=document.getElementById('signature'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);}
+const canvas=document.getElementById('signature'),ctx=canvas.getContext('2d');let drawing=false;
+function point(e){const r=canvas.getBoundingClientRect(),p=e.touches?e.touches[0]:e;return{x:(p.clientX-r.left)*canvas.width/r.width,y:(p.clientY-r.top)*canvas.height/r.height};}
+function startDraw(e){drawing=true;const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y);e.preventDefault();}
+function draw(e){if(!drawing)return;const p=point(e);ctx.lineWidth=3;ctx.lineCap='round';ctx.strokeStyle='#123b55';ctx.lineTo(p.x,p.y);ctx.stroke();e.preventDefault();}
+function stopDraw(){drawing=false;}
+canvas.addEventListener('pointerdown',startDraw);canvas.addEventListener('pointermove',draw);window.addEventListener('pointerup',stopDraw);
+document.getElementById('memberForm').addEventListener('submit',async e=>{
+ e.preventDefault();const status=document.getElementById('formStatus'),btn=document.getElementById('submitBtn'),file=document.getElementById('medicalReport').files[0],data=getData();
+ if(!data['ناوی چواری ئەندام']||!data['ژمارەی تەلەفۆنی ئەندام']){status.textContent='تکایە ناوی ئەندام و ژمارەی تەلەفۆن پڕبکەرەوە.';return;}
+ if(!file){status.textContent='بارکردنی ڕاپۆرتی پزیشکی پێویستە.';return;}
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){status.textContent='فایلەکە دەبێت JPG، PNG یان WEBP بێت و لە ٥ مێگابایت زیاتر نەبێت.';return;}
+ btn.disabled=true;status.textContent='تکایە چاوەڕێ بکە...';
+ try{
+  const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+  const path='incoming/'+crypto.randomUUID()+'.'+ext;
+  const up=await db.storage.from('ata-medical-reports').upload(path,file,{contentType:file.type,upsert:false});
+  if(up.error)throw up.error;
+  const name=data['ناوی چواری ئەندام'],phone=data['ژمارەی تەلەفۆنی ئەندام'];
+  const {error}=await db.from('member_applications').insert({applicant_name:name,applicant_phone:phone,form_data:data,medical_report_path:path,status:'pending'});
+  if(error)throw error;
+  status.textContent='داواکارییەکەت بە سەرکەوتوویی نێردرا. سوپاس.';
+  e.target.reset();clearSignature();
+ }catch(err){status.textContent='ناردن سەرکەوتوو نەبوو: '+(err.message||'هەڵەیەک ڕوویدا');}
+ finally{btn.disabled=false;}
+});
+let apps=[];
+async function presidentLogin(){
+ const msg=document.getElementById('loginStatus');msg.textContent='چاوەڕێ بکە...';
+ const {data,error}=await db.auth.signInWithPassword({email:document.getElementById('presEmail').value,password:document.getElementById('presPassword').value});
+ if(error){msg.textContent='چوونەژوورەوە سەرکەوتوو نەبوو: '+error.message;return;}
+ const role=await db.from('user_roles').select('role').eq('user_id',data.user.id).maybeSingle();
+ if(role.error||!role.data||role.data.role!=='president'){await db.auth.signOut();msg.textContent='ئەم ئەکاونتە دەسەڵاتی سەرۆکی نییە.';return;}
+ document.getElementById('loginBox').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');msg.textContent='';loadApplications();
+}
+async function presidentLogout(){await db.auth.signOut();document.getElementById('dashboard').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');}
+async function loadApplications(){
+ const s=document.getElementById('dashStatus');s.textContent='داواکارییەکان بار دەکرێن...';
+ const {data,error}=await db.from('member_applications').select('*').order('created_at',{ascending:false});
+ if(error){s.textContent='هەڵە: '+error.message;return;}apps=data||[];s.textContent='ژمارەی داواکارییەکان: '+apps.length;renderApplications();
+}
+function renderApplications(){
+ const q=(document.getElementById('searchApps').value||'').toLowerCase(),root=document.getElementById('applicationsList');root.replaceChildren();
+ const list=apps.filter(a=>(a.applicant_name||'').toLowerCase().includes(q)||(a.applicant_phone||'').toLowerCase().includes(q));
+ if(!list.length){root.textContent='هیچ داواکارییەک نەدۆزرایەوە.';return;}
+ list.forEach(a=>{
+  const card=document.createElement('div');card.className='carditem';
+  const title=document.createElement('h3');title.textContent=a.applicant_name||'بێ ناو';card.append(title);
+  const info=document.createElement('p');info.textContent='تەلەفۆن: '+(a.applicant_phone||'—')+' | دۆخ: '+a.status+' | بەروار: '+new Date(a.created_at).toLocaleString();card.append(info);
+  const details=document.createElement('details'),sum=document.createElement('summary');sum.textContent='بینینی زانیاریی فۆرم';details.append(sum);
+  const table=document.createElement('table');Object.entries(a.form_data||{}).forEach(([k,v])=>{let tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');th.textContent=k;td.textContent=Array.isArray(v)?v.join('، '):String(v??'');tr.append(th,td);table.append(tr);});details.append(table);card.append(details);
+  const note=document.createElement('textarea');note.placeholder='تێبینی سەرۆک';note.value=a.review_note||'';note.style.width='100%';note.style.marginTop='10px';card.append(note);
+  const controls=document.createElement('div');controls.className='actions';
+  const view=document.createElement('button');view.textContent='بینینی ڕاپۆرتی پزیشکی';view.onclick=()=>openReport(a.medical_report_path);
+  const approve=document.createElement('button');approve.textContent='پەسەندکردن';approve.onclick=()=>updateApplication(a.id,'approved',note.value);
+  const reject=document.createElement('button');reject.textContent='ڕەتکردنەوە';reject.className='danger';reject.onclick=()=>updateApplication(a.id,'rejected',note.value);
+  const pending=document.createElement('button');pending.textContent='لە چاوەڕوانیدا';pending.className='secondary';pending.onclick=()=>updateApplication(a.id,'pending',note.value);
+  controls.append(view,approve,reject,pending);card.append(controls);root.append(card);
+ });
+}
+async function openReport(path){
+ if(!path){alert('ڕاپۆرت نییە');return;}
+ const {data,error}=await db.storage.from('ata-medical-reports').createSignedUrl(path,90);
+ if(error){alert('نەتوانرا ڕاپۆرت بکرێتەوە: '+error.message);return;}window.open(data.signedUrl,'_blank','noopener');
+}
+async function updateApplication(id,status,note){
+ const {error}=await db.from('member_applications').update({status,review_note:note,reviewed_at:new Date().toISOString()}).eq('id',id);
+ if(error){alert('نوێکردنەوە سەرکەوتوو نەبوو: '+error.message);return;}loadApplications();
+}
+async function uploadLogo(){
+ const f=document.getElementById('logoFile').files[0],s=document.getElementById('dashStatus');if(!f){s.textContent='تکایە وێنەی لۆگۆ هەڵبژێرە.';return;}
+ if(f.size>2*1024*1024){s.textContent='قەبارەی لۆگۆ دەبێت لە ٢ مێگابایت کەمتر بێت.';return;}
+ s.textContent='لۆگۆ بار دەکرێت...';
+ const {error}=await db.storage.from('ata-logos').upload('logo',f,{upsert:true,contentType:f.type});
+ if(error){s.textContent='هەڵە: '+error.message;return;}await loadLogo();s.textContent='لۆگۆ نوێکرایەوە.';
+}
+async function loadLogo(){
+ const {data}=db.storage.from('ata-logos').getPublicUrl('logo');const img=document.getElementById('orgLogo');img.src=data.publicUrl+'?v='+Date.now();img.onload=()=>img.style.display='block';img.onerror=()=>img.style.display='none';
+}
+loadLogo();
 </script>
-
 </body>
 </html>
